@@ -99,15 +99,6 @@ window.SITE = {
       cat: "ml",
       tags: ["PyTorch", "Multi-task", "Biometrics", "XAI"],
       blurb: "Multi-task deep learning for adaptive transaction authentication. It combines trust estimation, risk prediction, behavioral biometrics and explainable, policy-aware decisions."
-    },
-    {
-      title: "nemo",
-      repo: "couder-04/nemo",
-      year: "2026",
-      status: "contrib",
-      cat: "tools",
-      tags: ["SQLite FTS5", "Agents", "Memory"],
-      blurb: "A local memory engine for agents and humans that cites its sources. Nemo never forgets."
     }
   ],
 

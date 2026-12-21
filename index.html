@@ -72,16 +72,21 @@
         <div class="hero-links mono reveal" id="hero-links"></div>
       </div>
 
-      <div class="net-wrap reveal" aria-hidden="true">
+      <div class="net-wrap reveal">
         <div class="net-head mono">
           <span class="dots"><i></i><i></i><i></i></span>
-          <span>train.py ─ forward / backward</span>
+          <span class="net-title">train.py ─ mlp(2→6→6→1)</span>
+          <span class="net-phase" id="net-phase">FWD</span>
+          <button class="net-btn" id="net-ds" title="Switch dataset">circles ↻</button>
         </div>
-        <pre class="net mono" id="net"></pre>
+        <div class="net-stage">
+          <canvas id="net-canvas" aria-label="Live neural network training visualization"></canvas>
+        </div>
         <div class="net-foot mono">
           <span>epoch <b id="epoch">000</b></span>
-          <span>loss <b id="loss">2.3026</b></span>
-          <span>acc <b id="acc">0.10</b></span>
+          <span>loss <b id="loss">0.6931</b></span>
+          <span>acc <b id="acc">50.0%</b></span>
+          <span>|∇| <b id="grad">0.00</b></span>
           <span class="spark" id="spark"></span>
         </div>
       </div>

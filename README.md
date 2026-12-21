@@ -20,7 +20,7 @@ Push to `main` and GitHub Pages redeploys on its own.
 
 ## Features
 
-- animated ASCII neural net that runs forward and backward passes, with live loss and accuracy
+- live MLP (`2→6→6→1`, Adam) training in real time on circles/moons/XOR with forward/backward pulses and a live 2D decision boundary
 - live GitHub stats (repos, stars, languages, last push)
 - `⌘K` / `/` command palette
 - light/dark theme

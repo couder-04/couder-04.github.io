@@ -91,84 +91,341 @@
     setTimeout(() => type((ci + 1) % cmds.length, 0), 300);
   })();
 
-  /* ---------------- ASCII neural net ---------------- */
-  const W = 54, H = 19, layers = [3, 5, 5, 2], xs = [3, 19, 35, 51];
-  const nodes = layers.map((n, l) => Array.from({ length: n }, (_, j) => ({
-    x: xs[l], y: Math.round(1 + (j + 0.5) * (H - 3) / n)
-  })));
-  const line = (a, b) => { // bresenham
-    const pts = []; let x0 = a.x, y0 = a.y; const dx = Math.abs(b.x - x0), dy = -Math.abs(b.y - y0);
-    const sx = x0 < b.x ? 1 : -1, sy = y0 < b.y ? 1 : -1; let err = dx + dy;
-    for (;;) { pts.push([x0, y0]); if (x0 === b.x && y0 === b.y) break; const e2 = 2 * err; if (e2 >= dy) { err += dy; x0 += sx; } if (e2 <= dx) { err += dx; y0 += sy; } }
-    return pts.slice(1, -1);
-  };
-  const edges = []; // edges[l] = [{from,to,path}]
-  for (let l = 0; l < layers.length - 1; l++) {
-    edges[l] = [];
-    nodes[l].forEach((a, i) => nodes[l + 1].forEach((b, j) => edges[l].push({ i, j, path: line(a, b) })));
-  }
-  const base = Array.from({ length: H }, () => Array(W).fill(' '));
-  edges.flat().forEach(e => e.path.forEach(([x, y]) => base[y][x] = '·'));
-  ['input', 'hidden₁', 'hidden₂', 'out'].forEach((t, l) => {
-    const s = Math.max(0, Math.min(W - t.length, xs[l] - Math.floor(t.length / 2)));
-    [...t].forEach((ch, k) => base[H - 1][s + k] = ch);
-  });
+  /* ---------------- LIVE MLP TRAINING VISUALIZER ---------------- */
+  (() => {
+    const canvas = $('#net-canvas');
+    if (!canvas) return;
+    const ctx = canvas.getContext('2d');
+    const ARCH = [2, 6, 6, 1];
+    const DATASETS = ['circles', 'moons', 'xor'];
+    const phaseEl = $('#net-phase'), dsBtn = $('#net-ds');
+    let dsIdx = 0, data = [], W = [], B = [], mW = [], vW = [], mB = [], vB = [];
+    let acts = ARCH.map(n => Array(n).fill(0));
+    let grads = ARCH.map(n => Array(n).fill(0));
+    let epoch = 0, adamT = 0, lastLoss = 0.6931, lastAcc = 0.5, lastGrad = 0, hold = 0;
+    const losses = [];
+    let animT = 0; // 0..1 forward, 1..2 backward
 
-  const act = layers.map(n => Array(n).fill(0));
-  let phase = { dir: 1, l: 0, f: 0, live: [] }, epoch = 0;
-  const STEPS = 16, losses = [];
-  const startLayer = () => {
-    const l = phase.l, list = phase.dir === 1 ? edges[l] : edges[l - 1];
-    phase.live = list.filter(() => Math.random() < .55); phase.f = 0;
-  };
-  startLayer();
-  act[0] = act[0].map(() => 1);
+    const randn = () => {
+      let u = 0, v = 0;
+      while (!u) u = Math.random();
+      while (!v) v = Math.random();
+      return Math.sqrt(-2 * Math.log(u)) * Math.cos(2 * Math.PI * v);
+    };
 
-  const tick = () => {
-    const g = base.map(r => r.slice()), cls = Array.from({ length: H }, (_, y) => Array(W).fill(y === H - 1 ? 'lbl' : ''));
-    const t = phase.f / STEPS, pc = phase.dir === 1 ? 'p' : 'bp';
-    phase.live.forEach(e => {
-      const pts = phase.dir === 1 ? e.path : [...e.path].reverse(); if (!pts.length) return;
-      const k = Math.min(pts.length - 1, Math.floor(t * pts.length));
-      const [x, y] = pts[k]; g[y][x] = '•'; cls[y][x] = pc;
-      if (k > 0) { const [px, py] = pts[k - 1]; cls[py][px] = pc; }
-    });
-    nodes.forEach((ln, l) => ln.forEach((n, j) => {
-      const a = Math.abs(act[l][j]) > 0.05;
-      g[n.y][n.x] = a ? '●' : '○'; cls[n.y][n.x] = a ? (act[l][j] < 0 ? 'bp' : 'a') : 'n';
-      act[l][j] *= 0.93;
-    }));
-    let html = '';
-    for (let y = 0; y < H; y++) {
-      let cur = null, buf = '';
-      for (let x = 0; x < W; x++) {
-        if (cls[y][x] !== cur) { if (buf) html += cur ? `<span class="${cur}">${esc(buf)}</span>` : esc(buf); cur = cls[y][x]; buf = ''; }
-        buf += g[y][x];
+    const makeData = name => {
+      const pts = [], N = 56;
+      for (let i = 0; i < N; i++) {
+        const y = i < N / 2 ? 0 : 1;
+        let x1 = 0, x2 = 0;
+        if (name === 'circles') {
+          const a = (i / (N / 2)) * Math.PI * 2 + randn() * 0.12;
+          const r = (y ? 0.34 : 0.78) + randn() * 0.06;
+          x1 = Math.cos(a) * r; x2 = Math.sin(a) * r;
+        } else if (name === 'moons') {
+          const a = ((i % (N / 2)) / (N / 2)) * Math.PI;
+          if (y === 0) { x1 = Math.cos(a) * 0.56 - 0.22; x2 = Math.sin(a) * 0.56 - 0.08; }
+          else { x1 = 0.22 - Math.cos(a) * 0.56; x2 = 0.08 - Math.sin(a) * 0.56 + 0.14; }
+          x1 += randn() * 0.065; x2 += randn() * 0.065;
+        } else {
+          const q = i % 4;
+          const sx = q === 0 || q === 3 ? 1 : -1;
+          const sy = q === 0 || q === 1 ? 1 : -1;
+          x1 = sx * (0.48 + Math.abs(randn()) * 0.16);
+          x2 = sy * (0.48 + Math.abs(randn()) * 0.16);
+          pts.push([x1, x2, sx * sy > 0 ? 1 : 0]);
+          continue;
+        }
+        pts.push([x1, x2, y]);
       }
-      html += cur ? `<span class="${cur}">${esc(buf)}</span>` : esc(buf); html += '\n';
-    }
-    $('#net').innerHTML = html;
+      return pts;
+    };
 
-    if (++phase.f > STEPS) {
-      const tgt = phase.dir === 1 ? phase.l + 1 : phase.l - 1;
-      phase.live.forEach(e => act[tgt][phase.dir === 1 ? e.j : e.i] = phase.dir === 1 ? 1 : -1);
-      phase.l = tgt;
-      if (phase.dir === 1 && phase.l === layers.length - 1) phase.dir = -1;
-      else if (phase.dir === -1 && phase.l === 0) { phase.dir = 1; nextEpoch(); act[0] = act[0].map(() => 1); }
-      startLayer();
+    const initNet = () => {
+      data = makeData(DATASETS[dsIdx]);
+      W = []; B = []; mW = []; vW = []; mB = []; vB = [];
+      for (let l = 0; l < ARCH.length - 1; l++) {
+        const fanIn = ARCH[l], fanOut = ARCH[l + 1];
+        const sc = Math.sqrt(2 / (fanIn + fanOut));
+        W.push(Array.from({ length: fanOut }, () => Array.from({ length: fanIn }, () => randn() * sc)));
+        B.push(Array(fanOut).fill(0));
+        mW.push(Array.from({ length: fanOut }, () => Array(fanIn).fill(0)));
+        vW.push(Array.from({ length: fanOut }, () => Array(fanIn).fill(0)));
+        mB.push(Array(fanOut).fill(0));
+        vB.push(Array(fanOut).fill(0));
+      }
+      epoch = 0; adamT = 0; hold = 0; losses.length = 0;
+      dsBtn.textContent = `${DATASETS[dsIdx]} ↻`;
+      evalMetrics();
+    };
+
+    const forward = (x1, x2) => {
+      const a = [[x1, x2]];
+      for (let l = 0; l < W.length; l++) {
+        const prev = a[l], cur = [], wl = W[l], bl = B[l], isOut = l === W.length - 1;
+        for (let j = 0; j < wl.length; j++) {
+          let z = bl[j];
+          for (let i = 0; i < prev.length; i++) z += wl[j][i] * prev[i];
+          cur.push(isOut ? 1 / (1 + Math.exp(-Math.max(-18, Math.min(18, z)))) : Math.tanh(z));
+        }
+        a.push(cur);
+      }
+      return a;
+    };
+
+    const evalMetrics = () => {
+      let loss = 0, ok = 0;
+      for (const [x1, x2, y] of data) {
+        const p = Math.min(1 - 1e-6, Math.max(1e-6, forward(x1, x2)[W.length][0]));
+        loss += -(y * Math.log(p) + (1 - y) * Math.log(1 - p));
+        if ((p >= 0.5 ? 1 : 0) === y) ok++;
+      }
+      lastLoss = loss / data.length;
+      lastAcc = ok / data.length;
+      losses.push(lastLoss); if (losses.length > 18) losses.shift();
+      $('#epoch').textContent = String(epoch).padStart(3, '0');
+      $('#loss').textContent = lastLoss.toFixed(4);
+      $('#acc').textContent = (lastAcc * 100).toFixed(1) + '%';
+      $('#grad').textContent = lastGrad.toFixed(2);
+      const bars = '▁▂▃▄▅▆▇█', mx = Math.max(...losses), mn = Math.min(...losses);
+      $('#spark').textContent = losses.map(v => bars[Math.round(((v - mn) / (mx - mn || 1)) * 7)]).join('');
+    };
+
+    const trainStep = () => {
+      const dW = W.map(m => m.map(r => r.map(() => 0)));
+      const dB = B.map(r => r.map(() => 0));
+      const meanA = ARCH.map(n => Array(n).fill(0));
+      const meanG = ARCH.map(n => Array(n).fill(0));
+      const N = data.length;
+      for (const [x1, x2, y] of data) {
+        const a = forward(x1, x2);
+        for (let l = 0; l < a.length; l++) for (let j = 0; j < a[l].length; j++) meanA[l][j] += Math.abs(a[l][j]) / N;
+        let delta = [a[W.length][0] - y];
+        for (let l = W.length - 1; l >= 0; l--) {
+          for (let j = 0; j < delta.length; j++) meanG[l + 1][j] += Math.abs(delta[j]) / N;
+          const prev = a[l], nextDelta = Array(prev.length).fill(0);
+          for (let j = 0; j < W[l].length; j++) {
+            dB[l][j] += delta[j] / N;
+            for (let i = 0; i < prev.length; i++) {
+              dW[l][j][i] += (delta[j] * prev[i]) / N;
+              nextDelta[i] += W[l][j][i] * delta[j];
+            }
+          }
+          if (l > 0) for (let i = 0; i < prev.length; i++) nextDelta[i] *= (1 - prev[i] * prev[i]);
+          delta = nextDelta;
+        }
+      }
+      acts = meanA; grads = meanG;
+      adamT++;
+      const lr = 0.045, b1 = 0.9, b2 = 0.999, eps = 1e-8;
+      const c1 = 1 - Math.pow(b1, adamT), c2 = 1 - Math.pow(b2, adamT);
+      let g2 = 0;
+      for (let l = 0; l < W.length; l++) {
+        for (let j = 0; j < W[l].length; j++) {
+          const gb = dB[l][j]; g2 += gb * gb;
+          mB[l][j] = b1 * mB[l][j] + (1 - b1) * gb;
+          vB[l][j] = b2 * vB[l][j] + (1 - b2) * gb * gb;
+          B[l][j] -= lr * (mB[l][j] / c1) / (Math.sqrt(vB[l][j] / c2) + eps);
+          for (let i = 0; i < W[l][j].length; i++) {
+            const g = dW[l][j][i]; g2 += g * g;
+            mW[l][j][i] = b1 * mW[l][j][i] + (1 - b1) * g;
+            vW[l][j][i] = b2 * vW[l][j][i] + (1 - b2) * g * g;
+            W[l][j][i] -= lr * (mW[l][j][i] / c1) / (Math.sqrt(vW[l][j][i] / c2) + eps);
+          }
+        }
+      }
+      lastGrad = Math.sqrt(g2);
+      epoch++;
+      evalMetrics();
+    };
+
+    const draw = () => {
+      const rect = canvas.getBoundingClientRect();
+      if (!rect.width || !rect.height) return;
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const cw = Math.round(rect.width * dpr), ch = Math.round(rect.height * dpr);
+      if (canvas.width !== cw || canvas.height !== ch) { canvas.width = cw; canvas.height = ch; }
+      ctx.save();
+      ctx.scale(dpr, dpr);
+      const w = rect.width, h = rect.height;
+      ctx.clearRect(0, 0, w, h);
+
+      const cs = getComputedStyle(document.documentElement);
+      const isLight = document.documentElement.dataset.theme === 'light';
+      const acc = cs.getPropertyValue('--accent').trim() || '#34d399';
+      const accRgb = cs.getPropertyValue('--accent-rgb').trim() || '52, 211, 153';
+      const acc2 = cs.getPropertyValue('--accent2').trim() || '#60a5fa';
+      const acc2Rgb = cs.getPropertyValue('--accent2-rgb').trim() || '96, 165, 250';
+      const txt = cs.getPropertyValue('--text').trim() || '#e6edf3';
+      const txt3 = cs.getPropertyValue('--text3').trim() || '#5d6b7e';
+      const brd = cs.getPropertyValue('--border').trim() || 'rgba(148,163,184,0.12)';
+      const bg2 = cs.getPropertyValue('--bg2').trim() || '#0c1017';
+
+      // layout: left 62% network graph, right 38% live decision boundary
+      const pad = 20, splitX = Math.round(w * 0.62);
+      const netW = splitX - pad * 1.5, netH = h - pad * 2 - 14;
+      const layerX = ARCH.map((_, l) => pad + 18 + (l / (ARCH.length - 1)) * (netW - 36));
+      const pos = ARCH.map((n, l) => Array.from({ length: n }, (_, j) => ({
+        x: layerX[l],
+        y: pad + 12 + ((j + 0.5) / n) * (netH - 12)
+      })));
+
+      const isBwd = animT >= 1;
+      const pGlobal = isBwd ? animT - 1 : animT; // 0..1 across 3 layer gaps
+      const gapCount = ARCH.length - 1;
+      const activeGap = Math.min(gapCount - 1, Math.floor(pGlobal * gapCount));
+      const gapT = (pGlobal * gapCount) - activeGap;
+      const curL = isBwd ? (gapCount - 1 - activeGap) : activeGap;
+
+      // subtle divider
+      ctx.strokeStyle = brd; ctx.lineWidth = 1;
+      ctx.beginPath(); ctx.moveTo(splitX, 14); ctx.lineTo(splitX, h - 14); ctx.stroke();
+
+      // draw edges weighted by real W
+      for (let l = 0; l < W.length; l++) {
+        for (let j = 0; j < W[l].length; j++) {
+          for (let i = 0; i < W[l][j].length; i++) {
+            const wt = W[l][j][i], mag = Math.min(1, Math.abs(wt) / 2.2);
+            const a = pos[l][i], b = pos[l + 1][j];
+            const rgb = wt >= 0 ? accRgb : acc2Rgb;
+            ctx.strokeStyle = `rgba(${rgb}, ${0.08 + mag * 0.5})`;
+            ctx.lineWidth = 0.7 + mag * 1.9;
+            ctx.beginPath();
+            const mx = (a.x + b.x) * 0.5;
+            ctx.moveTo(a.x, a.y);
+            ctx.bezierCurveTo(mx, a.y, mx, b.y, b.x, b.y);
+            ctx.stroke();
+
+            // animated pulse on active layer
+            if (!reduced && hold === 0 && l === curL && mag > 0.16) {
+              const t = isBwd ? 1 - gapT : gapT;
+              const inv = 1 - t;
+              const px = inv * inv * inv * a.x + 3 * inv * inv * t * mx + 3 * inv * t * t * mx + t * t * t * b.x;
+              const py = inv * inv * inv * a.y + 3 * inv * inv * t * a.y + 3 * inv * t * t * b.y + t * t * t * b.y;
+              const prgb = isBwd ? acc2Rgb : accRgb;
+              ctx.fillStyle = `rgba(${prgb}, ${0.55 + mag * 0.45})`;
+              ctx.beginPath(); ctx.arc(px, py, 1.5 + mag * 1.4, 0, Math.PI * 2); ctx.fill();
+            }
+          }
+        }
+      }
+
+      // draw neurons
+      const labels = ['x₁,x₂', 'h₁ (6)', 'h₂ (6)', 'ŷ'];
+      ctx.font = '10px "JetBrains Mono", monospace';
+      ctx.textAlign = 'center';
+      pos.forEach((ln, l) => {
+        ctx.fillStyle = txt3;
+        ctx.fillText(labels[l], layerX[l], h - 10);
+        ln.forEach((n, j) => {
+          const val = isBwd ? Math.min(1, (grads[l]?.[j] || 0) * 3.5) : Math.min(1, acts[l]?.[j] || 0.2);
+          const r = l === 0 || l === ARCH.length - 1 ? 8 : 6.5;
+          const rgb = isBwd ? acc2Rgb : accRgb;
+          // glow halo
+          if (val > 0.25) {
+            ctx.fillStyle = `rgba(${rgb}, ${val * 0.22})`;
+            ctx.beginPath(); ctx.arc(n.x, n.y, r + 4.5, 0, Math.PI * 2); ctx.fill();
+          }
+          ctx.fillStyle = bg2;
+          ctx.beginPath(); ctx.arc(n.x, n.y, r, 0, Math.PI * 2); ctx.fill();
+          ctx.fillStyle = `rgba(${rgb}, ${0.15 + val * 0.78})`;
+          ctx.beginPath(); ctx.arc(n.x, n.y, r - 1.5, 0, Math.PI * 2); ctx.fill();
+          ctx.strokeStyle = `rgba(${rgb}, ${0.45 + val * 0.55})`;
+          ctx.lineWidth = 1.25;
+          ctx.beginPath(); ctx.arc(n.x, n.y, r, 0, Math.PI * 2); ctx.stroke();
+        });
+      });
+
+      // right panel: real 2D decision boundary heatmap
+      const boxPad = 16;
+      const availW = w - splitX - boxPad * 2, availH = h - boxPad * 2 - 26;
+      const side = Math.max(80, Math.min(availW, availH));
+      const bx = splitX + (w - splitX - side) / 2, by = (h - 14 - side) / 2;
+      const G = 26, cell = side / G;
+
+      ctx.save();
+      ctx.beginPath();
+      ctx.roundRect(bx, by, side, side, 8);
+      ctx.clip();
+
+      for (let gy = 0; gy < G; gy++) {
+        const x2 = 1.15 - ((gy + 0.5) / G) * 2.3;
+        for (let gx = 0; gx < G; gx++) {
+          const x1 = -1.15 + ((gx + 0.5) / G) * 2.3;
+          const p = forward(x1, x2)[W.length][0];
+          const conf = Math.abs(p - 0.5) * 2;
+          const rgb = p >= 0.5 ? accRgb : acc2Rgb;
+          ctx.fillStyle = `rgba(${rgb}, ${(isLight ? 0.08 : 0.06) + conf * (isLight ? 0.32 : 0.36)})`;
+          ctx.fillRect(bx + gx * cell, by + gy * cell, cell + 0.6, cell + 0.6);
+        }
+      }
+
+      // subtle center axes
+      ctx.strokeStyle = brd; ctx.lineWidth = 1;
+      ctx.beginPath();
+      ctx.moveTo(bx + side / 2, by); ctx.lineTo(bx + side / 2, by + side);
+      ctx.moveTo(bx, by + side / 2); ctx.lineTo(bx + side, by + side / 2);
+      ctx.stroke();
+
+      // data points
+      for (const [x1, x2, y] of data) {
+        const px = bx + ((x1 + 1.15) / 2.3) * side;
+        const py = by + ((1.15 - x2) / 2.3) * side;
+        ctx.fillStyle = y ? acc : acc2;
+        ctx.beginPath(); ctx.arc(px, py, 3.1, 0, Math.PI * 2); ctx.fill();
+        ctx.strokeStyle = bg2; ctx.lineWidth = 1;
+        ctx.stroke();
+      }
+      ctx.restore();
+
+      // plot frame + caption
+      ctx.strokeStyle = brd; ctx.lineWidth = 1;
+      ctx.beginPath(); ctx.roundRect(bx, by, side, side, 8); ctx.stroke();
+      ctx.fillStyle = txt3; ctx.textAlign = 'center';
+      ctx.fillText(hold > 0 ? 'decision boundary · converged ✓' : 'decision boundary (live)', bx + side / 2, h - 10);
+
+      // tiny legend top-right of plot
+      ctx.fillStyle = txt; ctx.font = '9.5px "JetBrains Mono", monospace';
+      ctx.restore();
+    };
+
+    dsBtn.addEventListener('click', () => { dsIdx = (dsIdx + 1) % DATASETS.length; initNet(); draw(); });
+
+    initNet();
+    if (reduced) {
+      for (let i = 0; i < 90; i++) trainStep();
+      hold = 1; draw();
+      return;
     }
-  };
-  const nextEpoch = () => {
-    epoch = (epoch + 1) % 300;
-    const loss = 2.3026 * Math.exp(-epoch / 14) + 0.018 + Math.random() * 0.012 * Math.exp(-epoch / 60);
-    losses.push(loss); if (losses.length > 18) losses.shift();
-    $('#epoch').textContent = String(epoch).padStart(3, '0');
-    $('#loss').textContent = loss.toFixed(4);
-    $('#acc').textContent = Math.min(0.993, 1 - loss / 2.5 + 0.08 * (1 - Math.exp(-epoch / 20))).toFixed(3);
-    const bars = '▁▂▃▄▅▆▇█', mx = Math.max(...losses), mn = Math.min(...losses);
-    $('#spark').textContent = losses.map(v => bars[Math.round(((v - mn) / (mx - mn || 1)) * 7)]).join('');
-  };
-  if (reduced) tick(); else setInterval(tick, 45);
+
+    let lastTs = performance.now();
+    const frame = ts => {
+      const dt = Math.min(0.05, (ts - lastTs) / 1000);
+      lastTs = ts;
+      if (hold > 0) {
+        hold -= dt;
+        if (hold <= 0) { dsIdx = (dsIdx + 1) % DATASETS.length; initNet(); }
+      } else {
+        const prevBwd = animT >= 1;
+        animT += dt * 2.1;
+        if (!prevBwd && animT >= 1) {
+          phaseEl.textContent = 'BWD'; phaseEl.classList.add('bwd');
+        }
+        if (animT >= 2) {
+          animT -= 2;
+          phaseEl.textContent = 'FWD'; phaseEl.classList.remove('bwd');
+          for (let k = 0; k < 4; k++) trainStep();
+          if ((lastLoss < 0.045 && lastAcc >= 0.96) || epoch >= 180) {
+            hold = 3.2;
+            phaseEl.textContent = 'CONV ✓'; phaseEl.classList.remove('bwd');
+          }
+        }
+      }
+      draw();
+      requestAnimationFrame(frame);
+    };
+    requestAnimationFrame(frame);
+  })();
 
   /* ---------------- GitHub live data ---------------- */
   const setCount = (k, v) => {

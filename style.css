@@ -185,22 +185,33 @@ main { position: relative; z-index: 1; }
 
 /* neural net terminal */
 .net-wrap {
-  border: 1px solid var(--border); border-radius: 14px; background: color-mix(in srgb, var(--bg2) 85%, transparent);
-  box-shadow: 0 30px 80px -30px rgba(0, 0, 0, .5), inset 0 1px 0 rgba(255, 255, 255, .03);
-  overflow: hidden; backdrop-filter: blur(6px);
+  border: 1px solid var(--border); border-radius: 14px; background: color-mix(in srgb, var(--bg2) 88%, transparent);
+  box-shadow: 0 30px 80px -30px rgba(0, 0, 0, .5), inset 0 1px 0 rgba(255, 255, 255, .04);
+  overflow: hidden; backdrop-filter: blur(8px);
 }
-.net-head, .net-foot { display: flex; align-items: center; gap: 14px; font-size: 11.5px; color: var(--text3); padding: 10px 14px; }
+.net-head, .net-foot { display: flex; align-items: center; gap: 12px; font-size: 11.5px; color: var(--text3); padding: 10px 14px; }
 .net-head { border-bottom: 1px solid var(--border); }
+.net-title { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.net-phase {
+  margin-left: auto; font-size: 10px; letter-spacing: .12em; padding: 2px 7px; border-radius: 999px;
+  border: 1px solid rgba(var(--accent-rgb), .4); color: var(--accent); background: rgba(var(--accent-rgb), .08);
+  transition: color .2s, border-color .2s, background .2s;
+}
+.net-phase.bwd {
+  color: var(--accent2); border-color: rgba(var(--accent2-rgb), .45); background: rgba(var(--accent2-rgb), .1);
+}
+.net-btn {
+  font-family: var(--mono); font-size: 11px; color: var(--text2); padding: 2px 8px; border-radius: 6px;
+  border: 1px solid var(--border); background: var(--surface); transition: all .2s; white-space: nowrap;
+}
+.net-btn:hover { color: var(--text); border-color: var(--border2); background: var(--surface2); }
 .net-foot { border-top: 1px solid var(--border); flex-wrap: wrap; }
-.net-foot b { color: var(--text); font-weight: 500; }
-.dots { display: flex; gap: 6px; }
+.net-foot b { color: var(--text); font-weight: 500; font-variant-numeric: tabular-nums; }
+.dots { display: flex; gap: 6px; flex-shrink: 0; }
 .dots i { width: 10px; height: 10px; border-radius: 50%; background: var(--border2); }
 .dots i:nth-child(1) { background: #ff5f57; } .dots i:nth-child(2) { background: #febc2e; } .dots i:nth-child(3) { background: #28c840; }
-.net { font-size: clamp(9px, 1.05vw, 13px); line-height: 1.2; padding: 18px 16px; color: var(--text3); white-space: pre; overflow: hidden; color: color-mix(in srgb, var(--text3) 55%, transparent); text-align: center; }
-.net .n, .net .a, .net .bp { font-weight: 700; }
-.net .n { color: var(--text2); } .net .a { color: var(--accent); text-shadow: 0 0 10px rgba(var(--accent-rgb), .8); }
-.net .p { color: var(--accent); } .net .bp { color: var(--accent2); text-shadow: 0 0 10px rgba(var(--accent2-rgb), .8); }
-.net .lbl { color: var(--text3); }
+.net-stage { position: relative; width: 100%; aspect-ratio: 16 / 10; min-height: 270px; }
+#net-canvas { display: block; width: 100%; height: 100%; }
 .spark { margin-left: auto; color: var(--accent); letter-spacing: -1px; }
 
 /* marquee */
