@@ -2,23 +2,23 @@
    TOKENS
    ============================================================ */
 :root {
-  --bg: #07090d;
-  --bg2: #0c1017;
-  --surface: rgba(255, 255, 255, 0.025);
-  --surface2: rgba(255, 255, 255, 0.05);
-  --border: rgba(148, 163, 184, 0.12);
-  --border2: rgba(148, 163, 184, 0.24);
-  --grid: rgba(148, 163, 184, 0.055);
-  --text: #e6edf3;
-  --text2: #a3b1c2;
-  --text3: #5d6b7e;
+  --bg: #141925;
+  --bg2: #1b2232;
+  --surface: rgba(255, 255, 255, 0.04);
+  --surface2: rgba(255, 255, 255, 0.075);
+  --border: rgba(148, 163, 184, 0.16);
+  --border2: rgba(148, 163, 184, 0.28);
+  --grid: rgba(148, 163, 184, 0.07);
+  --text: #f1f5f9;
+  --text2: #bac7d8;
+  --text3: #8394ab;
   --accent: #34d399;
   --accent-rgb: 52, 211, 153;
   --accent2: #60a5fa;
   --accent2-rgb: 96, 165, 250;
   --warn: #fbbf24;
-  --orb1: rgba(52, 211, 153, 0.16);
-  --orb2: rgba(96, 165, 250, 0.10);
+  --orb1: rgba(52, 211, 153, 0.20);
+  --orb2: rgba(96, 165, 250, 0.13);
 
   --sans: 'Space Grotesk', system-ui, sans-serif;
   --mono: 'JetBrains Mono', ui-monospace, monospace;
@@ -28,13 +28,13 @@
 }
 
 [data-theme="light"] {
-  --bg: #f3eee6;
-  --bg2: #ece5d9;
-  --surface: rgba(40, 30, 20, 0.025);
-  --surface2: rgba(40, 30, 20, 0.05);
+  --bg: #faf7f2;
+  --bg2: #ffffff;
+  --surface: rgba(20, 17, 13, 0.03);
+  --surface2: rgba(20, 17, 13, 0.06);
   --border: rgba(44, 36, 28, 0.10);
   --border2: rgba(44, 36, 28, 0.2);
-  --grid: rgba(44, 36, 28, 0.06);
+  --grid: rgba(44, 36, 28, 0.055);
   --text: #14110d;
   --text2: #4a4239;
   --text3: #8c8174;
@@ -43,7 +43,7 @@
   --accent2: #1d4ed8;
   --accent2-rgb: 29, 78, 216;
   --warn: #b45309;
-  --orb1: rgba(4, 120, 87, 0.14);
+  --orb1: rgba(4, 120, 87, 0.13);
   --orb2: rgba(29, 78, 216, 0.08);
 }
 
