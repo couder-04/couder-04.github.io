@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="en" data-theme="dark" data-mode="human">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Parth Tomar · couder-04</title>
+  <meta name="description" content="Parth Tomar: CS @ IIT Patna. Deep learning, computer vision and systems, usually built from scratch." />
+  <meta property="og:title" content="Parth Tomar · couder-04" />
+  <meta property="og:description" content="trains neural nets, builds things from scratch." />
+  <meta name="theme-color" content="#07090d" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%2307090d'/><text x='50%' y='56%' text-anchor='middle' dominant-baseline='middle' font-family='monospace' font-size='30' font-weight='700' fill='%2334d399'>pt</text></svg>" />
+  <script>
+    const t = localStorage.getItem('theme');
+    if (t) document.documentElement.dataset.theme = t;
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=JetBrains+Mono:ital,wght@0,400;0,500;0,700;1,400&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="orb" aria-hidden="true"></div>
+  <div class="cursor" aria-hidden="true"></div>
+  <div class="cursor-ring" aria-hidden="true"></div>
+  <div class="progress" aria-hidden="true"></div>
+
+  <!-- ============ NAV ============ -->
+  <header class="nav">
+    <a href="#top" class="logo mono">pt<span class="blink">_</span></a>
+    <nav class="links mono">
+      <a href="#work">work</a>
+      <a href="#lab">lab</a>
+      <a href="#about">about</a>
+      <a href="#stack">stack</a>
+      <a href="#" data-link="resume" target="_blank" rel="noopener" class="ext">resume ↗</a>
+      <a href="#contact">contact</a>
+    </nav>
+    <div class="actions mono">
+      <button class="chip" id="kbtn" aria-label="Open command palette"><kbd>⌘K</kbd></button>
+      <button class="chip" id="theme" aria-label="Toggle theme">◐</button>
+      <button class="chip" id="agent" aria-label="Toggle agent mode">[agent]</button>
+    </div>
+  </header>
+
+  <!-- ============ AGENT MODE ============ -->
+  <section id="agent-view" class="agent-view" hidden>
+    <div class="agent-bar mono">
+      <span>// plain-text view for LLMs and agents. same content, no styling.</span>
+      <button class="chip" id="copy-md">copy</button>
+    </div>
+    <pre id="agent-md" class="mono"></pre>
+  </section>
+
+  <main id="top">
+    <!-- ============ HERO ============ -->
+    <section class="hero">
+      <div class="intro">
+        <p class="prompt mono reveal"><span class="g">parth@couder-04</span>:<span class="b">~</span>$ <span id="typed"></span><span class="caret">▍</span></p>
+        <h1 class="name reveal">
+          <span class="line" data-name="first"></span>
+          <span class="line outline" data-name="last"></span>
+        </h1>
+        <p class="role reveal"><em data-bind="role"></em></p>
+        <div class="prose reveal" data-bind="bio"></div>
+        <ul class="highlights mono reveal" id="highlights"></ul>
+        <div class="stats reveal">
+          <div class="stat"><span class="k mono">REPOS</span><span class="v" data-count="repos">0</span><span class="s mono">github</span></div>
+          <div class="stat"><span class="k mono">STARS</span><span class="v" data-count="stars">0</span><span class="s mono">earned</span></div>
+          <div class="stat"><span class="k mono">LANGS</span><span class="v" data-count="langs">0</span><span class="s mono">shipped in</span></div>
+          <div class="stat"><span class="k mono">BASE</span><span class="v small">IITP</span><span class="s mono">cs · 2025–</span></div>
+        </div>
+        <div class="hero-links mono reveal" id="hero-links"></div>
+      </div>
+
+      <div class="net-wrap reveal" aria-hidden="true">
+        <div class="net-head mono">
+          <span class="dots"><i></i><i></i><i></i></span>
+          <span>train.py ─ forward / backward</span>
+        </div>
+        <pre class="net mono" id="net"></pre>
+        <div class="net-foot mono">
+          <span>epoch <b id="epoch">000</b></span>
+          <span>loss <b id="loss">2.3026</b></span>
+          <span>acc <b id="acc">0.10</b></span>
+          <span class="spark" id="spark"></span>
+        </div>
+      </div>
+    </section>
+
+    <div class="marquee mono" aria-hidden="true"><div class="track" id="marquee"></div></div>
+
+    <!-- ============ WORK ============ -->
+    <section id="work" class="section">
+      <h2 class="sec-title reveal"><span class="hash">#</span> work <span class="sub mono">things i'm proud of</span></h2>
+      <ol class="work" id="work-list"></ol>
+    </section>
+
+    <!-- ============ LAB ============ -->
+    <section id="lab" class="section">
+      <h2 class="sec-title reveal"><span class="hash">#</span> lab <span class="sub mono">experiments, benchmarks, side quests</span></h2>
+      <div class="filters mono reveal" id="filters"></div>
+      <div class="lab-grid" id="lab-grid"></div>
+    </section>
+
+    <!-- ============ ABOUT ============ -->
+    <section id="about" class="section">
+      <h2 class="sec-title reveal"><span class="hash">#</span> about</h2>
+      <div class="about">
+        <div class="about-text reveal">
+          <p class="lede">I like taking a black box apart and building it again from <em>first principles</em>.</p>
+          <p>That shows up everywhere in what I make: a tensor library in C++ so I know what <span class="mono">loss.backward()</span> actually does, an assembler and emulator so I understand the machine under the code, and an MNIST pipeline in pure NumPy before reaching for PyTorch.</p>
+          <p>Most of my time goes to <strong>deep learning and computer vision</strong>, plus the <strong>systems</strong> work that makes them usable: ANPR on real Indian roads, traffic signals that care about fuel, and evaluation harnesses that catch models lying.</p>
+          <p>Off the editor, I'm on Codeforces, reading papers I only half understand the first time, or training one more model "just to see".</p>
+        </div>
+        <aside class="about-card mono reveal">
+          <div class="row"><span>whoami</span><b data-bind="name"></b></div>
+          <div class="row"><span>at</span><b data-bind="school"></b></div>
+          <div class="row"><span>based</span><b data-bind="location"></b></div>
+          <div class="row"><span>focus</span><b>DL · CV · Systems</b></div>
+          <div class="row"><span>local time</span><b id="clock">--:--</b></div>
+          <div class="row"><span>last push</span><b id="lastpush">fetching…</b></div>
+          <div class="row"><span>status</span><b class="live"><i></i>open to internships</b></div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ============ STACK ============ -->
+    <section id="stack" class="section">
+      <h2 class="sec-title reveal"><span class="hash">#</span> stack</h2>
+      <div class="stack" id="stack-list"></div>
+    </section>
+
+    <!-- ============ CONTACT ============ -->
+    <section id="contact" class="section contact">
+      <p class="mono kicker reveal">// say hi</p>
+      <h2 class="big reveal">Got a model to train<br /><em>or a system to build?</em></h2>
+      <p class="reveal muted">I'm open to research collaborations, internships, open-source work, and good conversations about neural nets.</p>
+      <a class="email mono reveal" id="email-link" href="#"></a>
+      <div class="contact-links mono reveal" id="contact-links"></div>
+    </section>
+  </main>
+
+  <footer class="foot mono">
+    <span>parth tomar © <span id="year"></span></span>
+    <span class="muted">built by hand · no frameworks · <a href="https://github.com/couder-04/couder-04.github.io" target="_blank" rel="noopener">source ↗</a></span>
+  </footer>
+
+  <!-- ============ COMMAND PALETTE ============ -->
+  <div class="palette" id="palette" hidden>
+    <div class="palette-box">
+      <input id="pal-input" class="mono" placeholder="type a command or search…" autocomplete="off" spellcheck="false" />
+      <ul id="pal-list" class="mono"></ul>
+      <div class="pal-hint mono"><span>↑↓ navigate</span><span>↵ open</span><span>esc close</span></div>
+    </div>
+  </div>
+
+  <script src="data.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
