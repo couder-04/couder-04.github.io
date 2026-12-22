@@ -1,5 +1,5 @@
 /* ============================================================
-   script.js: renders everything from data.js + makes it move
+   script.js: renders everything from data.js + powers motion
    ============================================================ */
 (() => {
   const S = window.SITE;
@@ -11,56 +11,130 @@
   const gh = r => `https://github.com/${r}`;
   const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  /* ---------------- render ---------------- */
-  $('[data-name="first"]').textContent = P.first;
-  const last = $('[data-name="last"]');
-  last.textContent = P.last; last.dataset.text = P.last;
+  /* ---------------- toast helper ---------------- */
+  let toastTimer = null;
+  const showToast = html => {
+    const el = $('#toast');
+    if (!el) return;
+    el.innerHTML = html;
+    el.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => el.classList.remove('show'), 2400);
+  };
+
+  /* ---------------- render identity & hero ---------------- */
+  if (P.initials) $('#logo-init').textContent = P.initials;
+  if (P.yearTag) $('#logo-yr').textContent = P.yearTag;
+
+  const renderChars = (sel, word) => {
+    const el = $(sel);
+    if (!el) return;
+    el.innerHTML = [...word].map(ch => `<span class="ch">${esc(ch)}</span>`).join('');
+  };
+  renderChars('[data-name="first"]', P.first);
+  renderChars('[data-name="last"]', P.last);
+
+  $$('.name .ch').forEach(ch => {
+    ch.addEventListener('click', () => {
+      ch.classList.toggle('poked');
+      if ($$('.name .ch.poked').length === (P.first.length + P.last.length)) {
+        showToast('All letters activated · try <b>↑ ↑ ↓ ↓</b> next');
+      }
+    });
+  });
+
   $$('[data-bind]').forEach(el => {
     const k = el.dataset.bind;
     if (k === 'bio') el.innerHTML = P.bio.map(p => `<p>${p}</p>`).join('');
-    else el.textContent = P[k];
+    else if (P[k] != null) el.textContent = P[k];
   });
-  $$('[data-link]').forEach(a => a.href = P.links[a.dataset.link]);
+  $$('[data-link]').forEach(a => { if (P.links[a.dataset.link]) a.href = P.links[a.dataset.link]; });
   $('#highlights').innerHTML = S.highlights.map(h => `<li>${h}</li>`).join('');
   $('#year').textContent = new Date().getFullYear();
 
+  /* cycling "I build ___" line */
+  const cycleEl = $('#build-cycle');
+  if (cycleEl && Array.isArray(P.builds) && P.builds.length > 1 && !reduced) {
+    let bi = 0;
+    setInterval(() => {
+      cycleEl.classList.add('swap');
+      setTimeout(() => {
+        bi = (bi + 1) % P.builds.length;
+        cycleEl.textContent = P.builds[bi];
+        cycleEl.classList.remove('swap');
+      }, 300);
+    }, 2900);
+  }
+
   const linkSet = [
-    ['resume ↗', P.links.resume, 'primary'],
-    ['github', P.links.github], ['linkedin', P.links.linkedin], ['codeforces', P.links.codeforces],
-    ['email', `mailto:${P.email}`]
+    ['Resume ↗', P.links.resume, 'primary'],
+    ['GitHub', P.links.github],
+    ['LinkedIn', P.links.linkedin],
+    ['Codeforces', P.links.codeforces],
+    ['Email', `mailto:${P.email}`]
   ];
   $('#hero-links').innerHTML = linkSet.map(([t, h, c]) =>
     `<a class="btn ${c || ''}" href="${h}" target="_blank" rel="noopener">${t}</a>`).join('');
   $('#contact-links').innerHTML = linkSet.map(([t, h]) =>
     `<a href="${h}" target="_blank" rel="noopener">${t.replace(' ↗', '')} ↗</a>`).join('');
-  const em = $('#email-link');
-  em.textContent = P.email; em.href = `mailto:${P.email}`;
-  em.addEventListener('click', () => {
+
+  const copyEmail = (prevent = false, ev = null) => {
+    if (prevent && ev) ev.preventDefault();
     navigator.clipboard?.writeText(P.email);
-    em.classList.add('copied'); setTimeout(() => em.classList.remove('copied'), 1600);
-  });
+    showToast(`Copied <b>${esc(P.email)}</b> to clipboard`);
+  };
+  const em = $('#email-link');
+  em.textContent = P.email;
+  em.href = `mailto:${P.email}`;
+  em.addEventListener('click', () => copyEmail(false));
+  $('#copy-orb')?.addEventListener('click', ev => copyEmail(true, ev));
 
-  const marq = ['deep learning', 'computer vision', 'c++ from scratch', 'tensor runtimes', 'ANPR on indian roads',
-    'traffic simulation', 'VLM evaluation', 'neuroevolution', 'emulators & ISAs', 'pruning + quantization', 'iit patna'];
-  $('#marquee').innerHTML = [...marq, ...marq].map(m => `<span>${m}</span>`).join('');
+  /* ---------------- bold alternating marquee ---------------- */
+  const mWords = S.marquee || ['DEEP LEARNING', 'COMPUTER VISION', 'SYSTEMS'];
+  const mSeq = [...mWords, ...mWords];
+  $('#marquee').innerHTML = mSeq.map((w, i) =>
+    `<span class="${i % 2 ? 'm-out' : 'm-fill'}">${esc(w)}</span><i class="m-dot"></i>`
+  ).join('');
 
+  /* ---------------- about + metrics ---------------- */
+  if (P.aboutStatement) $('#about-statement').innerHTML = P.aboutStatement;
+  if (Array.isArray(S.metrics)) {
+    $('#metrics-grid').innerHTML = S.metrics.map(m => `
+      <div class="metric">
+        <div class="metric-num"><span>${esc(m.num)}</span><sup>${esc(m.sup || '')}</sup></div>
+        <p>${esc(m.desc)}</p>
+      </div>`).join('');
+  }
+
+  /* ---------------- selected work showcases ---------------- */
   $('#work-list').innerHTML = S.featured.map((p, i) => `
-    <li class="work-item reveal" data-repo="${p.repo}">
-      <a class="row" href="${gh(p.repo)}" target="_blank" rel="noopener">
-        <span class="num">${String(i + 1).padStart(2, '0')}</span>
-        <div>
-          <h3>${esc(p.title)} <span class="badge ${p.status === 'active' ? 'active' : ''}">${p.status}</span><span class="badge stars" hidden></span></h3>
-          <p>${esc(p.blurb)}</p>
+    <li class="work-item ${p.media ? 'has-media' : ''} reveal" data-repo="${p.repo}" data-cursor="OPEN ↗">
+      <a class="work-link" href="${gh(p.repo)}" target="_blank" rel="noopener">
+        <div class="work-body">
+          <div class="work-top">
+            <span class="work-num">${String(i + 1).padStart(2, '0')}</span>
+            <span class="work-eyebrow">${esc(p.eyebrow || p.cat)} · ${esc(p.year)}</span>
+            <span class="badge ${p.status === 'active' ? 'active' : ''}">${esc(p.status)}</span>
+            <span class="badge stars" hidden></span>
+          </div>
+          <h3>${esc(p.title)} <span class="go">↗</span></h3>
+          ${p.subtitle ? `<p class="work-sub">${esc(p.subtitle)}</p>` : ''}
+          <p class="work-blurb">${esc(p.blurb)}</p>
+          ${p.code ? `<pre class="work-code">${esc(p.code)}</pre>` : ''}
           <div class="tags">${p.tags.map(t => `<span class="tag">${esc(t)}</span>`).join('')}</div>
-          <div class="meta">${p.repo}${p.extra ? ' · ' + p.extra : ''} · ${p.year}</div>
         </div>
-        <span class="go">↗</span>
+        ${p.media ? `
+          <figure class="work-media">
+            <img src="${esc(p.media)}" alt="${esc(p.title)} preview" loading="lazy" />
+            ${p.mediaCaption ? `<figcaption>${esc(p.mediaCaption)}</figcaption>` : ''}
+          </figure>` : ''}
       </a>
     </li>`).join('');
 
+  /* ---------------- lab grid & filters ---------------- */
   $('#lab-grid').innerHTML = S.lab.map(p => `
-    <a class="card reveal" data-cat="${p.cat}" data-repo="${p.repo}" href="${gh(p.repo)}" target="_blank" rel="noopener">
-      <div class="top"><span>${p.cat}</span><span class="st"></span><span>↗</span></div>
+    <a class="card reveal" data-cat="${p.cat}" data-repo="${p.repo}" data-cursor="CODE ↗" href="${gh(p.repo)}" target="_blank" rel="noopener">
+      <div class="top"><span>${esc(p.cat)}</span><span class="st"></span><span>↗</span></div>
       <h4>${esc(p.title)}</h4>
       <p>${esc(p.blurb)}</p>
       <div class="tags">${p.tags.map(t => `<span class="tag">${esc(t)}</span>`).join('')}</div>
@@ -77,18 +151,64 @@
     $$('.card').forEach(c => c.classList.toggle('hide', b.dataset.f !== 'all' && c.dataset.cat !== b.dataset.f));
   });
 
-  $('#stack-list').innerHTML = Object.entries(S.stack).map(([k, v]) => `
-    <div class="stack-row reveal"><span class="label">${k}</span><div class="items">${v.map(x => `<span>${x}</span>`).join('')}</div></div>`).join('');
+  /* ---------------- interactive stack ---------------- */
+  const defaultHint = "Hover or tap any tool below to see where I've used it in production or research.";
+  const hintEl = $('#stack-hint');
+  let pinnedTool = null;
+
+  $('#stack-list').innerHTML = Object.entries(S.stack).map(([group, list]) => `
+    <div class="stack-row reveal">
+      <span class="label">${esc(group)}</span>
+      <div class="items">
+        ${list.map(item => {
+          const obj = typeof item === 'string' ? { name: item, used: `<b>${esc(item)}</b> — core part of my daily toolkit.` } : item;
+          return `<button type="button" class="tool-item" data-used="${esc(obj.used)}">${esc(obj.name)}</button>`;
+        }).join('')}
+      </div>
+    </div>`).join('');
+
+  const showToolHint = btn => {
+    if (!btn || !hintEl) return;
+    hintEl.innerHTML = btn.dataset.used;
+    hintEl.classList.add('on');
+  };
+  const clearToolHint = () => {
+    if (pinnedTool) return showToolHint(pinnedTool);
+    if (!hintEl) return;
+    hintEl.textContent = defaultHint;
+    hintEl.classList.remove('on');
+  };
+
+  $$('.tool-item').forEach(btn => {
+    btn.addEventListener('mouseenter', () => showToolHint(btn));
+    btn.addEventListener('focus', () => showToolHint(btn));
+    btn.addEventListener('mouseleave', clearToolHint);
+    btn.addEventListener('blur', clearToolHint);
+    btn.addEventListener('click', () => {
+      const same = pinnedTool === btn;
+      $$('.tool-item').forEach(b => b.classList.remove('active'));
+      pinnedTool = same ? null : btn;
+      if (pinnedTool) { pinnedTool.classList.add('active'); showToolHint(pinnedTool); }
+      else clearToolHint();
+    });
+  });
 
   /* ---------------- typed prompt ---------------- */
-  const cmds = ['whoami', 'python train.py --from-scratch', 'make -j8 cortexcpp', 'cat interests.txt', './emulate prog.asm', 'git push origin main'];
+  const cmds = [
+    'whoami',
+    'clang++ -std=c++17 -O2 cortexcpp',
+    'python train.py --from-scratch',
+    './emu -trace -dump prog.o',
+    'bash scripts/demo.sh --truthvis'
+  ];
   (function type(ci = 0, i = 0, del = false) {
     const el = $('#typed'), c = cmds[ci];
+    if (!el) return;
     el.textContent = c.slice(0, i);
-    if (!del && i < c.length) return setTimeout(() => type(ci, i + 1), 55 + Math.random() * 60);
+    if (!del && i < c.length) return setTimeout(() => type(ci, i + 1), 50 + Math.random() * 55);
     if (!del) return setTimeout(() => type(ci, i, true), 1800);
-    if (i > 0) return setTimeout(() => type(ci, i - 1, true), 25);
-    setTimeout(() => type((ci + 1) % cmds.length, 0), 300);
+    if (i > 0) return setTimeout(() => type(ci, i - 1, true), 24);
+    setTimeout(() => type((ci + 1) % cmds.length, 0), 280);
   })();
 
   /* ---------------- LIVE MLP TRAINING VISUALIZER ---------------- */
@@ -104,7 +224,7 @@
     let grads = ARCH.map(n => Array(n).fill(0));
     let epoch = 0, adamT = 0, lastLoss = 0.6931, lastAcc = 0.5, lastGrad = 0, hold = 0;
     const losses = [];
-    let animT = 0; // 0..1 forward, 1..2 backward
+    let animT = 0;
 
     const randn = () => {
       let u = 0, v = 0;
@@ -256,12 +376,10 @@
       const accRgb = cs.getPropertyValue('--accent-rgb').trim() || '52, 211, 153';
       const acc2 = cs.getPropertyValue('--accent2').trim() || '#60a5fa';
       const acc2Rgb = cs.getPropertyValue('--accent2-rgb').trim() || '96, 165, 250';
-      const txt = cs.getPropertyValue('--text').trim() || '#e6edf3';
-      const txt3 = cs.getPropertyValue('--text3').trim() || '#5d6b7e';
-      const brd = cs.getPropertyValue('--border').trim() || 'rgba(148,163,184,0.12)';
-      const bg2 = cs.getPropertyValue('--bg2').trim() || '#0c1017';
+      const txt3 = cs.getPropertyValue('--text3').trim() || '#8394ab';
+      const brd = cs.getPropertyValue('--border').trim() || 'rgba(148,163,184,0.16)';
+      const bg2 = cs.getPropertyValue('--bg2').trim() || '#1b2232';
 
-      // layout: left 62% network graph, right 38% live decision boundary
       const pad = 20, splitX = Math.round(w * 0.62);
       const netW = splitX - pad * 1.5, netH = h - pad * 2 - 14;
       const layerX = ARCH.map((_, l) => pad + 18 + (l / (ARCH.length - 1)) * (netW - 36));
@@ -271,46 +389,42 @@
       })));
 
       const isBwd = animT >= 1;
-      const pGlobal = isBwd ? animT - 1 : animT; // 0..1 across 3 layer gaps
+      const pGlobal = isBwd ? animT - 1 : animT;
       const gapCount = ARCH.length - 1;
       const activeGap = Math.min(gapCount - 1, Math.floor(pGlobal * gapCount));
       const gapT = (pGlobal * gapCount) - activeGap;
       const curL = isBwd ? (gapCount - 1 - activeGap) : activeGap;
 
-      // subtle divider
       ctx.strokeStyle = brd; ctx.lineWidth = 1;
       ctx.beginPath(); ctx.moveTo(splitX, 14); ctx.lineTo(splitX, h - 14); ctx.stroke();
 
-      // draw edges weighted by real W
       for (let l = 0; l < W.length; l++) {
         for (let j = 0; j < W[l].length; j++) {
           for (let i = 0; i < W[l][j].length; i++) {
             const wt = W[l][j][i], mag = Math.min(1, Math.abs(wt) / 2.2);
             const a = pos[l][i], b = pos[l + 1][j];
             const rgb = wt >= 0 ? accRgb : acc2Rgb;
-            ctx.strokeStyle = `rgba(${rgb}, ${0.08 + mag * 0.5})`;
-            ctx.lineWidth = 0.7 + mag * 1.9;
+            ctx.strokeStyle = `rgba(${rgb}, ${0.11 + mag * 0.52})`;
+            ctx.lineWidth = 0.75 + mag * 1.9;
             ctx.beginPath();
             const mx = (a.x + b.x) * 0.5;
             ctx.moveTo(a.x, a.y);
             ctx.bezierCurveTo(mx, a.y, mx, b.y, b.x, b.y);
             ctx.stroke();
 
-            // animated pulse on active layer
             if (!reduced && hold === 0 && l === curL && mag > 0.16) {
               const t = isBwd ? 1 - gapT : gapT;
               const inv = 1 - t;
               const px = inv * inv * inv * a.x + 3 * inv * inv * t * mx + 3 * inv * t * t * mx + t * t * t * b.x;
               const py = inv * inv * inv * a.y + 3 * inv * inv * t * a.y + 3 * inv * t * t * b.y + t * t * t * b.y;
               const prgb = isBwd ? acc2Rgb : accRgb;
-              ctx.fillStyle = `rgba(${prgb}, ${0.55 + mag * 0.45})`;
-              ctx.beginPath(); ctx.arc(px, py, 1.5 + mag * 1.4, 0, Math.PI * 2); ctx.fill();
+              ctx.fillStyle = `rgba(${prgb}, ${0.6 + mag * 0.4})`;
+              ctx.beginPath(); ctx.arc(px, py, 1.6 + mag * 1.4, 0, Math.PI * 2); ctx.fill();
             }
           }
         }
       }
 
-      // draw neurons
       const labels = ['x₁,x₂', 'h₁ (6)', 'h₂ (6)', 'ŷ'];
       ctx.font = '10px "JetBrains Mono", monospace';
       ctx.textAlign = 'center';
@@ -321,22 +435,20 @@
           const val = isBwd ? Math.min(1, (grads[l]?.[j] || 0) * 3.5) : Math.min(1, acts[l]?.[j] || 0.2);
           const r = l === 0 || l === ARCH.length - 1 ? 8 : 6.5;
           const rgb = isBwd ? acc2Rgb : accRgb;
-          // glow halo
           if (val > 0.25) {
-            ctx.fillStyle = `rgba(${rgb}, ${val * 0.22})`;
+            ctx.fillStyle = `rgba(${rgb}, ${val * 0.24})`;
             ctx.beginPath(); ctx.arc(n.x, n.y, r + 4.5, 0, Math.PI * 2); ctx.fill();
           }
           ctx.fillStyle = bg2;
           ctx.beginPath(); ctx.arc(n.x, n.y, r, 0, Math.PI * 2); ctx.fill();
-          ctx.fillStyle = `rgba(${rgb}, ${0.15 + val * 0.78})`;
+          ctx.fillStyle = `rgba(${rgb}, ${0.18 + val * 0.76})`;
           ctx.beginPath(); ctx.arc(n.x, n.y, r - 1.5, 0, Math.PI * 2); ctx.fill();
-          ctx.strokeStyle = `rgba(${rgb}, ${0.45 + val * 0.55})`;
+          ctx.strokeStyle = `rgba(${rgb}, ${0.5 + val * 0.5})`;
           ctx.lineWidth = 1.25;
           ctx.beginPath(); ctx.arc(n.x, n.y, r, 0, Math.PI * 2); ctx.stroke();
         });
       });
 
-      // right panel: real 2D decision boundary heatmap
       const boxPad = 16;
       const availW = w - splitX - boxPad * 2, availH = h - boxPad * 2 - 26;
       const side = Math.max(80, Math.min(availW, availH));
@@ -355,19 +467,17 @@
           const p = forward(x1, x2)[W.length][0];
           const conf = Math.abs(p - 0.5) * 2;
           const rgb = p >= 0.5 ? accRgb : acc2Rgb;
-          ctx.fillStyle = `rgba(${rgb}, ${(isLight ? 0.08 : 0.06) + conf * (isLight ? 0.32 : 0.36)})`;
+          ctx.fillStyle = `rgba(${rgb}, ${(isLight ? 0.08 : 0.08) + conf * (isLight ? 0.30 : 0.36)})`;
           ctx.fillRect(bx + gx * cell, by + gy * cell, cell + 0.6, cell + 0.6);
         }
       }
 
-      // subtle center axes
       ctx.strokeStyle = brd; ctx.lineWidth = 1;
       ctx.beginPath();
       ctx.moveTo(bx + side / 2, by); ctx.lineTo(bx + side / 2, by + side);
       ctx.moveTo(bx, by + side / 2); ctx.lineTo(bx + side, by + side / 2);
       ctx.stroke();
 
-      // data points
       for (const [x1, x2, y] of data) {
         const px = bx + ((x1 + 1.15) / 2.3) * side;
         const py = by + ((1.15 - x2) / 2.3) * side;
@@ -378,14 +488,10 @@
       }
       ctx.restore();
 
-      // plot frame + caption
       ctx.strokeStyle = brd; ctx.lineWidth = 1;
       ctx.beginPath(); ctx.roundRect(bx, by, side, side, 8); ctx.stroke();
       ctx.fillStyle = txt3; ctx.textAlign = 'center';
       ctx.fillText(hold > 0 ? 'decision boundary · converged ✓' : 'decision boundary (live)', bx + side / 2, h - 10);
-
-      // tiny legend top-right of plot
-      ctx.fillStyle = txt; ctx.font = '9.5px "JetBrains Mono", monospace';
       ctx.restore();
     };
 
@@ -427,7 +533,7 @@
     requestAnimationFrame(frame);
   })();
 
-  /* ---------------- GitHub live data ---------------- */
+  /* ---------------- GitHub live data + IST clocks ---------------- */
   const setCount = (k, v) => {
     const el = $(`[data-count="${k}"]`); if (!el) return;
     if (reduced) return el.textContent = v;
@@ -456,71 +562,128 @@
         const st = $('.st', el); if (st) st.textContent = `★ ${r.stargazers_count}`;
       });
     })
-    .catch(() => showStats(35, 25, 7));
+    .catch(() => showStats(36, 25, 7));
   fetch(`https://api.github.com/users/${P.handle}/events/public?per_page=30`)
     .then(r => r.ok ? r.json() : Promise.reject())
     .then(ev => {
       const p = ev.find(e => e.type === 'PushEvent') || ev[0];
-      $('#lastpush').innerHTML = p ? `<a href="${gh(p.repo.name)}" target="_blank" rel="noopener">${p.repo.name.split('/')[1]}</a> · ${ago(p.created_at)}` : 'a while ago';
+      $('#lastpush').innerHTML = p ? `<a href="${gh(p.repo.name)}" target="_blank" rel="noopener">${p.repo.name.split('/')[1]}</a> · ${ago(p.created_at)}` : 'recently';
     })
     .catch(() => $('#lastpush').textContent = 'recently');
 
-  const clock = () => $('#clock').textContent = new Date().toLocaleTimeString('en-IN', { timeZone: 'Asia/Kolkata', hour: '2-digit', minute: '2-digit', hour12: false }) + ' IST';
+  const clock = () => {
+    const t = new Date().toLocaleTimeString('en-IN', { timeZone: 'Asia/Kolkata', hour: '2-digit', minute: '2-digit', hour12: false });
+    if ($('#clock')) $('#clock').textContent = t + ' IST';
+    if ($('#hero-clock')) $('#hero-clock').textContent = t + ' IST';
+    if ($('#foot-clock')) $('#foot-clock').textContent = t;
+  };
   clock(); setInterval(clock, 15000);
 
-  /* ---------------- scroll fx ---------------- */
+  /* ---------------- scroll reveals + smart nav ---------------- */
   const io = new IntersectionObserver(es => es.forEach((e, i) => {
-    if (e.isIntersecting) { setTimeout(() => e.target.classList.add('in'), (i % 6) * 70); io.unobserve(e.target); }
-  }), { threshold: 0.08, rootMargin: '0px 0px -40px 0px' });
+    if (e.isIntersecting) { setTimeout(() => e.target.classList.add('in'), (i % 6) * 65); io.unobserve(e.target); }
+  }), { threshold: 0.06, rootMargin: '0px 0px -36px 0px' });
   $$('.reveal').forEach(el => io.observe(el));
 
+  const nav = $('#nav');
   const navLinks = $$('.links a[href^="#"]');
   const secs = navLinks.map(a => $(a.getAttribute('href'))).filter(Boolean);
   const orb = $('.orb'), bar = $('.progress');
+  let lastY = scrollY;
   const onScroll = () => {
-    const y = scrollY, h = document.documentElement.scrollHeight - innerHeight;
+    const y = scrollY, h = Math.max(1, document.documentElement.scrollHeight - innerHeight);
     bar.style.width = `${(y / h) * 100}%`;
-    let cur = null; secs.forEach(s => { if (s.offsetTop - 160 <= y) cur = s.id; });
+    if (y > 260 && y > lastY + 8) nav?.classList.add('hidden');
+    else if (y < lastY - 6 || y <= 140) nav?.classList.remove('hidden');
+    lastY = y;
+
+    let cur = null; secs.forEach(s => { if (s.offsetTop - 180 <= y) cur = s.id; });
     navLinks.forEach(a => a.classList.toggle('active', a.getAttribute('href') === `#${cur}`));
-    const p = y / (h || 1);
+    const p = y / h;
     orb.style.left = `${70 - 45 * Math.sin(p * Math.PI)}%`;
     orb.style.top = `${30 + 40 * p}%`;
   };
   addEventListener('scroll', onScroll, { passive: true }); onScroll();
 
-  /* ---------------- cursor + card glow ---------------- */
+  /* ---------------- contextual cursor + spotlight + magnetic orb ---------------- */
   if (matchMedia('(hover: hover) and (pointer: fine)').matches && !reduced) {
     document.body.classList.add('has-cursor');
-    const dot = $('.cursor'), ring = $('.cursor-ring');
+    const dot = $('.cursor'), ring = $('.cursor-ring'), lbl = $('#cursor-label');
     let mx = innerWidth / 2, my = innerHeight / 2, rx = mx, ry = my;
     addEventListener('mousemove', e => { mx = e.clientX; my = e.clientY; dot.style.left = mx + 'px'; dot.style.top = my + 'px'; });
     (function loop() { rx += (mx - rx) * .16; ry += (my - ry) * .16; ring.style.left = rx + 'px'; ring.style.top = ry + 'px'; requestAnimationFrame(loop); })();
-    document.addEventListener('mouseover', e => ring.classList.toggle('hover', !!e.target.closest('a,button,.card')));
-  } else { $('.cursor').remove(); $('.cursor-ring').remove(); }
+    document.addEventListener('mouseover', e => {
+      const ctxTarget = e.target.closest('[data-cursor]');
+      if (ctxTarget) {
+        lbl.textContent = ctxTarget.dataset.cursor;
+        dot.classList.add('big');
+        ring.classList.add('hide');
+      } else {
+        dot.classList.remove('big');
+        ring.classList.remove('hide');
+        ring.classList.toggle('hover', !!e.target.closest('a,button'));
+      }
+    });
+  } else { $('.cursor')?.remove(); $('.cursor-ring')?.remove(); }
+
   document.addEventListener('pointermove', e => {
-    const c = e.target.closest('.card'); if (!c) return;
-    const r = c.getBoundingClientRect();
-    c.style.setProperty('--mx', `${e.clientX - r.left}px`); c.style.setProperty('--my', `${e.clientY - r.top}px`);
+    const spot = e.target.closest('.card, .work-item');
+    if (spot) {
+      const r = spot.getBoundingClientRect();
+      spot.style.setProperty('--mx', `${e.clientX - r.left}px`);
+      spot.style.setProperty('--my', `${e.clientY - r.top}px`);
+    }
   });
+
+  const ctaOrb = $('#copy-orb');
+  if (ctaOrb && !reduced) {
+    ctaOrb.addEventListener('pointermove', e => {
+      const r = ctaOrb.getBoundingClientRect();
+      const dx = e.clientX - (r.left + r.width / 2);
+      const dy = e.clientY - (r.top + r.height / 2);
+      ctaOrb.style.transform = `translate(${dx * 0.22}px, ${dy * 0.22}px)`;
+    });
+    ctaOrb.addEventListener('pointerleave', () => { ctaOrb.style.transform = ''; });
+  }
 
   /* ---------------- theme + agent mode ---------------- */
   const root = document.documentElement;
-  $('#theme').addEventListener('click', () => {
+  const toggleTheme = () => {
     const t = root.dataset.theme === 'light' ? 'dark' : 'light';
-    root.dataset.theme = t; localStorage.setItem('theme', t);
-  });
+    root.dataset.theme = t;
+    localStorage.setItem('theme', t);
+    showToast(`Theme · <b>${t}</b>`);
+  };
+  $('#theme').addEventListener('click', toggleTheme);
 
   const toMarkdown = () => [
     `# ${P.name} (@${P.handle})`, '', `> ${P.role}`, '',
-    `${P.school} · ${P.location}`, '',
+    `${P.schoolFull} (${P.degree}) · ${P.location}`, '',
+    strip(P.aboutStatement || ''), '',
     ...P.bio.map(strip), '',
-    '## Links', ...Object.entries(P.links).map(([k, v]) => `- ${k}: ${v}`), `- email: ${P.email}`, '',
-    '## Now', ...S.highlights.map(h => `- ${strip(h)}`), '',
-    '## Featured work', ...S.featured.flatMap((p, i) => [
-      `### ${String(i + 1).padStart(2, '0')}. ${p.title} [${p.status}, ${p.year}]`, p.blurb, `stack: ${p.tags.join(', ')}`, `repo: ${gh(p.repo)}${p.extra ? ' , ' + gh(p.extra) : ''}`, '']),
-    '## Lab', ...S.lab.map(p => `- ${p.title} (${p.cat}): ${p.blurb} ${gh(p.repo)}`), '',
-    '## Stack', ...Object.entries(S.stack).map(([k, v]) => `- ${k}: ${v.join(', ')}`), ''
+    '## Impact & Highlights',
+    ...(S.metrics || []).map(m => `- ${m.num}${m.sup}: ${m.desc}`),
+    ...S.highlights.map(h => `- ${strip(h)}`), '',
+    '## Links',
+    ...Object.entries(P.links).map(([k, v]) => `- ${k}: ${v}`),
+    `- email: ${P.email}`, '',
+    '## Selected Work',
+    ...S.featured.flatMap((p, i) => [
+      `### ${String(i + 1).padStart(2, '0')}. ${p.title} [${p.status}, ${p.year}]`,
+      p.subtitle ? `*${p.subtitle}*` : '',
+      p.blurb,
+      `stack: ${p.tags.join(', ')}`,
+      `repo: ${gh(p.repo)}${p.extra ? ' , ' + gh(p.extra) : ''}`, ''
+    ].filter(Boolean)),
+    '## Lab & Benchmarks',
+    ...S.lab.map(p => `- ${p.title} (${p.cat}): ${p.blurb} — ${gh(p.repo)}`), '',
+    '## Stack & Where Used',
+    ...Object.entries(S.stack).flatMap(([k, v]) => [
+      `### ${k}`,
+      ...v.map(it => typeof it === 'string' ? `- ${it}` : `- ${it.name}: ${strip(it.used)}`), ''
+    ])
   ].join('\n');
+
   const setMode = m => {
     root.dataset.mode = m;
     $('#agent-view').hidden = m !== 'agent';
@@ -530,23 +693,48 @@
     scrollTo({ top: 0 });
   };
   $('#agent').addEventListener('click', () => setMode(root.dataset.mode === 'agent' ? 'human' : 'agent'));
-  $('#copy-md').addEventListener('click', e => { navigator.clipboard?.writeText(toMarkdown()); e.target.textContent = 'copied ✓'; setTimeout(() => e.target.textContent = 'copy', 1500); });
+  $('#copy-md').addEventListener('click', e => {
+    navigator.clipboard?.writeText(toMarkdown());
+    e.target.textContent = 'copied ✓';
+    showToast('Copied agent Markdown to clipboard');
+    setTimeout(() => e.target.textContent = 'copy markdown', 1500);
+  });
   if (location.hash === '#agent') setMode('agent');
 
-  /* ---------------- command palette ---------------- */
+  /* ---------------- command palette, ? shortcuts & ↑↑↓↓ dev inspector ---------------- */
   const open = u => window.open(u, '_blank', 'noopener');
-  const go = id => { setMode('human'); setTimeout(() => $(id)?.scrollIntoView({ behavior: 'smooth' }), 30); };
+  const go = id => { setMode('human'); nav?.classList.remove('hidden'); setTimeout(() => $(id)?.scrollIntoView({ behavior: 'smooth' }), 30); };
+  const keysModal = $('#keys-modal');
+  const openKeys = () => { pal.hidden = true; keysModal.hidden = false; };
+  const closeKeys = () => { keysModal.hidden = true; };
+  $('#keys-btn')?.addEventListener('click', openKeys);
+  $('#keys-close')?.addEventListener('click', closeKeys);
+  keysModal?.addEventListener('click', e => { if (e.target === keysModal) closeKeys(); });
+
+  const toggleDev = force => {
+    const on = typeof force === 'boolean' ? force : !root.classList.contains('dev-mode');
+    root.classList.toggle('dev-mode', on);
+    $('#dev-badge').hidden = !on;
+    showToast(on ? 'Blueprint inspector · <b>ON</b>' : 'Blueprint inspector · <b>OFF</b>');
+  };
+  $('#dev-badge')?.addEventListener('click', () => toggleDev(false));
+
   const items = [
-    ...['work', 'lab', 'about', 'stack', 'contact'].map(s => ({ t: `go to ${s}`, k: 'section', run: () => go('#' + s) })),
+    ...[['about', 'About & Metrics'], ['work', 'Selected Work'], ['lab', 'The Lab'], ['stack', 'Interactive Stack'], ['contact', 'Contact']].map(([id, label]) => ({
+      t: `go to ${label}`, k: 'section', run: () => go('#' + id)
+    })),
     { t: 'open resume', k: 'link', run: () => open(P.links.resume) },
     { t: 'open github', k: 'link', run: () => open(P.links.github) },
     { t: 'open linkedin', k: 'link', run: () => open(P.links.linkedin) },
     { t: 'open codeforces', k: 'link', run: () => open(P.links.codeforces) },
-    { t: 'copy email', k: 'action', run: () => navigator.clipboard?.writeText(P.email) },
-    { t: 'toggle theme', k: 'action', run: () => $('#theme').click() },
-    { t: 'toggle agent mode', k: 'action', run: () => $('#agent').click() },
+    { t: 'copy email to clipboard', k: 'action', run: () => copyEmail(false) },
+    { t: 'toggle dark / light theme (T)', k: 'action', run: toggleTheme },
+    { t: 'toggle agent markdown mode (A)', k: 'action', run: () => $('#agent').click() },
+    { t: 'keyboard shortcuts (?)', k: 'action', run: openKeys },
+    { t: 'toggle blueprint inspector (↑↑↓↓)', k: 'secret', run: () => toggleDev() },
     ...[...S.featured, ...S.lab].map(p => ({ t: p.title, k: 'project', run: () => open(gh(p.repo)) }))
   ];
+
   const pal = $('#palette'), inp = $('#pal-input'), ul = $('#pal-list');
   let shown = [], sel = 0;
   const draw = () => {
@@ -556,19 +744,39 @@
     ul.innerHTML = shown.map((i, n) => `<li class="${n === sel ? 'sel' : ''}" data-n="${n}"><span>${esc(i.t)}</span><small>${i.k}</small></li>`).join('') || '<li>no matches</li>';
     $('li.sel', ul)?.scrollIntoView({ block: 'nearest' });
   };
-  const openPal = () => { pal.hidden = false; inp.value = ''; sel = 0; draw(); inp.focus(); };
+  const openPal = () => { closeKeys(); pal.hidden = false; inp.value = ''; sel = 0; draw(); inp.focus(); };
   const closePal = () => pal.hidden = true;
   $('#kbtn').addEventListener('click', openPal);
   pal.addEventListener('click', e => { if (e.target === pal) closePal(); const li = e.target.closest('li[data-n]'); if (li) { closePal(); shown[+li.dataset.n].run(); } });
   inp.addEventListener('input', () => { sel = 0; draw(); });
+
+  const jumpMap = { '0': '#top', '1': '#about', '2': '#work', '3': '#lab', '4': '#stack', '5': '#contact' };
+  const seq = [];
   addEventListener('keydown', e => {
     if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); pal.hidden ? openPal() : closePal(); return; }
-    if (pal.hidden) { if (e.key === '/' && !/input|textarea/i.test(document.activeElement.tagName)) { e.preventDefault(); openPal(); } return; }
-    if (e.key === 'Escape') closePal();
-    else if (e.key === 'ArrowDown') { sel = (sel + 1) % shown.length; draw(); e.preventDefault(); }
-    else if (e.key === 'ArrowUp') { sel = (sel - 1 + shown.length) % shown.length; draw(); e.preventDefault(); }
-    else if (e.key === 'Enter' && shown[sel]) { closePal(); shown[sel].run(); }
+    if (!pal.hidden) {
+      if (e.key === 'Escape') closePal();
+      else if (e.key === 'ArrowDown') { sel = (sel + 1) % Math.max(1, shown.length); draw(); e.preventDefault(); }
+      else if (e.key === 'ArrowUp') { sel = (sel - 1 + shown.length) % Math.max(1, shown.length); draw(); e.preventDefault(); }
+      else if (e.key === 'Enter' && shown[sel]) { closePal(); shown[sel].run(); }
+      return;
+    }
+    if (!keysModal.hidden) {
+      if (e.key === 'Escape' || e.key === '?') closeKeys();
+      return;
+    }
+    if (e.key === 'Escape' && root.classList.contains('dev-mode')) { toggleDev(false); return; }
+    if (/input|textarea/i.test(document.activeElement?.tagName || '') || e.metaKey || e.ctrlKey || e.altKey) return;
+
+    seq.push(e.key); if (seq.length > 4) seq.shift();
+    if (seq.join(',') === 'ArrowUp,ArrowUp,ArrowDown,ArrowDown') { toggleDev(); seq.length = 0; return; }
+
+    if (e.key === '/') { e.preventDefault(); openPal(); }
+    else if (e.key === '?') { e.preventDefault(); openKeys(); }
+    else if (jumpMap[e.key]) { e.preventDefault(); go(jumpMap[e.key]); }
+    else if (e.key.toLowerCase() === 't') { e.preventDefault(); toggleTheme(); }
+    else if (e.key.toLowerCase() === 'a') { e.preventDefault(); $('#agent').click(); }
   });
 
-  console.log('%c hey, you opened devtools. press ⌘K, or check out github.com/couder-04 ', 'background:#34d399;color:#07090d;padding:4px 8px;border-radius:4px;font-family:monospace');
+  console.log('%c PT ©26 · press ? for shortcuts, ⌘K to search, or ↑↑↓↓ for blueprint mode ', 'background:#34d399;color:#081217;padding:4px 8px;border-radius:4px;font-family:monospace;font-weight:bold');
 })();

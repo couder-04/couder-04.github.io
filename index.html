@@ -4,49 +4,49 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Parth Tomar · couder-04</title>
-  <meta name="description" content="Parth Tomar: CS @ IIT Patna. Deep learning, computer vision and systems, usually built from scratch." />
+  <meta name="description" content="Parth Tomar — CS @ IIT Patna. Deep learning runtimes, computer vision and bare-metal systems built from scratch." />
   <meta property="og:title" content="Parth Tomar · couder-04" />
   <meta property="og:description" content="trains neural nets, builds things from scratch." />
   <meta name="theme-color" content="#141925" />
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%2307090d'/><text x='50%' y='56%' text-anchor='middle' dominant-baseline='middle' font-family='monospace' font-size='30' font-weight='700' fill='%2334d399'>pt</text></svg>" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%23141925'/><text x='50%' y='56%' text-anchor='middle' dominant-baseline='middle' font-family='monospace' font-size='28' font-weight='800' fill='%2334d399'>PT</text></svg>" />
   <script>
     const t = localStorage.getItem('theme');
     if (t) document.documentElement.dataset.theme = t;
   </script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=JetBrains+Mono:ital,wght@0,400;0,500;0,700;1,400&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="style.css?v=3" />
+  <link href="https://fonts.googleapis.com/css2?family=Anybody:wdth,wght@75..135,600..900&family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:ital,wght@0,400;0,500;0,700;1,400&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css?v=4" />
 </head>
 <body>
   <div class="orb" aria-hidden="true"></div>
-  <div class="cursor" aria-hidden="true"></div>
+  <div class="cursor" aria-hidden="true"><span id="cursor-label">OPEN ↗</span></div>
   <div class="cursor-ring" aria-hidden="true"></div>
   <div class="progress" aria-hidden="true"></div>
 
   <!-- ============ NAV ============ -->
-  <header class="nav">
-    <a href="#top" class="logo mono">pt<span class="blink">_</span></a>
-    <nav class="links mono">
-      <a href="#work">work</a>
-      <a href="#lab">lab</a>
-      <a href="#about">about</a>
-      <a href="#stack">stack</a>
-      <a href="#" data-link="resume" target="_blank" rel="noopener" class="ext">resume ↗</a>
-      <a href="#contact">contact</a>
+  <header class="nav" id="nav">
+    <a href="#top" class="logo"><span id="logo-init">PT</span><sup class="mono" id="logo-yr">©26</sup></a>
+    <nav class="links">
+      <a href="#about">About</a>
+      <a href="#work">Work</a>
+      <a href="#lab">Lab</a>
+      <a href="#stack">Stack</a>
+      <a href="#" data-link="resume" target="_blank" rel="noopener" class="ext">Resume ↗</a>
     </nav>
     <div class="actions mono">
-      <button class="chip" id="kbtn" aria-label="Open command palette"><kbd>⌘K</kbd></button>
-      <button class="chip" id="theme" aria-label="Toggle theme">◐</button>
-      <button class="chip" id="agent" aria-label="Toggle agent mode">[agent]</button>
+      <button class="chip" id="kbtn" aria-label="Open command palette" title="Command palette (⌘K)"><kbd>⌘K</kbd></button>
+      <button class="chip" id="theme" aria-label="Toggle theme" title="Toggle theme (T)">◐</button>
+      <button class="chip" id="agent" aria-label="Toggle agent mode" title="LLM / Markdown view (A)">[agent]</button>
+      <a href="#contact" class="nav-cta">Let's talk</a>
     </div>
   </header>
 
   <!-- ============ AGENT MODE ============ -->
   <section id="agent-view" class="agent-view" hidden>
     <div class="agent-bar mono">
-      <span>// plain-text view for LLMs and agents. same content, no styling.</span>
-      <button class="chip" id="copy-md">copy</button>
+      <span>// plain-markdown view for LLMs and agents · same data, zero chrome</span>
+      <button class="chip" id="copy-md">copy markdown</button>
     </div>
     <pre id="agent-md" class="mono"></pre>
   </section>
@@ -54,112 +54,203 @@
   <main id="top">
     <!-- ============ HERO ============ -->
     <section class="hero">
-      <div class="intro">
-        <p class="prompt mono reveal"><span class="g">parth@couder-04</span>:<span class="b">~</span>$ <span id="typed"></span><span class="caret">▍</span></p>
-        <h1 class="name reveal">
-          <span class="line" data-name="first"></span>
-          <span class="line outline" data-name="last"></span>
-        </h1>
-        <p class="role reveal"><em data-bind="role"></em></p>
-        <div class="prose reveal" data-bind="bio"></div>
-        <ul class="highlights mono reveal" id="highlights"></ul>
-        <div class="stats reveal">
-          <div class="stat"><span class="k mono">REPOS</span><span class="v" data-count="repos">0</span><span class="s mono">github</span></div>
-          <div class="stat"><span class="k mono">STARS</span><span class="v" data-count="stars">0</span><span class="s mono">earned</span></div>
-          <div class="stat"><span class="k mono">LANGS</span><span class="v" data-count="langs">0</span><span class="s mono">shipped in</span></div>
-          <div class="stat"><span class="k mono">BASE</span><span class="v small">IITP</span><span class="s mono">cs · 2025–</span></div>
+      <div class="hero-grid">
+        <div class="intro">
+          <p class="prompt mono reveal"><span class="g">parth@couder-04</span>:<span class="b">~</span>$ <span id="typed"></span><span class="caret">▍</span></p>
+
+          <h1 class="name reveal" aria-label="Parth Tomar">
+            <span class="line" data-name="first"></span>
+            <span class="line outline" data-name="last"></span>
+          </h1>
+
+          <p class="build-line reveal">
+            Deep learning &amp; systems engineer. I build <span class="cycle-wrap"><em id="build-cycle">deep learning runtimes in C++</em></span>
+          </p>
+
+          <div class="prose reveal" data-bind="bio"></div>
+          <ul class="highlights mono reveal" id="highlights"></ul>
+
+          <div class="stats reveal">
+            <div class="stat"><span class="k mono">REPOS</span><span class="v" data-count="repos">0</span><span class="s mono">github</span></div>
+            <div class="stat"><span class="k mono">STARS</span><span class="v" data-count="stars">0</span><span class="s mono">earned</span></div>
+            <div class="stat"><span class="k mono">LANGS</span><span class="v" data-count="langs">0</span><span class="s mono">shipped in</span></div>
+            <div class="stat"><span class="k mono">BASE</span><span class="v small">IITP</span><span class="s mono">cse · 2025–</span></div>
+          </div>
+
+          <div class="hero-links mono reveal" id="hero-links"></div>
         </div>
-        <div class="hero-links mono reveal" id="hero-links"></div>
+
+        <div class="net-wrap reveal">
+          <div class="net-head mono">
+            <span class="dots"><i></i><i></i><i></i></span>
+            <span class="net-title">train.py ─ mlp(2→6→6→1)</span>
+            <span class="net-phase" id="net-phase">FWD</span>
+            <button class="net-btn" id="net-ds" title="Switch dataset">circles ↻</button>
+          </div>
+          <div class="net-stage">
+            <canvas id="net-canvas" aria-label="Live neural network training visualization"></canvas>
+          </div>
+          <div class="net-foot mono">
+            <span>epoch <b id="epoch">000</b></span>
+            <span>loss <b id="loss">0.6931</b></span>
+            <span>acc <b id="acc">50.0%</b></span>
+            <span>|∇| <b id="grad">0.00</b></span>
+            <span class="spark" id="spark"></span>
+          </div>
+        </div>
       </div>
 
-      <div class="net-wrap reveal">
-        <div class="net-head mono">
-          <span class="dots"><i></i><i></i><i></i></span>
-          <span class="net-title">train.py ─ mlp(2→6→6→1)</span>
-          <span class="net-phase" id="net-phase">FWD</span>
-          <button class="net-btn" id="net-ds" title="Switch dataset">circles ↻</button>
-        </div>
-        <div class="net-stage">
-          <canvas id="net-canvas" aria-label="Live neural network training visualization"></canvas>
-        </div>
-        <div class="net-foot mono">
-          <span>epoch <b id="epoch">000</b></span>
-          <span>loss <b id="loss">0.6931</b></span>
-          <span>acc <b id="acc">50.0%</b></span>
-          <span>|∇| <b id="grad">0.00</b></span>
-          <span class="spark" id="spark"></span>
-        </div>
+      <div class="hero-bar mono reveal">
+        <a href="#about" class="scroll-cue"><i></i><span>SCROLL</span></a>
+        <span class="hero-status"><i></i><span data-bind="statusText"></span></span>
+        <span class="hero-loc"><span data-bind="location"></span> · <b id="hero-clock">--:-- IST</b></span>
       </div>
     </section>
 
-    <div class="marquee mono" aria-hidden="true"><div class="track" id="marquee"></div></div>
+    <!-- ============ BOLD MARQUEE ============ -->
+    <div class="marquee" aria-hidden="true"><div class="track" id="marquee"></div></div>
 
-    <!-- ============ WORK ============ -->
-    <section id="work" class="section">
-      <h2 class="sec-title reveal"><span class="hash">#</span> work <span class="sub mono">things i'm proud of</span></h2>
-      <ol class="work" id="work-list"></ol>
-    </section>
-
-    <!-- ============ LAB ============ -->
-    <section id="lab" class="section">
-      <h2 class="sec-title reveal"><span class="hash">#</span> lab <span class="sub mono">experiments, benchmarks, side quests</span></h2>
-      <div class="filters mono reveal" id="filters"></div>
-      <div class="lab-grid" id="lab-grid"></div>
-    </section>
-
-    <!-- ============ ABOUT ============ -->
+    <!-- ============ ABOUT + METRICS + IIT PATNA BANNER ============ -->
     <section id="about" class="section">
-      <h2 class="sec-title reveal"><span class="hash">#</span> about</h2>
-      <div class="about">
+      <div class="sec-head reveal">
+        <span class="sec-idx mono">01 / ABOUT</span>
+        <h2 class="sec-display">ABOUT</h2>
+      </div>
+
+      <p class="about-statement reveal" id="about-statement"></p>
+
+      <div class="metrics-grid reveal" id="metrics-grid"></div>
+
+      <div class="school-banner reveal">
+        <span class="mono school-kicker">STUDYING AT</span>
+        <span class="school-mark">IIT PATNA</span>
+        <div class="school-meta">
+          <b data-bind="schoolFull"></b>
+          <span class="mono" data-bind="degree"></span>
+        </div>
+      </div>
+
+      <div class="about-extra">
         <div class="about-text reveal">
-          <p class="lede">I like taking a black box apart and building it again from <em>first principles</em>.</p>
-          <p>That shows up everywhere in what I make: a tensor library in C++ so I know what <span class="mono">loss.backward()</span> actually does, an assembler and emulator so I understand the machine under the code, and an MNIST pipeline in pure NumPy before reaching for PyTorch.</p>
-          <p>Most of my time goes to <strong>deep learning and computer vision</strong>, plus the <strong>systems</strong> work that makes them usable: ANPR on real Indian roads, traffic signals that care about fuel, and evaluation harnesses that catch models lying.</p>
-          <p>Off the editor, I'm on Codeforces, reading papers I only half understand the first time, or training one more model "just to see".</p>
+          <p>Most of my repositories start with the same question: <em>"Could I write this myself without importing the magic?"</em> That turned into a tensor runtime and optimizer suite in pure C++17, a two-pass assembler and cycle-accurate CPU emulator in C++11, and an MNIST training pipeline in raw NumPy before reaching for PyTorch.</p>
+          <p>When I move up the stack, I care about systems that survive messy real-world inputs — reading Indian license plates across cameras, weighting traffic signals by actual idle fuel burn, and verifying vision-language models against synthetic ground-truth scene graphs.</p>
         </div>
         <aside class="about-card mono reveal">
           <div class="row"><span>whoami</span><b data-bind="name"></b></div>
-          <div class="row"><span>at</span><b data-bind="school"></b></div>
-          <div class="row"><span>based</span><b data-bind="location"></b></div>
-          <div class="row"><span>focus</span><b>DL · CV · Systems</b></div>
-          <div class="row"><span>local time</span><b id="clock">--:--</b></div>
+          <div class="row"><span>handle</span><b>@couder-04</b></div>
+          <div class="row"><span>focus</span><b>DL · Vision · Systems</b></div>
+          <div class="row"><span>local time</span><b id="clock">--:-- IST</b></div>
           <div class="row"><span>last push</span><b id="lastpush">fetching…</b></div>
           <div class="row"><span>status</span><b class="live"><i></i>open to internships</b></div>
         </aside>
       </div>
     </section>
 
-    <!-- ============ STACK ============ -->
+    <!-- ============ SELECTED WORK ============ -->
+    <section id="work" class="section">
+      <div class="sec-head reveal">
+        <span class="sec-idx mono">02 / SELECTED WORK</span>
+        <div class="sec-row">
+          <h2 class="sec-display">SELECTED WORK</h2>
+          <p class="sec-lead">Seven builds I'm proudest of — zero-dependency C++ engines, city-scale computer vision, traffic simulation and VLM evaluation harnesses.</p>
+        </div>
+      </div>
+      <ol class="work" id="work-list"></ol>
+    </section>
+
+    <!-- ============ LAB ============ -->
+    <section id="lab" class="section">
+      <div class="sec-head reveal">
+        <span class="sec-idx mono">03 / LAB &amp; BENCHMARKS</span>
+        <div class="sec-row">
+          <h2 class="sec-display">THE LAB</h2>
+          <p class="sec-lead">Smaller experiments, architecture head-to-heads, model compression toolkits and weekend side quests.</p>
+        </div>
+      </div>
+      <div class="filters mono reveal" id="filters"></div>
+      <div class="lab-grid" id="lab-grid"></div>
+    </section>
+
+    <!-- ============ INTERACTIVE STACK ============ -->
     <section id="stack" class="section">
-      <h2 class="sec-title reveal"><span class="hash">#</span> stack</h2>
-      <div class="stack" id="stack-list"></div>
+      <div class="sec-head reveal">
+        <span class="sec-idx mono">04 / THE STACK</span>
+        <div class="sec-row">
+          <h2 class="sec-display">THE STACK</h2>
+          <p class="stack-hint" id="stack-hint">Hover or tap any tool below to see where I've used it in production or research.</p>
+        </div>
+      </div>
+      <div class="stack stack-rows" id="stack-list"></div>
     </section>
 
     <!-- ============ CONTACT ============ -->
     <section id="contact" class="section contact">
-      <p class="mono kicker reveal">// say hi</p>
-      <h2 class="big reveal">Got a model to train<br /><em>or a system to build?</em></h2>
-      <p class="reveal muted">I'm open to research collaborations, internships, open-source work, and good conversations about neural nets.</p>
-      <a class="email mono reveal" id="email-link" href="#"></a>
-      <div class="contact-links mono reveal" id="contact-links"></div>
+      <div class="contact-grid">
+        <div class="contact-left">
+          <p class="mono kicker reveal">05 / CONTACT · HIRING, RESEARCHING, OR CURIOUS?</p>
+          <h2 class="big reveal">Let's train a model<br /><em>or build a system.</em></h2>
+          <p class="reveal muted contact-sub">Open for ML / systems internships, research collaborations, open-source work, and conversations about how things work under the hood.</p>
+          <a class="email mono reveal" id="email-link" href="#"></a>
+          <div class="contact-links mono reveal" id="contact-links"></div>
+        </div>
+        <div class="contact-right reveal">
+          <button class="cta-orb" id="copy-orb" type="button" data-cursor="COPY">
+            <span>Copy email<small class="mono">to clipboard</small></span>
+          </button>
+        </div>
+      </div>
     </section>
   </main>
 
   <footer class="foot mono">
-    <span>parth tomar © <span id="year"></span></span>
-    <span class="muted">built by hand · no frameworks · <a href="https://github.com/couder-04/couder-04.github.io" target="_blank" rel="noopener">source ↗</a></span>
+    <span>© <span id="year"></span> <b>Parth Tomar</b> · built by hand, zero frameworks · <a href="https://github.com/couder-04/couder-04.github.io" target="_blank" rel="noopener">read the source ↗</a></span>
+    <span class="foot-right">
+      <span>It's <b id="foot-clock">--:--</b> in New Delhi</span>
+      <button class="foot-keys" id="keys-btn" type="button">Press <kbd>?</kbd> for shortcuts</button>
+      <a href="#top">Back to top ↑</a>
+    </span>
   </footer>
+
+  <!-- ============ TOAST ============ -->
+  <div class="toast mono" id="toast" role="status" aria-live="polite"></div>
+
+  <!-- ============ DEV INSPECTOR BADGE ============ -->
+  <button class="dev-badge mono" id="dev-badge" hidden title="Click to exit inspector">INSPECTOR MODE · ON (esc)</button>
+
+  <!-- ============ SHORTCUTS SHEET (?) ============ -->
+  <div class="palette" id="keys-modal" hidden>
+    <div class="keys-card">
+      <div class="keys-top">
+        <h2>SHORTCUTS</h2>
+        <p>Jump around without touching the mouse.</p>
+      </div>
+      <ul class="keys-list">
+        <li><span>Top / Hero</span><kbd>0</kbd></li>
+        <li><span>About &amp; Metrics</span><kbd>1</kbd></li>
+        <li><span>Selected Work</span><kbd>2</kbd></li>
+        <li><span>Lab &amp; Benchmarks</span><kbd>3</kbd></li>
+        <li><span>Interactive Stack</span><kbd>4</kbd></li>
+        <li><span>Contact</span><kbd>5</kbd></li>
+        <li><span>Command Palette</span><span><kbd>⌘K</kbd> / <kbd>/</kbd></span></li>
+        <li><span>Toggle Dark / Light Theme</span><kbd>T</kbd></li>
+        <li><span>Toggle Agent Markdown View</span><kbd>A</kbd></li>
+        <li><span>Close Modal</span><kbd>Esc</kbd></li>
+      </ul>
+      <p class="keys-secret mono">psst — try <kbd>↑</kbd> <kbd>↑</kbd> <kbd>↓</kbd> <kbd>↓</kbd> to toggle blueprint wireframe mode.</p>
+      <button class="keys-close" id="keys-close" type="button">Got it</button>
+    </div>
+  </div>
 
   <!-- ============ COMMAND PALETTE ============ -->
   <div class="palette" id="palette" hidden>
     <div class="palette-box">
-      <input id="pal-input" class="mono" placeholder="type a command or search…" autocomplete="off" spellcheck="false" />
+      <input id="pal-input" class="mono" placeholder="type a project, section, or command…" autocomplete="off" spellcheck="false" />
       <ul id="pal-list" class="mono"></ul>
-      <div class="pal-hint mono"><span>↑↓ navigate</span><span>↵ open</span><span>esc close</span></div>
+      <div class="pal-hint mono"><span>↑↓ navigate</span><span>↵ open</span><span>? shortcuts</span><span>esc close</span></div>
     </div>
   </div>
 
-  <script src="data.js?v=3"></script>
-  <script src="script.js?v=3"></script>
+  <script src="data.js?v=4"></script>
+  <script src="script.js?v=4"></script>
 </body>
 </html>
