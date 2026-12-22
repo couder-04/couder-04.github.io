@@ -106,9 +106,17 @@
       </div>`).join('');
   }
 
-  /* ---------------- selected work showcases ---------------- */
+  /* ---------------- selected work rail + showcases ---------------- */
+  const railEl = $('#work-rail');
+  if (railEl) {
+    railEl.innerHTML = S.featured.map((p, i) => {
+      const id = `work-${String(i + 1).padStart(2, '0')}`;
+      return `<a href="#${id}"><b>${String(i + 1).padStart(2, '0')}</b>${esc(p.title)}</a>`;
+    }).join('');
+  }
+
   $('#work-list').innerHTML = S.featured.map((p, i) => `
-    <li class="work-item ${p.media ? 'has-media' : ''} reveal" data-repo="${p.repo}" data-cursor="OPEN ↗">
+    <li id="work-${String(i + 1).padStart(2, '0')}" class="work-item ${p.media ? 'has-media' : ''} reveal" data-repo="${p.repo}" data-cursor="OPEN ↗">
       <a class="work-link" href="${gh(p.repo)}" target="_blank" rel="noopener">
         <div class="work-body">
           <div class="work-top">
@@ -370,15 +378,14 @@
       const w = rect.width, h = rect.height;
       ctx.clearRect(0, 0, w, h);
 
-      const cs = getComputedStyle(document.documentElement);
-      const isLight = document.documentElement.dataset.theme === 'light';
-      const acc = cs.getPropertyValue('--accent').trim() || '#34d399';
-      const accRgb = cs.getPropertyValue('--accent-rgb').trim() || '52, 211, 153';
-      const acc2 = cs.getPropertyValue('--accent2').trim() || '#60a5fa';
-      const acc2Rgb = cs.getPropertyValue('--accent2-rgb').trim() || '96, 165, 250';
-      const txt3 = cs.getPropertyValue('--text3').trim() || '#8394ab';
-      const brd = cs.getPropertyValue('--border').trim() || 'rgba(148,163,184,0.16)';
-      const bg2 = cs.getPropertyValue('--bg2').trim() || '#1b2232';
+      const acc = '#fbbf24';
+      const accRgb = '251, 191, 36';
+      const acc2 = '#ef4444';
+      const acc2Rgb = '239, 68, 68';
+      const txt3 = '#b99d8f';
+      const brd = 'rgba(251, 191, 36, 0.18)';
+      const bg2 = '#12080b';
+      const isLight = false;
 
       const pad = 20, splitX = Math.round(w * 0.62);
       const netW = splitX - pad * 1.5, netH = h - pad * 2 - 14;
@@ -651,8 +658,8 @@
   const toggleTheme = () => {
     const t = root.dataset.theme === 'light' ? 'dark' : 'light';
     root.dataset.theme = t;
-    localStorage.setItem('theme', t);
-    showToast(`Theme · <b>${t}</b>`);
+    localStorage.setItem('pt_theme_v5', t);
+    showToast(t === 'dark' ? 'Theme · <b>Mark LXXXV Armor</b>' : 'Theme · <b>Stark Daylight</b>');
   };
   $('#theme').addEventListener('click', toggleTheme);
 
@@ -778,5 +785,5 @@
     else if (e.key.toLowerCase() === 'a') { e.preventDefault(); $('#agent').click(); }
   });
 
-  console.log('%c PT ©26 · press ? for shortcuts, ⌘K to search, or ↑↑↓↓ for blueprint mode ', 'background:#34d399;color:#081217;padding:4px 8px;border-radius:4px;font-family:monospace;font-weight:bold');
+  console.log('%c PT // MK-26 · press ? for shortcuts, ⌘K to search, or ↑↑↓↓ for Stark blueprint mode ', 'background:#fbbf24;color:#1a070a;padding:4px 10px;border-radius:4px;font-family:monospace;font-weight:bold');
 })();

@@ -3,20 +3,23 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
+  <meta http-equiv="Pragma" content="no-cache" />
+  <meta http-equiv="Expires" content="0" />
   <title>Parth Tomar · couder-04</title>
   <meta name="description" content="Parth Tomar — CS @ IIT Patna. Deep learning runtimes, computer vision and bare-metal systems built from scratch." />
   <meta property="og:title" content="Parth Tomar · couder-04" />
   <meta property="og:description" content="trains neural nets, builds things from scratch." />
-  <meta name="theme-color" content="#141925" />
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%23141925'/><text x='50%' y='56%' text-anchor='middle' dominant-baseline='middle' font-family='monospace' font-size='28' font-weight='800' fill='%2334d399'>PT</text></svg>" />
+  <meta name="theme-color" content="#7f0d18" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%237f0d18' stroke='%23fbbf24' stroke-width='3'/><text x='50%' y='56%' text-anchor='middle' dominant-baseline='middle' font-family='monospace' font-size='27' font-weight='800' fill='%23fbbf24'>PT</text></svg>" />
   <script>
-    const t = localStorage.getItem('theme');
+    const t = localStorage.getItem('pt_theme_v5');
     if (t) document.documentElement.dataset.theme = t;
   </script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Anybody:wdth,wght@75..135,600..900&family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:ital,wght@0,400;0,500;0,700;1,400&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="style.css?v=4" />
+  <link href="https://fonts.googleapis.com/css2?family=Anybody:wdth,wght@75..140,600..900&family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:ital,wght@0,400;0,500;0,700;1,400&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css?v=5" />
 </head>
 <body>
   <div class="orb" aria-hidden="true"></div>
@@ -36,7 +39,7 @@
     </nav>
     <div class="actions mono">
       <button class="chip" id="kbtn" aria-label="Open command palette" title="Command palette (⌘K)"><kbd>⌘K</kbd></button>
-      <button class="chip" id="theme" aria-label="Toggle theme" title="Toggle theme (T)">◐</button>
+      <button class="chip" id="theme" aria-label="Toggle theme" title="Toggle Armor / Daylight theme (T)">◐</button>
       <button class="chip" id="agent" aria-label="Toggle agent mode" title="LLM / Markdown view (A)">[agent]</button>
       <a href="#contact" class="nav-cta">Let's talk</a>
     </div>
@@ -52,62 +55,66 @@
   </section>
 
   <main id="top">
-    <!-- ============ HERO ============ -->
-    <section class="hero">
-      <div class="hero-grid">
-        <div class="intro">
-          <p class="prompt mono reveal"><span class="g">parth@couder-04</span>:<span class="b">~</span>$ <span id="typed"></span><span class="caret">▍</span></p>
+    <!-- ============ FULL-BLEED IRON MAN CRIMSON & GOLD HERO ============ -->
+    <section class="hero-stage">
+      <div class="hero">
+        <div class="hero-top">
+          <div class="intro">
+            <p class="prompt mono reveal"><span class="hud-tag">MK-26</span> <span class="g">parth@couder-04</span>:~$ <span id="typed"></span><span class="caret">▍</span></p>
 
-          <h1 class="name reveal" aria-label="Parth Tomar">
-            <span class="line" data-name="first"></span>
-            <span class="line outline" data-name="last"></span>
+            <p class="build-line reveal">
+              Deep learning &amp; systems engineer.<br />I build <span class="cycle-wrap"><em id="build-cycle">deep learning runtimes in C++</em></span>
+            </p>
+
+            <div class="prose reveal" data-bind="bio"></div>
+
+            <div class="stats reveal">
+              <div class="stat"><span class="k mono">REPOS</span><span class="v" data-count="repos">0</span><span class="s mono">github</span></div>
+              <div class="stat"><span class="k mono">STARS</span><span class="v" data-count="stars">0</span><span class="s mono">earned</span></div>
+              <div class="stat"><span class="k mono">LANGS</span><span class="v" data-count="langs">0</span><span class="s mono">shipped in</span></div>
+              <div class="stat"><span class="k mono">BASE</span><span class="v small">IITP</span><span class="s mono">cse · 2025–</span></div>
+            </div>
+
+            <div class="hero-links mono reveal" id="hero-links"></div>
+          </div>
+
+          <div class="net-wrap reveal">
+            <div class="net-head mono">
+              <span class="dots"><i></i><i></i><i></i></span>
+              <span class="net-title">HUD // train.py ─ mlp(2→6→6→1)</span>
+              <span class="net-phase" id="net-phase">FWD</span>
+              <button class="net-btn" id="net-ds" title="Switch dataset">circles ↻</button>
+            </div>
+            <div class="net-stage">
+              <canvas id="net-canvas" aria-label="Live neural network training visualization"></canvas>
+            </div>
+            <div class="net-foot mono">
+              <span>epoch <b id="epoch">000</b></span>
+              <span>loss <b id="loss">0.6931</b></span>
+              <span>acc <b id="acc">50.0%</b></span>
+              <span>|∇| <b id="grad">0.00</b></span>
+              <span class="spark" id="spark"></span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Giant Shaswat-style full-width kinetic display name -->
+        <div class="hero-display reveal">
+          <h1 class="name" aria-label="Parth Tomar">
+            <span class="line first-line" data-name="first"></span>
+            <span class="line second-line" data-name="last"></span>
           </h1>
-
-          <p class="build-line reveal">
-            Deep learning &amp; systems engineer. I build <span class="cycle-wrap"><em id="build-cycle">deep learning runtimes in C++</em></span>
-          </p>
-
-          <div class="prose reveal" data-bind="bio"></div>
-          <ul class="highlights mono reveal" id="highlights"></ul>
-
-          <div class="stats reveal">
-            <div class="stat"><span class="k mono">REPOS</span><span class="v" data-count="repos">0</span><span class="s mono">github</span></div>
-            <div class="stat"><span class="k mono">STARS</span><span class="v" data-count="stars">0</span><span class="s mono">earned</span></div>
-            <div class="stat"><span class="k mono">LANGS</span><span class="v" data-count="langs">0</span><span class="s mono">shipped in</span></div>
-            <div class="stat"><span class="k mono">BASE</span><span class="v small">IITP</span><span class="s mono">cse · 2025–</span></div>
-          </div>
-
-          <div class="hero-links mono reveal" id="hero-links"></div>
         </div>
 
-        <div class="net-wrap reveal">
-          <div class="net-head mono">
-            <span class="dots"><i></i><i></i><i></i></span>
-            <span class="net-title">train.py ─ mlp(2→6→6→1)</span>
-            <span class="net-phase" id="net-phase">FWD</span>
-            <button class="net-btn" id="net-ds" title="Switch dataset">circles ↻</button>
-          </div>
-          <div class="net-stage">
-            <canvas id="net-canvas" aria-label="Live neural network training visualization"></canvas>
-          </div>
-          <div class="net-foot mono">
-            <span>epoch <b id="epoch">000</b></span>
-            <span>loss <b id="loss">0.6931</b></span>
-            <span>acc <b id="acc">50.0%</b></span>
-            <span>|∇| <b id="grad">0.00</b></span>
-            <span class="spark" id="spark"></span>
-          </div>
+        <div class="hero-bar mono reveal">
+          <a href="#about" class="scroll-cue"><i></i><span>SCROLL</span></a>
+          <span class="hero-status"><i></i><span data-bind="statusText"></span></span>
+          <span class="hero-loc"><span data-bind="location"></span> · <b id="hero-clock">--:-- IST</b></span>
         </div>
-      </div>
-
-      <div class="hero-bar mono reveal">
-        <a href="#about" class="scroll-cue"><i></i><span>SCROLL</span></a>
-        <span class="hero-status"><i></i><span data-bind="statusText"></span></span>
-        <span class="hero-loc"><span data-bind="location"></span> · <b id="hero-clock">--:-- IST</b></span>
       </div>
     </section>
 
-    <!-- ============ BOLD MARQUEE ============ -->
+    <!-- ============ BOLD GOLD & CRIMSON MARQUEE ============ -->
     <div class="marquee" aria-hidden="true"><div class="track" id="marquee"></div></div>
 
     <!-- ============ ABOUT + METRICS + IIT PATNA BANNER ============ -->
@@ -134,6 +141,7 @@
         <div class="about-text reveal">
           <p>Most of my repositories start with the same question: <em>"Could I write this myself without importing the magic?"</em> That turned into a tensor runtime and optimizer suite in pure C++17, a two-pass assembler and cycle-accurate CPU emulator in C++11, and an MNIST training pipeline in raw NumPy before reaching for PyTorch.</p>
           <p>When I move up the stack, I care about systems that survive messy real-world inputs — reading Indian license plates across cameras, weighting traffic signals by actual idle fuel burn, and verifying vision-language models against synthetic ground-truth scene graphs.</p>
+          <ul class="highlights mono" id="highlights"></ul>
         </div>
         <aside class="about-card mono reveal">
           <div class="row"><span>whoami</span><b data-bind="name"></b></div>
@@ -155,6 +163,7 @@
           <p class="sec-lead">Seven builds I'm proudest of — zero-dependency C++ engines, city-scale computer vision, traffic simulation and VLM evaluation harnesses.</p>
         </div>
       </div>
+      <div class="work-rail mono reveal" id="work-rail"></div>
       <ol class="work" id="work-list"></ol>
     </section>
 
@@ -215,7 +224,7 @@
   <div class="toast mono" id="toast" role="status" aria-live="polite"></div>
 
   <!-- ============ DEV INSPECTOR BADGE ============ -->
-  <button class="dev-badge mono" id="dev-badge" hidden title="Click to exit inspector">INSPECTOR MODE · ON (esc)</button>
+  <button class="dev-badge mono" id="dev-badge" hidden title="Click to exit inspector">STARK BLUEPRINT · ON (esc)</button>
 
   <!-- ============ SHORTCUTS SHEET (?) ============ -->
   <div class="palette" id="keys-modal" hidden>
@@ -232,11 +241,11 @@
         <li><span>Interactive Stack</span><kbd>4</kbd></li>
         <li><span>Contact</span><kbd>5</kbd></li>
         <li><span>Command Palette</span><span><kbd>⌘K</kbd> / <kbd>/</kbd></span></li>
-        <li><span>Toggle Dark / Light Theme</span><kbd>T</kbd></li>
+        <li><span>Toggle Armor / Daylight Theme</span><kbd>T</kbd></li>
         <li><span>Toggle Agent Markdown View</span><kbd>A</kbd></li>
         <li><span>Close Modal</span><kbd>Esc</kbd></li>
       </ul>
-      <p class="keys-secret mono">psst — try <kbd>↑</kbd> <kbd>↑</kbd> <kbd>↓</kbd> <kbd>↓</kbd> to toggle blueprint wireframe mode.</p>
+      <p class="keys-secret mono">psst — try <kbd>↑</kbd> <kbd>↑</kbd> <kbd>↓</kbd> <kbd>↓</kbd> to toggle Stark blueprint wireframe mode.</p>
       <button class="keys-close" id="keys-close" type="button">Got it</button>
     </div>
   </div>
@@ -250,7 +259,7 @@
     </div>
   </div>
 
-  <script src="data.js?v=4"></script>
-  <script src="script.js?v=4"></script>
+  <script src="data.js?v=5"></script>
+  <script src="script.js?v=5"></script>
 </body>
 </html>
