@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en" data-theme="dark" data-mode="human">
+<html lang="en" data-theme="obsidian" data-mode="human">
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -7,19 +7,22 @@
   <meta http-equiv="Pragma" content="no-cache" />
   <meta http-equiv="Expires" content="0" />
   <title>Parth Tomar · couder-04</title>
-  <meta name="description" content="Parth Tomar — CS @ IIT Patna. Deep learning runtimes, computer vision and bare-metal systems built from scratch." />
+  <meta name="description" content="Parth Tomar — CS @ IIT Patna. Sim-to-real quadruped locomotion (4th/23 IITs at Inter IIT 15.0), C++17 deep learning runtimes, computer vision and bare-metal systems." />
   <meta property="og:title" content="Parth Tomar · couder-04" />
-  <meta property="og:description" content="trains neural nets, builds things from scratch." />
-  <meta name="theme-color" content="#7f0d18" />
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%237f0d18' stroke='%23fbbf24' stroke-width='3'/><text x='50%' y='56%' text-anchor='middle' dominant-baseline='middle' font-family='monospace' font-size='27' font-weight='800' fill='%23fbbf24'>PT</text></svg>" />
+  <meta property="og:description" content="trains neural nets & robot policies, builds systems from scratch." />
+  <meta name="theme-color" content="#070a0f" id="meta-theme-color" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%230b111a' stroke='%232dd4bf' stroke-width='3'/><text x='50%' y='55%' text-anchor='middle' dominant-baseline='middle' font-family='monospace' font-size='26' font-weight='800' fill='%232dd4bf'>PT</text></svg>" />
   <script>
-    const t = localStorage.getItem('pt_theme_v5');
-    if (t) document.documentElement.dataset.theme = t;
+    (() => {
+      const valid = ['obsidian', 'cobalt', 'ember', 'light'];
+      const saved = localStorage.getItem('pt_theme_v6');
+      if (saved && valid.includes(saved)) document.documentElement.dataset.theme = saved;
+    })();
   </script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Anybody:wdth,wght@75..140,600..900&family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:ital,wght@0,400;0,500;0,700;1,400&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="style.css?v=5" />
+  <link rel="stylesheet" href="style.css?v=6" />
 </head>
 <body>
   <div class="orb" aria-hidden="true"></div>
@@ -38,8 +41,14 @@
       <a href="#" data-link="resume" target="_blank" rel="noopener" class="ext">Resume ↗</a>
     </nav>
     <div class="actions mono">
-      <button class="chip" id="kbtn" aria-label="Open command palette" title="Command palette (⌘K)"><kbd>⌘K</kbd></button>
-      <button class="chip" id="theme" aria-label="Toggle theme" title="Toggle Armor / Daylight theme (T)">◐</button>
+      <button class="chip" id="kbtn" aria-label="Open command palette" title="Command palette (⌘K or /)"><kbd>⌘K</kbd></button>
+      <div class="theme-studio" id="theme-studio" role="group" aria-label="Color theme">
+        <button class="swatch" data-set-theme="obsidian" title="Obsidian Emerald (default)" aria-label="Obsidian Emerald theme"><i style="--sw:#2dd4bf"></i></button>
+        <button class="swatch" data-set-theme="cobalt" title="Midnight Cobalt" aria-label="Midnight Cobalt theme"><i style="--sw:#60a5fa"></i></button>
+        <button class="swatch" data-set-theme="ember" title="Carbon Ember" aria-label="Carbon Ember theme"><i style="--sw:#f59e0b"></i></button>
+        <button class="swatch" data-set-theme="light" title="Editorial Daylight" aria-label="Editorial Daylight theme"><i style="--sw:#0d9488; --sw-ring:#cbd5e1"></i></button>
+        <button class="theme-cycle" id="theme" aria-label="Cycle theme (T)" title="Cycle palette (T)">◐</button>
+      </div>
       <button class="chip" id="agent" aria-label="Toggle agent mode" title="LLM / Markdown view (A)">[agent]</button>
       <a href="#contact" class="nav-cta">Let's talk</a>
     </div>
@@ -55,15 +64,24 @@
   </section>
 
   <main id="top">
-    <!-- ============ FULL-BLEED IRON MAN CRIMSON & GOLD HERO ============ -->
+    <!-- ============ FULL-BLEED ARCHITECTURAL HERO ============ -->
     <section class="hero-stage">
       <div class="hero">
         <div class="hero-top">
           <div class="intro">
-            <p class="prompt mono reveal"><span class="hud-tag">MK-26</span> <span class="g">parth@couder-04</span>:~$ <span id="typed"></span><span class="caret">▍</span></p>
+            <a href="#work-01" class="hero-award mono reveal" id="hero-award">
+              <span class="star">★</span>
+              <span data-bind="heroBadge">Inter IIT Tech Meet 15.0 · 4th of 23 IITs</span>
+              <span class="arr">→</span>
+            </a>
+
+            <p class="prompt mono reveal">
+              <span class="hud-tag">SYS // 50HZ</span>
+              <span class="g">parth@couder-04</span>:~$ <span id="typed"></span><span class="caret">▍</span>
+            </p>
 
             <p class="build-line reveal">
-              Deep learning &amp; systems engineer.<br />I build <span class="cycle-wrap"><em id="build-cycle">deep learning runtimes in C++</em></span>
+              ML, robotics &amp; systems engineer.<br />I build <span class="cycle-wrap"><em id="build-cycle">blind 50 Hz quadruped locomotion</em></span>
             </p>
 
             <div class="prose reveal" data-bind="bio"></div>
@@ -78,27 +96,46 @@
             <div class="hero-links mono reveal" id="hero-links"></div>
           </div>
 
+          <!-- DUAL-ENGINE INTERACTIVE TELEMETRY HUD -->
           <div class="net-wrap reveal">
             <div class="net-head mono">
               <span class="dots"><i></i><i></i><i></i></span>
-              <span class="net-title">HUD // train.py ─ mlp(2→6→6→1)</span>
-              <span class="net-phase" id="net-phase">FWD</span>
-              <button class="net-btn" id="net-ds" title="Switch dataset">circles ↻</button>
+              <div class="hud-tabs" role="tablist" aria-label="Interactive simulation mode">
+                <button class="hud-tab on" data-hud="quad" role="tab" aria-selected="true" type="button">dhav_hy.pt · 50Hz</button>
+                <button class="hud-tab" data-hud="mlp" role="tab" aria-selected="false" type="button">train.py · mlp</button>
+              </div>
+              <span class="net-phase" id="net-phase">HIGH</span>
+              <button class="net-btn" id="net-ds" title="Switch terrain / dataset" type="button">sprint ↻</button>
             </div>
+
             <div class="net-stage">
-              <canvas id="net-canvas" aria-label="Live neural network training visualization"></canvas>
+              <canvas id="quad-canvas" aria-label="Interactive DHAV-Hy 50 Hz wheeled quadruped locomotion simulator"></canvas>
+              <canvas id="net-canvas" aria-label="Live neural network training visualization" hidden></canvas>
             </div>
-            <div class="net-foot mono">
+
+            <div class="net-foot mono" id="hud-foot-quad">
+              <label class="speed-ctl" title="Commanded forward velocity (m/s)">
+                <span>vx</span>
+                <input id="q-speed" type="range" min="1.0" max="8.2" step="0.1" value="7.6" />
+                <b id="q-cmd">7.6 m/s</b>
+              </label>
+              <span>expert <b id="q-exp">HIGH</b></span>
+              <span>Pi4 <b id="q-ms">7.1 ms</b></span>
+              <span class="cbf-ok">CBF <b id="q-cbf">SAFE</b></span>
+            </div>
+
+            <div class="net-foot mono" id="hud-foot-mlp" hidden>
               <span>epoch <b id="epoch">000</b></span>
               <span>loss <b id="loss">0.6931</b></span>
               <span>acc <b id="acc">50.0%</b></span>
               <span>|∇| <b id="grad">0.00</b></span>
+              <span class="mlp-tip">click plot +pt</span>
               <span class="spark" id="spark"></span>
             </div>
           </div>
         </div>
 
-        <!-- Giant Shaswat-style full-width kinetic display name -->
+        <!-- Giant full-width kinetic display name -->
         <div class="hero-display reveal">
           <h1 class="name" aria-label="Parth Tomar">
             <span class="line first-line" data-name="first"></span>
@@ -114,10 +151,10 @@
       </div>
     </section>
 
-    <!-- ============ BOLD GOLD & CRIMSON MARQUEE ============ -->
+    <!-- ============ MARQUEE ============ -->
     <div class="marquee" aria-hidden="true"><div class="track" id="marquee"></div></div>
 
-    <!-- ============ ABOUT + METRICS + IIT PATNA BANNER ============ -->
+    <!-- ============ ABOUT + METRICS + HONORS + IIT PATNA ============ -->
     <section id="about" class="section">
       <div class="sec-head reveal">
         <span class="sec-idx mono">01 / ABOUT</span>
@@ -127,6 +164,8 @@
       <p class="about-statement reveal" id="about-statement"></p>
 
       <div class="metrics-grid reveal" id="metrics-grid"></div>
+
+      <div class="honors-grid reveal" id="honors-grid"></div>
 
       <div class="school-banner reveal">
         <span class="mono school-kicker">STUDYING AT</span>
@@ -140,15 +179,16 @@
       <div class="about-extra">
         <div class="about-text reveal">
           <p>Most of my repositories start with the same question: <em>"Could I write this myself without importing the magic?"</em> That turned into a tensor runtime and optimizer suite in pure C++17, a two-pass assembler and cycle-accurate CPU emulator in C++11, and an MNIST training pipeline in raw NumPy before reaching for PyTorch.</p>
-          <p>When I move up the stack, I care about systems that survive messy real-world inputs — reading Indian license plates across cameras, weighting traffic signals by actual idle fuel burn, and verifying vision-language models against synthetic ground-truth scene graphs.</p>
+          <p>When I move up the stack, I care about policies and pipelines that hold up under real physical constraints — sprinting a blind 22.9 kg wheeled quadruped at 50 Hz within a Raspberry Pi 4 latency budget, stitching Indian license plates across city cameras, and verifying vision-language models against dual-checked ground-truth scene graphs.</p>
           <ul class="highlights mono" id="highlights"></ul>
         </div>
         <aside class="about-card mono reveal">
           <div class="row"><span>whoami</span><b data-bind="name"></b></div>
           <div class="row"><span>handle</span><b>@couder-04</b></div>
-          <div class="row"><span>focus</span><b>DL · Vision · Systems</b></div>
+          <div class="row"><span>focus</span><b>RL · DL Systems · Vision</b></div>
           <div class="row"><span>local time</span><b id="clock">--:-- IST</b></div>
-          <div class="row"><span>last push</span><b id="lastpush">fetching…</b></div>
+          <div class="row"><span>last push</span><b id="lastpush"><a href="https://github.com/couder-04/DHAV-Hy" target="_blank" rel="noopener">DHAV-Hy</a> · recent</b></div>
+          <div class="row"><span>recent</span><b id="recent-repos" class="recent-pills"><a href="https://github.com/couder-04/DHAV-Hy" target="_blank" rel="noopener">DHAV-Hy</a> · <a href="https://github.com/couder-04/truthvis" target="_blank" rel="noopener">truthvis</a> · <a href="https://github.com/couder-04/CortexCPP" target="_blank" rel="noopener">CortexCPP</a></b></div>
           <div class="row"><span>status</span><b class="live"><i></i>open to internships</b></div>
         </aside>
       </div>
@@ -160,10 +200,13 @@
         <span class="sec-idx mono">02 / SELECTED WORK</span>
         <div class="sec-row">
           <h2 class="sec-display">SELECTED WORK</h2>
-          <p class="sec-lead">Seven builds I'm proudest of — zero-dependency C++ engines, city-scale computer vision, traffic simulation and VLM evaluation harnesses.</p>
+          <p class="sec-lead">Eight flagship builds — sim-to-real quadruped locomotion, zero-dependency C++ engines, city-scale vision, traffic control and VLM evals. Open any card's <b>Specs</b> for architecture &amp; benchmarks.</p>
         </div>
       </div>
-      <div class="work-rail mono reveal" id="work-rail"></div>
+      <div class="work-controls reveal">
+        <div class="filters mono" id="work-filters"></div>
+        <div class="work-rail mono" id="work-rail"></div>
+      </div>
       <ol class="work" id="work-list"></ol>
     </section>
 
@@ -173,11 +216,18 @@
         <span class="sec-idx mono">03 / LAB &amp; BENCHMARKS</span>
         <div class="sec-row">
           <h2 class="sec-display">THE LAB</h2>
-          <p class="sec-lead">Smaller experiments, architecture head-to-heads, model compression toolkits and weekend side quests.</p>
+          <p class="sec-lead">Experiments, architecture head-to-heads, model compression toolkits, agent memory layers and weekend side quests.</p>
         </div>
       </div>
-      <div class="filters mono reveal" id="filters"></div>
+      <div class="lab-bar reveal">
+        <div class="filters mono" id="filters"></div>
+        <div class="lab-tools mono">
+          <input id="lab-search" type="search" placeholder="Search lab (e.g. ViT, NumPy, pruning)…" aria-label="Search lab projects" autocomplete="off" />
+          <button id="lab-sort" class="sort-btn" type="button" title="Toggle sort order">Sort: Featured</button>
+        </div>
+      </div>
       <div class="lab-grid" id="lab-grid"></div>
+      <p class="lab-empty mono" id="lab-empty" hidden>No matching lab projects. <button type="button" id="lab-reset">Reset filters</button></p>
     </section>
 
     <!-- ============ INTERACTIVE STACK ============ -->
@@ -186,7 +236,10 @@
         <span class="sec-idx mono">04 / THE STACK</span>
         <div class="sec-row">
           <h2 class="sec-display">THE STACK</h2>
-          <p class="stack-hint" id="stack-hint">Hover or tap any tool below to see where I've used it in production or research.</p>
+          <div class="stack-inspector" id="stack-inspector">
+            <p class="stack-hint" id="stack-hint">Hover or tap any tool below to see where I've used it — and jump straight to the build.</p>
+            <div class="stack-projects mono" id="stack-projects" hidden></div>
+          </div>
         </div>
       </div>
       <div class="stack stack-rows" id="stack-list"></div>
@@ -197,8 +250,8 @@
       <div class="contact-grid">
         <div class="contact-left">
           <p class="mono kicker reveal">05 / CONTACT · HIRING, RESEARCHING, OR CURIOUS?</p>
-          <h2 class="big reveal">Let's train a model<br /><em>or build a system.</em></h2>
-          <p class="reveal muted contact-sub">Open for ML / systems internships, research collaborations, open-source work, and conversations about how things work under the hood.</p>
+          <h2 class="big reveal">Let's train a policy<br /><em>or build a system.</em></h2>
+          <p class="reveal muted contact-sub">Open for ML, robotics &amp; systems internships, research collaborations, open-source work, and conversations about how things work under the hood.</p>
           <a class="email mono reveal" id="email-link" href="#"></a>
           <div class="contact-links mono reveal" id="contact-links"></div>
         </div>
@@ -224,14 +277,44 @@
   <div class="toast mono" id="toast" role="status" aria-live="polite"></div>
 
   <!-- ============ DEV INSPECTOR BADGE ============ -->
-  <button class="dev-badge mono" id="dev-badge" hidden title="Click to exit inspector">STARK BLUEPRINT · ON (esc)</button>
+  <button class="dev-badge mono" id="dev-badge" hidden title="Click to exit inspector">WIREFRAME INSPECTOR · ON (esc)</button>
+
+  <!-- ============ PROJECT ARCHITECTURE & SPECS MODAL ============ -->
+  <div class="palette" id="spec-modal" hidden>
+    <div class="spec-card" role="dialog" aria-modal="true" aria-labelledby="spec-title">
+      <div class="spec-head">
+        <div>
+          <span class="mono spec-eyebrow" id="spec-eyebrow"></span>
+          <h2 id="spec-title"></h2>
+          <p class="spec-sub" id="spec-sub"></p>
+        </div>
+        <button class="spec-close mono" id="spec-close" type="button" aria-label="Close specs">✕</button>
+      </div>
+      <div class="spec-body">
+        <p class="spec-summary" id="spec-summary"></p>
+        <div class="spec-bench" id="spec-bench"></div>
+        <div class="spec-diag-wrap">
+          <span class="mono spec-sec-lbl">SYSTEM ARCHITECTURE</span>
+          <pre class="spec-diag mono" id="spec-diag"></pre>
+        </div>
+        <ul class="spec-bullets" id="spec-bullets"></ul>
+      </div>
+      <div class="spec-foot mono">
+        <div class="spec-nav">
+          <button type="button" id="spec-prev">← Prev</button>
+          <button type="button" id="spec-next">Next →</button>
+        </div>
+        <div class="spec-links" id="spec-links"></div>
+      </div>
+    </div>
+  </div>
 
   <!-- ============ SHORTCUTS SHEET (?) ============ -->
   <div class="palette" id="keys-modal" hidden>
     <div class="keys-card">
       <div class="keys-top">
         <h2>SHORTCUTS</h2>
-        <p>Jump around without touching the mouse.</p>
+        <p>Navigate, switch themes, or control the HUD from the keyboard.</p>
       </div>
       <ul class="keys-list">
         <li><span>Top / Hero</span><kbd>0</kbd></li>
@@ -241,11 +324,12 @@
         <li><span>Interactive Stack</span><kbd>4</kbd></li>
         <li><span>Contact</span><kbd>5</kbd></li>
         <li><span>Command Palette</span><span><kbd>⌘K</kbd> / <kbd>/</kbd></span></li>
-        <li><span>Toggle Armor / Daylight Theme</span><kbd>T</kbd></li>
+        <li><span>Cycle Color Palette (4 themes)</span><kbd>T</kbd></li>
+        <li><span>Switch Hero Sim (Quadruped ⇄ MLP)</span><kbd>H</kbd></li>
         <li><span>Toggle Agent Markdown View</span><kbd>A</kbd></li>
         <li><span>Close Modal</span><kbd>Esc</kbd></li>
       </ul>
-      <p class="keys-secret mono">psst — try <kbd>↑</kbd> <kbd>↑</kbd> <kbd>↓</kbd> <kbd>↓</kbd> to toggle Stark blueprint wireframe mode.</p>
+      <p class="keys-secret mono">psst — try <kbd>↑</kbd> <kbd>↑</kbd> <kbd>↓</kbd> <kbd>↓</kbd> to toggle layout wireframe inspector.</p>
       <button class="keys-close" id="keys-close" type="button">Got it</button>
     </div>
   </div>
@@ -253,13 +337,13 @@
   <!-- ============ COMMAND PALETTE ============ -->
   <div class="palette" id="palette" hidden>
     <div class="palette-box">
-      <input id="pal-input" class="mono" placeholder="type a project, section, or command…" autocomplete="off" spellcheck="false" />
+      <input id="pal-input" class="mono" placeholder="type a project, spec, theme, or command…" autocomplete="off" spellcheck="false" />
       <ul id="pal-list" class="mono"></ul>
-      <div class="pal-hint mono"><span>↑↓ navigate</span><span>↵ open</span><span>? shortcuts</span><span>esc close</span></div>
+      <div class="pal-hint mono"><span>↑↓ navigate</span><span>↵ run</span><span>T palette</span><span>H sim</span><span>esc close</span></div>
     </div>
   </div>
 
-  <script src="data.js?v=5"></script>
-  <script src="script.js?v=5"></script>
+  <script src="data.js?v=6"></script>
+  <script src="script.js?v=6"></script>
 </body>
 </html>
