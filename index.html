@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en" data-theme="obsidian" data-mode="human">
+<html lang="en" data-theme="navy" data-mode="human">
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -7,22 +7,22 @@
   <meta http-equiv="Pragma" content="no-cache" />
   <meta http-equiv="Expires" content="0" />
   <title>Parth Tomar · couder-04</title>
-  <meta name="description" content="Parth Tomar — CS @ IIT Patna. Sim-to-real quadruped locomotion (4th/23 IITs at Inter IIT 15.0), C++17 deep learning runtimes, computer vision and bare-metal systems." />
+  <meta name="description" content="Parth Tomar — B.Tech CSE '29 @ IIT Patna. Prev Intern @ Elevatics AI, Overall Organiser @ GDGoC IITP, ML Sub-Coordinator @ NJACK. Sim-to-real quadruped RL (4th/23 IITs), C++17 ML engines, agentic A2A systems (2nd Prize TechQuest '26), PPO traffic control & AI dev tools." />
   <meta property="og:title" content="Parth Tomar · couder-04" />
-  <meta property="og:description" content="trains neural nets & robot policies, builds systems from scratch." />
-  <meta name="theme-color" content="#070a0f" id="meta-theme-color" />
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%230b111a' stroke='%232dd4bf' stroke-width='3'/><text x='50%' y='55%' text-anchor='middle' dominant-baseline='middle' font-family='monospace' font-size='26' font-weight='800' fill='%232dd4bf'>PT</text></svg>" />
+  <meta property="og:description" content="CSE '29 @ IIT Patna · Sim-to-real RL, C++17 ML runtimes, multi-agent A2A platforms, computer vision & AI developer tools." />
+  <meta name="theme-color" content="#030b1a" id="meta-theme-color" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%23030b1a' stroke='%233b82f6' stroke-width='3.5'/><text x='50%' y='55%' text-anchor='middle' dominant-baseline='middle' font-family='monospace' font-size='26' font-weight='800' fill='%2360a5fa'>PT</text></svg>" />
   <script>
     (() => {
-      const valid = ['obsidian', 'cobalt', 'ember', 'light'];
-      const saved = localStorage.getItem('pt_theme_v6');
+      const valid = ['navy', 'crimson', 'obsidian', 'cobalt', 'ember', 'light'];
+      const saved = localStorage.getItem('pt_theme_v7');
       if (saved && valid.includes(saved)) document.documentElement.dataset.theme = saved;
     })();
   </script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Anybody:wdth,wght@75..140,600..900&family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:ital,wght@0,400;0,500;0,700;1,400&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="style.css?v=6" />
+  <link rel="stylesheet" href="style.css?v=8" />
 </head>
 <body>
   <div class="orb" aria-hidden="true"></div>
@@ -34,7 +34,9 @@
   <header class="nav" id="nav">
     <a href="#top" class="logo"><span id="logo-init">PT</span><sup class="mono" id="logo-yr">©26</sup></a>
     <nav class="links">
+      <a href="#showreel">Showreel</a>
       <a href="#about">About</a>
+      <a href="#experience">Experience</a>
       <a href="#work">Work</a>
       <a href="#lab">Lab</a>
       <a href="#stack">Stack</a>
@@ -43,11 +45,13 @@
     <div class="actions mono">
       <button class="chip" id="kbtn" aria-label="Open command palette" title="Command palette (⌘K or /)"><kbd>⌘K</kbd></button>
       <div class="theme-studio" id="theme-studio" role="group" aria-label="Color theme">
-        <button class="swatch" data-set-theme="obsidian" title="Obsidian Emerald (default)" aria-label="Obsidian Emerald theme"><i style="--sw:#2dd4bf"></i></button>
+        <button class="swatch" data-set-theme="navy" title="Solid Dark Blue & Black (default)" aria-label="Solid Dark Blue and Black theme"><i style="--sw:linear-gradient(135deg, #000000 45%, #1d4ed8 55%); --sw-ring:#3b82f6"></i></button>
+        <button class="swatch" data-set-theme="crimson" title="Crimson Red & Black" aria-label="Crimson Red and Black theme"><i style="--sw:linear-gradient(135deg, #000000 45%, #dc2626 55%); --sw-ring:#ef4444"></i></button>
+        <button class="swatch" data-set-theme="obsidian" title="Obsidian Emerald" aria-label="Obsidian Emerald theme"><i style="--sw:#2dd4bf"></i></button>
         <button class="swatch" data-set-theme="cobalt" title="Midnight Cobalt" aria-label="Midnight Cobalt theme"><i style="--sw:#60a5fa"></i></button>
         <button class="swatch" data-set-theme="ember" title="Carbon Ember" aria-label="Carbon Ember theme"><i style="--sw:#f59e0b"></i></button>
         <button class="swatch" data-set-theme="light" title="Editorial Daylight" aria-label="Editorial Daylight theme"><i style="--sw:#0d9488; --sw-ring:#cbd5e1"></i></button>
-        <button class="theme-cycle" id="theme" aria-label="Cycle theme (T)" title="Cycle palette (T)">◐</button>
+        <button class="theme-cycle" id="theme" aria-label="Cycle theme (T)" title="Cycle 6 palettes (T)">◐</button>
       </div>
       <button class="chip" id="agent" aria-label="Toggle agent mode" title="LLM / Markdown view (A)">[agent]</button>
       <a href="#contact" class="nav-cta">Let's talk</a>
@@ -71,46 +75,54 @@
           <div class="intro">
             <a href="#work-01" class="hero-award mono reveal" id="hero-award">
               <span class="star">★</span>
-              <span data-bind="heroBadge">Inter IIT Tech Meet 15.0 · 4th of 23 IITs</span>
+              <span data-bind="heroBadge">Inter IIT 15.0 (4th/23 IITs) · TechQuest '26 (2nd Prize) · Integral Cup AIR 146</span>
               <span class="arr">→</span>
             </a>
 
+            <p class="hero-headline mono reveal" data-bind="headline"></p>
+
             <p class="prompt mono reveal">
-              <span class="hud-tag">SYS // 50HZ</span>
+              <span class="hud-tag">SYS // LIVE</span>
               <span class="g">parth@couder-04</span>:~$ <span id="typed"></span><span class="caret">▍</span>
             </p>
 
             <p class="build-line reveal">
-              ML, robotics &amp; systems engineer.<br />I build <span class="cycle-wrap"><em id="build-cycle">blind 50 Hz quadruped locomotion</em></span>
+              ML, robotics &amp; AI systems engineer.<br />I build <span class="cycle-wrap"><em id="build-cycle">blind 50 Hz quadruped locomotion</em></span>
             </p>
 
             <div class="prose reveal" data-bind="bio"></div>
 
             <div class="stats reveal">
               <div class="stat"><span class="k mono">REPOS</span><span class="v" data-count="repos">0</span><span class="s mono">github</span></div>
-              <div class="stat"><span class="k mono">STARS</span><span class="v" data-count="stars">0</span><span class="s mono">earned</span></div>
-              <div class="stat"><span class="k mono">LANGS</span><span class="v" data-count="langs">0</span><span class="s mono">shipped in</span></div>
-              <div class="stat"><span class="k mono">BASE</span><span class="v small">IITP</span><span class="s mono">cse · 2025–</span></div>
+              <div class="stat"><span class="k mono">FOLLOWERS</span><span class="v">3.1K</span><span class="s mono">3,138 linkedin</span></div>
+              <div class="stat"><span class="k mono">REACH</span><span class="v">25K+</span><span class="s mono">post reads</span></div>
+              <div class="stat"><span class="k mono">BASE</span><span class="v small">IITP</span><span class="s mono">cse '29 · delhi</span></div>
             </div>
 
             <div class="hero-links mono reveal" id="hero-links"></div>
           </div>
 
-          <!-- DUAL-ENGINE INTERACTIVE TELEMETRY HUD -->
-          <div class="net-wrap reveal">
+          <!-- TRI-ENGINE INTERACTIVE TELEMETRY HUD -->
+          <div class="net-wrap plate-box reveal">
+            <span class="plate-corner tl" aria-hidden="true"></span>
+            <span class="plate-corner tr" aria-hidden="true"></span>
+            <span class="plate-corner bl" aria-hidden="true"></span>
+            <span class="plate-corner br" aria-hidden="true"></span>
             <div class="net-head mono">
               <span class="dots"><i></i><i></i><i></i></span>
               <div class="hud-tabs" role="tablist" aria-label="Interactive simulation mode">
-                <button class="hud-tab on" data-hud="quad" role="tab" aria-selected="true" type="button">dhav_hy.pt · 50Hz</button>
-                <button class="hud-tab" data-hud="mlp" role="tab" aria-selected="false" type="button">train.py · mlp</button>
+                <button class="hud-tab on" data-hud="quad" role="tab" aria-selected="true" type="button">dhav_hy · 50Hz</button>
+                <button class="hud-tab" data-hud="mlp" role="tab" aria-selected="false" type="button">cortex · mlp</button>
+                <button class="hud-tab" data-hud="a2a" role="tab" aria-selected="false" type="button">unihelp · a2a</button>
               </div>
               <span class="net-phase" id="net-phase">HIGH</span>
-              <button class="net-btn" id="net-ds" title="Switch terrain / dataset" type="button">sprint ↻</button>
+              <button class="net-btn" id="net-ds" title="Switch terrain / dataset / traffic burst" type="button">sprint ↻</button>
             </div>
 
             <div class="net-stage">
               <canvas id="quad-canvas" aria-label="Interactive DHAV-Hy 50 Hz wheeled quadruped locomotion simulator"></canvas>
               <canvas id="net-canvas" aria-label="Live neural network training visualization" hidden></canvas>
+              <canvas id="a2a-canvas" aria-label="Interactive UNIHELP A2A multi-agent router and semantic cache simulator" hidden></canvas>
             </div>
 
             <div class="net-foot mono" id="hud-foot-quad">
@@ -132,6 +144,14 @@
               <span class="mlp-tip">click plot +pt</span>
               <span class="spark" id="spark"></span>
             </div>
+
+            <div class="net-foot mono" id="hud-foot-a2a" hidden>
+              <span>agents <b>7 SVC</b></span>
+              <span>cache <b id="a2a-hit">74%</b></span>
+              <span>lat <b id="a2a-lat">38 ms</b></span>
+              <span>cost <b id="a2a-cost">$4.0/d</b></span>
+              <span class="mlp-tip">click canvas for 45K/d burst</span>
+            </div>
           </div>
         </div>
 
@@ -144,7 +164,7 @@
         </div>
 
         <div class="hero-bar mono reveal">
-          <a href="#about" class="scroll-cue"><i></i><span>SCROLL</span></a>
+          <a href="#showreel" class="scroll-cue"><i></i><span>EXPLORE PLATES</span></a>
           <span class="hero-status"><i></i><span data-bind="statusText"></span></span>
           <span class="hero-loc"><span data-bind="location"></span> · <b id="hero-clock">--:-- IST</b></span>
         </div>
@@ -154,11 +174,26 @@
     <!-- ============ MARQUEE ============ -->
     <div class="marquee" aria-hidden="true"><div class="track" id="marquee"></div></div>
 
-    <!-- ============ ABOUT + METRICS + HONORS + IIT PATNA ============ -->
+    <!-- ============ 01 / PLATE SHOWREEL (JAYINAKSHA-INSPIRED MEDIA BENTO) ============ -->
+    <section id="showreel" class="section">
+      <div class="sec-head reveal">
+        <span class="sec-idx mono">01 / IN MOTION · PLATE SHOWREEL</span>
+        <div class="sec-row">
+          <h2 class="sec-display">SYSTEMS IN MOTION</h2>
+          <p class="sec-lead">Real simulation footage, live control rooms, multi-agent A2A meshes, and zero-dependency C++ engines. Click any <b>Plate</b> to inspect full system architecture &amp; benchmarks.</p>
+        </div>
+      </div>
+      <div class="showreel-grid" id="showreel-grid"></div>
+    </section>
+
+    <!-- ============ 02 / ABOUT + METRICS + HONORS + IIT PATNA ============ -->
     <section id="about" class="section">
       <div class="sec-head reveal">
-        <span class="sec-idx mono">01 / ABOUT</span>
-        <h2 class="sec-display">ABOUT</h2>
+        <span class="sec-idx mono">02 / ABOUT &amp; RECOGNITION</span>
+        <div class="sec-row">
+          <h2 class="sec-display">ABOUT</h2>
+          <p class="sec-lead">B.Tech CSE '29 at <b>IIT Patna</b> · Focused on real-time AI, sim-to-real RL, low-level C++ ML systems, developer tools, and competitive programming.</p>
+        </div>
       </div>
 
       <p class="about-statement reveal" id="about-statement"></p>
@@ -178,29 +213,73 @@
 
       <div class="about-extra">
         <div class="about-text reveal">
-          <p>Most of my repositories start with the same question: <em>"Could I write this myself without importing the magic?"</em> That turned into a tensor runtime and optimizer suite in pure C++17, a two-pass assembler and cycle-accurate CPU emulator in C++11, and an MNIST training pipeline in raw NumPy before reaching for PyTorch.</p>
-          <p>When I move up the stack, I care about policies and pipelines that hold up under real physical constraints — sprinting a blind 22.9 kg wheeled quadruped at 50 Hz within a Raspberry Pi 4 latency budget, stitching Indian license plates across city cameras, and verifying vision-language models against dual-checked ground-truth scene graphs.</p>
+          <p>Most of my repositories start with the same question: <em>"Could I write this myself without importing the magic?"</em> That turned into <b>CortexCPP v1</b> — six months building a zero-dependency C++17 neural network &amp; ML engine verified with numerical finite-difference gradients — alongside a 32-bit custom ISA assembler &amp; cycle emulator and pure-NumPy neural nets.</p>
+          <p>Moving up the stack, I build real-time policies, vision pipelines, and agentic developer platforms that hold up under production budgets: sprinting a blind 22.9 kg quadruped at 50 Hz within 7.1 ms on a Raspberry Pi 4, cutting intersection fuel burn by <b>11.8%</b> with SUMO + PPO &amp; a 92.7%-accurate CCT PlateOCR model, running a 7-service campus A2A mesh at <b>$4/day for 3,000 users</b>, and shipping <b>RepoRelic</b> to the VS Code Marketplace &amp; Open VSX.</p>
           <ul class="highlights mono" id="highlights"></ul>
         </div>
-        <aside class="about-card mono reveal">
-          <div class="row"><span>whoami</span><b data-bind="name"></b></div>
+        <aside class="about-card plate-box mono reveal">
+          <span class="plate-corner tl" aria-hidden="true"></span>
+          <span class="plate-corner tr" aria-hidden="true"></span>
+          <span class="plate-corner bl" aria-hidden="true"></span>
+          <span class="plate-corner br" aria-hidden="true"></span>
+          <div class="row"><span>whoami</span><b><span data-bind="name"></span> · <small class="muted" data-bind="pronouns"></small></b></div>
           <div class="row"><span>handle</span><b>@couder-04</b></div>
-          <div class="row"><span>focus</span><b>RL · DL Systems · Vision</b></div>
+          <div class="row"><span>education</span><b>B.Tech CSE '29 · IIT Patna</b></div>
+          <div class="row"><span>focus</span><b>RL · C++ ML · Vision · Agents</b></div>
+          <div class="row"><span>work modes</span><b data-bind="workModes"></b></div>
+          <div class="row"><span>preferred base</span><b data-bind="location"></b></div>
+          <div class="row"><span>community</span><b>3,138 followers · 500+ conn</b></div>
           <div class="row"><span>local time</span><b id="clock">--:-- IST</b></div>
           <div class="row"><span>last push</span><b id="lastpush"><a href="https://github.com/couder-04/DHAV-Hy" target="_blank" rel="noopener">DHAV-Hy</a> · recent</b></div>
-          <div class="row"><span>recent</span><b id="recent-repos" class="recent-pills"><a href="https://github.com/couder-04/DHAV-Hy" target="_blank" rel="noopener">DHAV-Hy</a> · <a href="https://github.com/couder-04/truthvis" target="_blank" rel="noopener">truthvis</a> · <a href="https://github.com/couder-04/CortexCPP" target="_blank" rel="noopener">CortexCPP</a></b></div>
-          <div class="row"><span>status</span><b class="live"><i></i>open to internships</b></div>
+          <div class="row"><span>recent</span><b id="recent-repos" class="recent-pills"><a href="https://github.com/couder-04/DHAV-Hy" target="_blank" rel="noopener">DHAV-Hy</a> · <a href="https://github.com/couder-04/CortexCPP" target="_blank" rel="noopener">CortexCPP</a> · <a href="https://github.com/couder-04/UNIHELP" target="_blank" rel="noopener">UNIHELP</a></b></div>
+          <div class="row"><span>status</span><b class="live"><i></i>open to work &amp; collabs</b></div>
         </aside>
       </div>
     </section>
 
-    <!-- ============ SELECTED WORK ============ -->
+    <!-- ============ 03 / EXPERIENCE, LEADERSHIP & COMMUNITY PULSE ============ -->
+    <section id="experience" class="section">
+      <div class="sec-head reveal">
+        <span class="sec-idx mono">03 / EXPERIENCE, LEADERSHIP &amp; REACH</span>
+        <div class="sec-row">
+          <h2 class="sec-display">FIELD LOG &amp; ROLES</h2>
+          <p class="sec-lead">Industry internship, Robocon '26 robotics perception, and technical community leadership across <b>IIT Patna</b>.</p>
+        </div>
+      </div>
+
+      <div class="exp-layout">
+        <div class="exp-col">
+          <div class="filters mono reveal" id="exp-filters"></div>
+          <div class="exp-timeline" id="exp-timeline"></div>
+        </div>
+
+        <aside class="pulse-card plate-box reveal">
+          <span class="plate-corner tl" aria-hidden="true"></span>
+          <span class="plate-corner tr" aria-hidden="true"></span>
+          <span class="plate-corner bl" aria-hidden="true"></span>
+          <span class="plate-corner br" aria-hidden="true"></span>
+          <div class="pulse-head">
+            <span class="mono pulse-eyebrow">LINKEDIN ENGINEERING TELEMETRY</span>
+            <h3>Technical Writing &amp; Build Reach</h3>
+            <p class="muted">Deep-dive writeups on C++ neural nets, architecture benchmarks, agentic systems &amp; developer tooling.</p>
+          </div>
+          <div class="pulse-kpis mono" id="pulse-kpis"></div>
+          <div class="pulse-bars" id="pulse-bars"></div>
+          <a class="pulse-cta mono" href="https://www.linkedin.com/in/parth-tomar-iitp" target="_blank" rel="noopener">
+            <span>Follow @parth-tomar-iitp on LinkedIn</span>
+            <span>↗</span>
+          </a>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ============ 04 / SELECTED WORK ============ -->
     <section id="work" class="section">
       <div class="sec-head reveal">
-        <span class="sec-idx mono">02 / SELECTED WORK</span>
+        <span class="sec-idx mono">04 / SELECTED WORK</span>
         <div class="sec-row">
-          <h2 class="sec-display">SELECTED WORK</h2>
-          <p class="sec-lead">Eight flagship builds — sim-to-real quadruped locomotion, zero-dependency C++ engines, city-scale vision, traffic control and VLM evals. Open any card's <b>Specs</b> for architecture &amp; benchmarks.</p>
+          <h2 class="sec-display">FLAGSHIP BUILDS</h2>
+          <p class="sec-lead">Ten engineering deep-dives — sim-to-real quadruped RL, pure C++17 ML frameworks, PPO traffic control, A2A campus agents, and published VS Code extensions. Open <b>Specs &amp; Arch</b> on any card.</p>
         </div>
       </div>
       <div class="work-controls reveal">
@@ -210,19 +289,37 @@
       <ol class="work" id="work-list"></ol>
     </section>
 
-    <!-- ============ LAB ============ -->
+    <!-- ============ 05 / LAB & INTERACTIVE VISIONBENCH ARENA ============ -->
     <section id="lab" class="section">
       <div class="sec-head reveal">
-        <span class="sec-idx mono">03 / LAB &amp; BENCHMARKS</span>
+        <span class="sec-idx mono">05 / LAB &amp; INTERACTIVE BENCHMARKS</span>
         <div class="sec-row">
           <h2 class="sec-display">THE LAB</h2>
-          <p class="sec-lead">Experiments, architecture head-to-heads, model compression toolkits, agent memory layers and weekend side quests.</p>
+          <p class="sec-lead">Interactive 25,000-image 6-architecture comparator, model compression toolkits, agent memory layers, and weekend experiments.</p>
         </div>
       </div>
+
+      <!-- Interactive 6-Architecture VisionBench Comparator -->
+      <div class="bench-arena plate-box reveal" id="bench-arena">
+        <span class="plate-corner tl" aria-hidden="true"></span>
+        <span class="plate-corner tr" aria-hidden="true"></span>
+        <span class="plate-corner bl" aria-hidden="true"></span>
+        <span class="plate-corner br" aria-hidden="true"></span>
+        <div class="bench-top">
+          <div>
+            <span class="mono bench-kicker">INTERACTIVE BENCHMARK // VISIONBENCH · 25,000 CAT &amp; DOG IMAGES (6,115+ IMPRESSIONS)</span>
+            <h3>Classical ML vs. Custom 1M CNN vs. ConvNets vs. Vision Transformer</h3>
+            <p class="muted" id="bench-dataset-lbl"></p>
+          </div>
+          <div class="bench-tabs mono" id="bench-tabs" role="tablist" aria-label="Benchmark evaluation axis"></div>
+        </div>
+        <div class="bench-rows" id="bench-rows"></div>
+      </div>
+
       <div class="lab-bar reveal">
         <div class="filters mono" id="filters"></div>
         <div class="lab-tools mono">
-          <input id="lab-search" type="search" placeholder="Search lab (e.g. ViT, NumPy, pruning)…" aria-label="Search lab projects" autocomplete="off" />
+          <input id="lab-search" type="search" placeholder="Search lab (e.g. NumPy, 3D, pruning, memory)…" aria-label="Search lab projects" autocomplete="off" />
           <button id="lab-sort" class="sort-btn" type="button" title="Toggle sort order">Sort: Featured</button>
         </div>
       </div>
@@ -230,14 +327,14 @@
       <p class="lab-empty mono" id="lab-empty" hidden>No matching lab projects. <button type="button" id="lab-reset">Reset filters</button></p>
     </section>
 
-    <!-- ============ INTERACTIVE STACK ============ -->
+    <!-- ============ 06 / INTERACTIVE STACK ============ -->
     <section id="stack" class="section">
       <div class="sec-head reveal">
-        <span class="sec-idx mono">04 / THE STACK</span>
+        <span class="sec-idx mono">06 / TECHNICAL SKILLS &amp; STACK</span>
         <div class="sec-row">
           <h2 class="sec-display">THE STACK</h2>
           <div class="stack-inspector" id="stack-inspector">
-            <p class="stack-hint" id="stack-hint">Hover or tap any tool below to see where I've used it — and jump straight to the build.</p>
+            <p class="stack-hint" id="stack-hint">Hover or tap any technology below to inspect how I've applied it in production builds — and jump straight to the repo.</p>
             <div class="stack-projects mono" id="stack-projects" hidden></div>
           </div>
         </div>
@@ -245,13 +342,13 @@
       <div class="stack stack-rows" id="stack-list"></div>
     </section>
 
-    <!-- ============ CONTACT ============ -->
+    <!-- ============ 07 / CONTACT ============ -->
     <section id="contact" class="section contact">
       <div class="contact-grid">
         <div class="contact-left">
-          <p class="mono kicker reveal">05 / CONTACT · HIRING, RESEARCHING, OR CURIOUS?</p>
-          <h2 class="big reveal">Let's train a policy<br /><em>or build a system.</em></h2>
-          <p class="reveal muted contact-sub">Open for ML, robotics &amp; systems internships, research collaborations, open-source work, and conversations about how things work under the hood.</p>
+          <p class="mono kicker reveal">07 / CONTACT · OPEN TO WORK (ON-SITE · HYBRID · REMOTE · DELHI, IN)</p>
+          <h2 class="big reveal">Let's train a policy<br /><em>or ship a system.</em></h2>
+          <p class="reveal muted contact-sub">Open to AI/ML, robotics &amp; software engineering internships, research collaborations, and open-source contributions. Based in Delhi &amp; IIT Patna.</p>
           <a class="email mono reveal" id="email-link" href="#"></a>
           <div class="contact-links mono reveal" id="contact-links"></div>
         </div>
@@ -265,9 +362,9 @@
   </main>
 
   <footer class="foot mono">
-    <span>© <span id="year"></span> <b>Parth Tomar</b> · built by hand, zero frameworks · <a href="https://github.com/couder-04/couder-04.github.io" target="_blank" rel="noopener">read the source ↗</a></span>
+    <span>© <span id="year"></span> <b>Parth Tomar</b> · CSE '29 @ IIT Patna · zero frameworks · <a href="https://github.com/couder-04/couder-04.github.io" target="_blank" rel="noopener">source ↗</a></span>
     <span class="foot-right">
-      <span>It's <b id="foot-clock">--:--</b> in New Delhi</span>
+      <span>It's <b id="foot-clock">--:--</b> in Delhi</span>
       <button class="foot-keys" id="keys-btn" type="button">Press <kbd>?</kbd> for shortcuts</button>
       <a href="#top">Back to top ↑</a>
     </span>
@@ -314,18 +411,19 @@
     <div class="keys-card">
       <div class="keys-top">
         <h2>SHORTCUTS</h2>
-        <p>Navigate, switch themes, or control the HUD from the keyboard.</p>
+        <p>Navigate sections, switch among 6 themes, or toggle the 3 live HUD engines.</p>
       </div>
       <ul class="keys-list">
         <li><span>Top / Hero</span><kbd>0</kbd></li>
-        <li><span>About &amp; Metrics</span><kbd>1</kbd></li>
-        <li><span>Selected Work</span><kbd>2</kbd></li>
-        <li><span>Lab &amp; Benchmarks</span><kbd>3</kbd></li>
-        <li><span>Interactive Stack</span><kbd>4</kbd></li>
-        <li><span>Contact</span><kbd>5</kbd></li>
+        <li><span>Plate Showreel</span><kbd>1</kbd></li>
+        <li><span>About &amp; Honors</span><kbd>2</kbd></li>
+        <li><span>Experience &amp; Leadership</span><kbd>3</kbd></li>
+        <li><span>Selected Work</span><kbd>4</kbd></li>
+        <li><span>Lab &amp; VisionBench Arena</span><kbd>5</kbd></li>
+        <li><span>Stack &amp; Contact</span><kbd>6</kbd></li>
         <li><span>Command Palette</span><span><kbd>⌘K</kbd> / <kbd>/</kbd></span></li>
-        <li><span>Cycle Color Palette (4 themes)</span><kbd>T</kbd></li>
-        <li><span>Switch Hero Sim (Quadruped ⇄ MLP)</span><kbd>H</kbd></li>
+        <li><span>Cycle 6 Palettes (incl. Navy/Black &amp; Red/Black)</span><kbd>T</kbd></li>
+        <li><span>Cycle Hero Sim (Quad ⇄ MLP ⇄ A2A Mesh)</span><kbd>H</kbd></li>
         <li><span>Toggle Agent Markdown View</span><kbd>A</kbd></li>
         <li><span>Close Modal</span><kbd>Esc</kbd></li>
       </ul>
@@ -337,13 +435,13 @@
   <!-- ============ COMMAND PALETTE ============ -->
   <div class="palette" id="palette" hidden>
     <div class="palette-box">
-      <input id="pal-input" class="mono" placeholder="type a project, spec, theme, or command…" autocomplete="off" spellcheck="false" />
+      <input id="pal-input" class="mono" placeholder="type a project, role, spec, theme, or command…" autocomplete="off" spellcheck="false" />
       <ul id="pal-list" class="mono"></ul>
       <div class="pal-hint mono"><span>↑↓ navigate</span><span>↵ run</span><span>T palette</span><span>H sim</span><span>esc close</span></div>
     </div>
   </div>
 
-  <script src="data.js?v=6"></script>
-  <script src="script.js?v=6"></script>
+  <script src="data.js?v=8"></script>
+  <script src="script.js?v=8"></script>
 </body>
 </html>

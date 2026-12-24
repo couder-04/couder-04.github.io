@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" fill="none">
+  <style>
+    .mono { font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace; }
+  </style>
+  <rect width="800" height="450" fill="#010409"/>
+  <rect x="16" y="16" width="768" height="418" rx="14" fill="#040d1e" stroke="#163469" stroke-width="1.5"/>
+
+  <rect x="16" y="16" width="768" height="42" rx="14" fill="#071530"/>
+  <line x1="16" y1="58" x2="784" y2="58" stroke="#163469" stroke-width="1.2"/>
+  <text x="38" y="41" class="mono" font-size="11.5" font-weight="700" fill="#e2e8f0">AMU_EMU // 32-BIT CUSTOM ISA 2-PASS ASSEMBLER &amp; CYCLE EMULATOR</text>
+  <rect x="592" y="25" width="174" height="24" rx="12" fill="#0b2048" stroke="#3b82f6"/>
+  <text x="679" y="41" text-anchor="middle" class="mono" font-size="10.5" font-weight="700" fill="#34d399">0 DEPS · C++11 STDLIB</text>
+
+  <!-- Left Listing (.lst) -->
+  <rect x="38" y="80" width="350" height="272" rx="10" fill="#020712" stroke="#163366"/>
+  <text x="56" y="106" class="mono" font-size="10.5" font-weight="700" fill="#60a5fa">PASS 2 BIT LISTING // bub.lst</text>
+  <g class="mono" font-size="11.2">
+    <text x="56" y="136" fill="#64748b">00000000</text><text x="134" y="136" fill="#93c5fd">00001400</text><text x="216" y="136" fill="#e2e8f0">ldc 20</text>
+    <text x="56" y="162" fill="#64748b">00000001</text><text x="134" y="162" fill="#93c5fd">00000005</text><text x="216" y="162" fill="#e2e8f0">stl 0</text>
+    <rect x="48" y="174" width="330" height="24" rx="4" fill="#0b214d"/>
+    <text x="56" y="190" fill="#fbbf24">00000002</text><text x="134" y="190" fill="#ffffff">FFFFFF0D</text><text x="216" y="190" fill="#fbbf24">brz loop_done</text>
+    <text x="56" y="216" fill="#64748b">00000003</text><text x="134" y="216" fill="#93c5fd">00000104</text><text x="216" y="216" fill="#e2e8f0">ldl 1</text>
+    <text x="56" y="242" fill="#64748b">00000004</text><text x="134" y="242" fill="#93c5fd">00000006</text><text x="216" y="242" fill="#e2e8f0">add</text>
+    <text x="56" y="268" fill="#64748b">00000005</text><text x="134" y="268" fill="#93c5fd">00000012</text><text x="216" y="268" fill="#34d399">HALT</text>
+  </g>
+  <text x="56" y="328" class="mono" font-size="10" fill="#34d399">✓ 0 duplicate labels · PC-relative offsets verified</text>
+
+  <!-- Right CPU Registers & Trace -->
+  <rect x="410" y="80" width="352" height="272" rx="10" fill="#051126" stroke="#1e40af"/>
+  <text x="428" y="106" class="mono" font-size="10.5" font-weight="700" fill="#60a5fa">CPU REGISTER &amp; STACK TELEMETRY</text>
+
+  <rect x="428" y="122" width="150" height="52" rx="8" fill="#081a3c" stroke="#2563eb"/>
+  <text x="442" y="142" class="mono" font-size="10" fill="#94a3b8">REG A (ACCUM)</text>
+  <text x="442" y="162" class="mono" font-size="14" font-weight="700" fill="#ffffff">0x0000002A</text>
+
+  <rect x="592" y="122" width="152" height="52" rx="8" fill="#081a3c" stroke="#2563eb"/>
+  <text x="606" y="142" class="mono" font-size="10" fill="#94a3b8">REG B (AUX)</text>
+  <text x="606" y="162" class="mono" font-size="14" font-weight="700" fill="#93c5fd">0x00000014</text>
+
+  <rect x="428" y="186" width="150" height="52" rx="8" fill="#081a3c" stroke="#3b82f6"/>
+  <text x="442" y="206" class="mono" font-size="10" fill="#94a3b8">PC (COUNTER)</text>
+  <text x="442" y="226" class="mono" font-size="14" font-weight="700" fill="#fbbf24">0x00000002</text>
+
+  <rect x="592" y="186" width="152" height="52" rx="8" fill="#081a3c" stroke="#34d399"/>
+  <text x="606" y="206" class="mono" font-size="10" fill="#94a3b8">SP (STACK PTR)</text>
+  <text x="606" y="226" class="mono" font-size="14" font-weight="700" fill="#34d399">0x0000FFEC</text>
+
+  <rect x="428" y="254" width="316" height="80" rx="8" fill="#020712" stroke="#163366"/>
+  <text x="442" y="276" class="mono" font-size="10" fill="#60a5fa">HEX MEMORY DUMP (-dump)</text>
+  <text x="442" y="297" class="mono" font-size="10.5" fill="#cbd5e1">0x0100: 0003 0009 000C 0015 002A 0041</text>
+  <text x="442" y="316" class="mono" font-size="10.5" fill="#34d399">sorted array invariant verified in 418 cycles</text>
+
+  <rect x="38" y="368" width="724" height="42" rx="9" fill="#030916" stroke="#163366"/>
+  <text x="58" y="394" class="mono" font-size="11" fill="#93c5fd">21 custom 32-bit instructions · Forward label resolution · Line-level syntax &amp; branch fault checks</text>
+</svg>

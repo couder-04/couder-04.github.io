@@ -1,5 +1,6 @@
 /* ============================================================
-   script.js: renders everything from data.js + powers simulations & UI
+   script.js: renders everything from data.js + powers 3 live HUD engines,
+   Plate Showreel, Experience Timeline, VisionBench Arena & 5-Theme Studio
    ============================================================ */
 (() => {
   const S = window.SITE;
@@ -12,6 +13,12 @@
   const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const root = document.documentElement;
 
+  const cornersHTML = `
+    <span class="plate-corner tl" aria-hidden="true"></span>
+    <span class="plate-corner tr" aria-hidden="true"></span>
+    <span class="plate-corner bl" aria-hidden="true"></span>
+    <span class="plate-corner br" aria-hidden="true"></span>`;
+
   /* ---------------- toast helper ---------------- */
   let toastTimer = null;
   const showToast = html => {
@@ -23,8 +30,10 @@
     toastTimer = setTimeout(() => el.classList.remove('show'), 2500);
   };
 
-  /* ---------------- 4-theme studio ---------------- */
+  /* ---------------- 6-theme studio (incl. Solid Navy & Black + Crimson Red & Black) ---------------- */
   const THEMES = [
+    { id: 'navy', name: 'Solid Dark Blue & Black', meta: '#030b1a' },
+    { id: 'crimson', name: 'Crimson Red & Black', meta: '#0c0204' },
     { id: 'obsidian', name: 'Obsidian Emerald', meta: '#070a0f' },
     { id: 'cobalt', name: 'Midnight Cobalt', meta: '#060814' },
     { id: 'ember', name: 'Carbon Ember', meta: '#09090c' },
@@ -35,17 +44,17 @@
     const cs = getComputedStyle(root);
     const get = k => cs.getPropertyValue(k).trim();
     themeCache = {
-      acc: get('--accent') || '#2dd4bf',
-      accRgb: get('--accent-rgb') || '45, 212, 191',
-      acc2: get('--accent2') || '#38bdf8',
-      acc2Rgb: get('--accent2-rgb') || '56, 189, 248',
-      gold: get('--gold') || '#f59e0b',
-      goldRgb: get('--gold-rgb') || '245, 158, 11',
-      txt: get('--text') || '#f1f5f9',
-      txt2: get('--text2') || '#9fb0c7',
-      txt3: get('--text3') || '#64748b',
-      brd: get('--border') || 'rgba(148,163,184,0.16)',
-      bg2: get('--bg2') || '#0d121b',
+      acc: get('--accent') || '#3b82f6',
+      accRgb: get('--accent-rgb') || '59, 130, 246',
+      acc2: get('--accent2') || '#60a5fa',
+      acc2Rgb: get('--accent2-rgb') || '96, 165, 250',
+      gold: get('--gold') || '#fbbf24',
+      goldRgb: get('--gold-rgb') || '251, 191, 36',
+      txt: get('--text') || '#f8fafc',
+      txt2: get('--text2') || '#abc1e4',
+      txt3: get('--text3') || '#5d7ba8',
+      brd: get('--border') || '#112852',
+      bg2: get('--bg2') || '#051126',
       isLight: root.dataset.theme === 'light'
     };
     return themeCache;
@@ -62,9 +71,9 @@
   const applyTheme = (id, announce = true) => {
     const info = THEMES.find(t => t.id === id) || THEMES[0];
     root.dataset.theme = info.id;
-    localStorage.setItem('pt_theme_v6', info.id);
+    localStorage.setItem('pt_theme_v7', info.id);
     syncThemeUI(info.id);
-    if (announce) showToast(`Palette · <b>${esc(info.name)}</b>`);
+    if (announce) showToast(`Theme · <b>${esc(info.name)}</b>`);
   };
 
   const cycleTheme = () => {
@@ -73,7 +82,7 @@
     applyTheme(next.id, true);
   };
 
-  syncThemeUI(root.dataset.theme || 'obsidian');
+  syncThemeUI(root.dataset.theme || 'navy');
   $('#theme')?.addEventListener('click', cycleTheme);
   $$('[data-set-theme]').forEach(btn => {
     btn.addEventListener('click', () => applyTheme(btn.dataset.setTheme, true));
@@ -120,16 +129,18 @@
         cycleEl.textContent = P.builds[bi];
         cycleEl.classList.remove('swap');
       }, 300);
-    }, 2900);
+    }, 2800);
   }
 
   const linkSet = [
     ['Resume ↗', P.links.resume, 'primary'],
     ['GitHub', P.links.github],
     ['LinkedIn', P.links.linkedin],
+    ['Open VSX', P.links.openvsx],
     ['Codeforces', P.links.codeforces],
     ['Email', `mailto:${P.email}`]
-  ];
+  ].filter(([, url]) => Boolean(url));
+
   $('#hero-links').innerHTML = linkSet.map(([t, h, c]) =>
     `<a class="btn ${c || ''}" href="${h}" target="_blank" rel="noopener">${t}</a>`).join('');
   $('#contact-links').innerHTML = linkSet.map(([t, h]) =>
@@ -153,7 +164,40 @@
     `<span class="${i % 2 ? 'm-out' : 'm-fill'}">${esc(w)}</span><i class="m-dot"></i>`
   ).join('');
 
-  /* ---------------- about + metrics + honors ---------------- */
+  /* ---------------- 01 / Jayinaksha Plate Showreel Bento ---------------- */
+  const reelGrid = $('#showreel-grid');
+  if (reelGrid && Array.isArray(S.showreel)) {
+    reelGrid.innerHTML = S.showreel.map(r => `
+      <article class="reel-card plate-box ${r.wide ? 'wide' : ''} reveal" data-spec="${r.specIdx}" data-cursor="PLATE ↗" tabindex="0" role="button" aria-label="Inspect ${esc(r.title)} architecture">
+        ${cornersHTML}
+        <div class="reel-head mono">
+          <span class="reel-plate">${esc(r.plate)}</span>
+          <span class="reel-badge">★ ${esc(r.badge)}</span>
+        </div>
+        <div class="reel-stage">
+          <img src="${esc(r.media)}" alt="${esc(r.title)}" loading="lazy" />
+          <span class="reel-kpi mono">${esc(r.kpi)}</span>
+          <span class="reel-open mono">SPECS ↗</span>
+        </div>
+        <div class="reel-body">
+          <h3>${esc(r.title)}</h3>
+          <p>${esc(r.summary)}</p>
+        </div>
+      </article>`).join('');
+
+    reelGrid.addEventListener('click', e => {
+      const card = e.target.closest('[data-spec]');
+      if (card) openSpec(+card.dataset.spec);
+    });
+    reelGrid.addEventListener('keydown', e => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        const card = e.target.closest('[data-spec]');
+        if (card) { e.preventDefault(); openSpec(+card.dataset.spec); }
+      }
+    });
+  }
+
+  /* ---------------- 02 / about + metrics + honors ---------------- */
   if (P.aboutStatement) $('#about-statement').innerHTML = P.aboutStatement;
   if (Array.isArray(S.metrics)) {
     $('#metrics-grid').innerHTML = S.metrics.map(m => `
@@ -164,14 +208,74 @@
   }
   if (Array.isArray(S.honors) && $('#honors-grid')) {
     $('#honors-grid').innerHTML = S.honors.map(h => `
-      <a class="honor-card" href="${esc(h.target || '#work')}">
+      <a class="honor-card plate-box" href="${esc(h.target || '#work')}">
+        ${cornersHTML}
         <span class="honor-tag">${esc(h.tag)}</span>
         <h3>${esc(h.title)}</h3>
         <p>${esc(h.detail)}</p>
       </a>`).join('');
   }
 
-  /* ---------------- selected work: filters, rail, showcases & specs modal ---------------- */
+  /* ---------------- 03 / experience, leadership & community pulse ---------------- */
+  const expTimeline = $('#exp-timeline');
+  const expFilters = $('#exp-filters');
+  if (expTimeline && Array.isArray(S.experience)) {
+    const expCats = ['all', ...new Set(S.experience.map(e => e.cat))];
+    const catNames = { all: 'all roles', industry: 'industry & robotics', research: 'ai & research', leadership: 'campus leadership' };
+    if (expFilters) {
+      expFilters.innerHTML = expCats.map((c, i) => {
+        const n = c === 'all' ? S.experience.length : S.experience.filter(x => x.cat === c).length;
+        return `<button class="${i ? '' : 'on'}" data-ef="${esc(c)}" type="button">${esc(catNames[c] || c)}<span class="count">${n}</span></button>`;
+      }).join('');
+      expFilters.addEventListener('click', e => {
+        const b = e.target.closest('button'); if (!b) return;
+        $$('#exp-filters button').forEach(x => x.classList.toggle('on', x === b));
+        $$('.exp-card', expTimeline).forEach(card => {
+          card.classList.toggle('hide', b.dataset.ef !== 'all' && card.dataset.cat !== b.dataset.ef);
+        });
+      });
+    }
+
+    expTimeline.innerHTML = S.experience.map(item => `
+      <article class="exp-card reveal" data-cat="${esc(item.cat)}">
+        <div class="exp-top">
+          <span class="exp-badge">${esc(item.badge)}</span>
+          <span class="exp-period">${esc(item.period)}</span>
+        </div>
+        <h3>${esc(item.role)}</h3>
+        <div class="exp-org">${esc(item.org)}</div>
+        <p>${esc(item.detail)}</p>
+        <div class="tags">${(item.tags || []).map(t => `<span class="tag">${esc(t)}</span>`).join('')}</div>
+      </article>`).join('');
+  }
+
+  if (S.communityPulse) {
+    const kpiEl = $('#pulse-kpis');
+    if (kpiEl && Array.isArray(S.communityPulse.stats)) {
+      kpiEl.innerHTML = S.communityPulse.stats.map(st => `
+        <div class="pulse-kpi">
+          <span>${esc(st.k)}</span>
+          <b>${esc(st.v)}</b>
+        </div>`).join('');
+    }
+    const barsEl = $('#pulse-bars');
+    if (barsEl && Array.isArray(S.communityPulse.posts)) {
+      const maxViews = Math.max(...S.communityPulse.posts.map(p => p.views), 1);
+      barsEl.innerHTML = S.communityPulse.posts.map(p => {
+        const pct = Math.max(12, Math.round((p.views / maxViews) * 100));
+        return `
+          <a class="pulse-bar-row" href="${esc(p.target || '#work')}">
+            <div class="pulse-bar-meta">
+              <span>${esc(p.title)}</span>
+              <b>${p.views.toLocaleString()} reads</b>
+            </div>
+            <div class="pulse-track"><div class="pulse-fill" style="width:${pct}%"></div></div>
+          </a>`;
+      }).join('');
+    }
+  }
+
+  /* ---------------- 04 / selected work: filters, rail, showcases & specs modal ---------------- */
   const railEl = $('#work-rail');
   if (railEl) {
     railEl.innerHTML = S.featured.map((p, i) => {
@@ -202,7 +306,8 @@
       ? p.links
       : [{ label: 'GitHub ↗', url: gh(p.repo) }];
     return `
-    <li id="work-${idxStr}" class="work-item ${p.media ? 'has-media' : ''} reveal" data-cat="${esc(p.cat)}" data-repo="${esc(p.repo)}" data-idx="${i}">
+    <li id="work-${idxStr}" class="work-item plate-box ${p.media ? 'has-media' : ''} reveal" data-cat="${esc(p.cat)}" data-repo="${esc(p.repo)}" data-idx="${i}">
+      ${cornersHTML}
       <div class="work-grid">
         <div class="work-body">
           <div class="work-top">
@@ -226,7 +331,10 @@
             <div class="tags">${p.tags.map(t => `<span class="tag">${esc(t)}</span>`).join('')}</div>
             <div class="work-actions">
               ${p.specs ? `<button class="act-btn spec-trigger" type="button" data-spec="${i}">Specs &amp; Arch</button>` : ''}
-              ${links.map(l => `<a class="act-btn" href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.label)}</a>`).join('')}
+              ${links.map(l => {
+                const internal = l.url.startsWith('#');
+                return `<a class="act-btn" href="${esc(l.url)}" ${internal ? '' : 'target="_blank" rel="noopener"'}>${esc(l.label)}</a>`;
+              }).join('')}
             </div>
           </div>
         </div>
@@ -239,7 +347,6 @@
     </li>`;
   }).join('');
 
-  /* copy code buttons */
   $('#work-list').addEventListener('click', e => {
     const copyBtn = e.target.closest('[data-copy]');
     if (copyBtn) {
@@ -251,9 +358,7 @@
       return;
     }
     const specBtn = e.target.closest('[data-spec]');
-    if (specBtn) {
-      openSpec(+specBtn.dataset.spec);
-    }
+    if (specBtn) openSpec(+specBtn.dataset.spec);
   });
 
   /* ---------------- Project Architecture & Specs Modal ---------------- */
@@ -280,7 +385,8 @@
       diagWrap.hidden = true;
     }
     $('#spec-bullets').innerHTML = (sp.bullets || []).map(b => `<li>${esc(b)}</li>`).join('');
-    const links = Array.isArray(p.links) && p.links.length ? p.links : [{ label: 'GitHub ↗', url: gh(p.repo) }];
+    const links = (Array.isArray(p.links) && p.links.length ? p.links : [{ label: 'GitHub ↗', url: gh(p.repo) }])
+      .filter(l => !l.url.startsWith('#'));
     $('#spec-links').innerHTML = links.map(l =>
       `<a href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.label)}</a>`
     ).join('');
@@ -300,7 +406,60 @@
   $('#spec-next')?.addEventListener('click', () => renderSpec(curSpecIdx + 1));
   specModal?.addEventListener('click', e => { if (e.target === specModal) closeSpec(); });
 
-  /* ---------------- lab grid: filters, instant search & sort ---------------- */
+  /* ---------------- 05A / Interactive 6-Architecture VisionBench Arena ---------------- */
+  if (S.visionBench && $('#bench-rows') && $('#bench-tabs')) {
+    const VB = S.visionBench;
+    let curMetric = VB.metrics[0].id;
+    if ($('#bench-dataset-lbl')) $('#bench-dataset-lbl').textContent = VB.dataset;
+
+    const renderVisionBench = () => {
+      const mInfo = VB.metrics.find(m => m.id === curMetric) || VB.metrics[0];
+      $$('.bench-tab', $('#bench-tabs')).forEach(b => {
+        const on = b.dataset.bm === curMetric;
+        b.classList.toggle('on', on);
+        b.setAttribute('aria-selected', String(on));
+      });
+
+      const vals = VB.models.map(mod => mod[curMetric]);
+      const bestVal = mInfo.higherBetter ? Math.max(...vals) : Math.min(...vals);
+
+      $('#bench-rows').innerHTML = VB.models.map(mod => {
+        const val = mod[curMetric];
+        const isBest = val === bestVal;
+        const pct = Math.max(4, Math.min(100, (val / mInfo.max) * 100));
+        const formatted = curMetric === 'f1'
+          ? val.toFixed(3)
+          : `${val}${mInfo.unit ? ' ' + mInfo.unit : ''}`;
+        return `
+          <div class="bench-row ${isBest ? 'best' : ''}">
+            <div class="bench-model">
+              <b>${esc(mod.name)} ${isBest ? '★' : ''}</b>
+              <small>${esc(mod.family)}</small>
+            </div>
+            <div class="bench-bar-wrap">
+              <div class="bench-bar-track"><div class="bench-bar-fill" style="width:${pct}%"></div></div>
+              <span class="bench-note">${esc(mod.note)}</span>
+            </div>
+            <div class="bench-val">${esc(formatted)}</div>
+          </div>`;
+      }).join('');
+    };
+
+    $('#bench-tabs').innerHTML = VB.metrics.map((m, idx) =>
+      `<button type="button" role="tab" class="bench-tab ${idx === 0 ? 'on' : ''}" data-bm="${esc(m.id)}" aria-selected="${idx === 0}">${esc(m.label)}</button>`
+    ).join('');
+
+    $('#bench-tabs').addEventListener('click', e => {
+      const b = e.target.closest('[data-bm]');
+      if (!b) return;
+      curMetric = b.dataset.bm;
+      renderVisionBench();
+    });
+
+    renderVisionBench();
+  }
+
+  /* ---------------- 05B / lab grid: filters, instant search & sort ---------------- */
   let labCat = 'all';
   let labQuery = '';
   let labSortStars = false;
@@ -342,10 +501,7 @@
     renderLab();
   });
 
-  $('#lab-search')?.addEventListener('input', e => {
-    labQuery = e.target.value;
-    renderLab();
-  });
+  $('#lab-search')?.addEventListener('input', e => { labQuery = e.target.value; renderLab(); });
   $('#lab-sort')?.addEventListener('click', e => {
     labSortStars = !labSortStars;
     e.currentTarget.classList.toggle('on', labSortStars);
@@ -353,16 +509,15 @@
     renderLab();
   });
   $('#lab-reset')?.addEventListener('click', () => {
-    labCat = 'all';
-    labQuery = '';
+    labCat = 'all'; labQuery = '';
     if ($('#lab-search')) $('#lab-search').value = '';
     $$('#filters button').forEach((x, i) => x.classList.toggle('on', i === 0));
     renderLab();
   });
   renderLab();
 
-  /* ---------------- connected interactive stack ---------------- */
-  const defaultHint = "Hover or tap any tool below to see where I've used it — and jump straight to the build.";
+  /* ---------------- 06 / connected interactive stack ---------------- */
+  const defaultHint = "Hover or tap any technology below to inspect how I've applied it in production builds — and jump straight to the repo.";
   const inspectorEl = $('#stack-inspector');
   const hintEl = $('#stack-hint');
   const projChipsEl = $('#stack-projects');
@@ -374,7 +529,6 @@
       return {
         label: `${S.featured[featIdx].title} ↑`,
         run: () => {
-          // Ensure work filter doesn't hide it
           $$('#work-filters button').forEach((b, i) => b.classList.toggle('on', i === 0));
           $$('.work-item').forEach(it => it.classList.remove('hide'));
           const target = $(`#work-${String(featIdx + 1).padStart(2, '0')}`);
@@ -464,34 +618,37 @@
   /* ---------------- typed prompt ---------------- */
   const cmds = [
     'python run_policy.py --policy final.pt --cmd_vx 8.0',
-    'clang++ -std=c++17 -O3 cortexcpp',
-    'bash scripts/demo.sh --truthvis',
-    './emu -trace -dump bub.o',
-    'python suite.py --cases all --actuator p50'
+    'clang++ -std=c++17 -O3 cortexcpp_v1.cpp',
+    'code --install-extension YAP.reporelic',
+    'python unihelp_a2a.py --services 7 --cache on',
+    'python bench.py --dataset 25k --models all_6',
+    'circuit-vault synth "16-bit CLA" --claude'
   ];
   (function type(ci = 0, i = 0, del = false) {
     const el = $('#typed'), c = cmds[ci];
     if (!el) return;
     el.textContent = c.slice(0, i);
-    if (!del && i < c.length) return setTimeout(() => type(ci, i + 1), 44 + Math.random() * 48);
-    if (!del) return setTimeout(() => type(ci, i, true), 1850);
-    if (i > 0) return setTimeout(() => type(ci, i - 1, true), 20);
-    setTimeout(() => type((ci + 1) % cmds.length, 0), 260);
+    if (!del && i < c.length) return setTimeout(() => type(ci, i + 1), 42 + Math.random() * 44);
+    if (!del) return setTimeout(() => type(ci, i, true), 1800);
+    if (i > 0) return setTimeout(() => type(ci, i - 1, true), 18);
+    setTimeout(() => type((ci + 1) % cmds.length, 0), 250);
   })();
 
   /* ============================================================
-     DUAL-ENGINE HERO HUD CONTROLLER (`quad` ⇄ `mlp`)
+     TRI-ENGINE HERO HUD CONTROLLER (`quad` ⇄ `mlp` ⇄ `a2a`)
      ============================================================ */
+  const HUD_MODES = ['quad', 'mlp', 'a2a'];
   let activeHud = 'quad';
   const phaseEl = $('#net-phase');
   const dsBtn = $('#net-ds');
   const quadCanvas = $('#quad-canvas');
   const mlpCanvas = $('#net-canvas');
+  const a2aCanvas = $('#a2a-canvas');
   let onHudDatasetClick = () => {};
   let syncHudHeader = () => {};
 
   const setHudMode = (mode, announce = false) => {
-    activeHud = mode === 'mlp' ? 'mlp' : 'quad';
+    activeHud = HUD_MODES.includes(mode) ? mode : 'quad';
     $$('.hud-tab').forEach(b => {
       const on = b.dataset.hud === activeHud;
       b.classList.toggle('on', on);
@@ -499,14 +656,24 @@
     });
     if (quadCanvas) quadCanvas.hidden = activeHud !== 'quad';
     if (mlpCanvas) mlpCanvas.hidden = activeHud !== 'mlp';
+    if (a2aCanvas) a2aCanvas.hidden = activeHud !== 'a2a';
     if ($('#hud-foot-quad')) $('#hud-foot-quad').hidden = activeHud !== 'quad';
     if ($('#hud-foot-mlp')) $('#hud-foot-mlp').hidden = activeHud !== 'mlp';
+    if ($('#hud-foot-a2a')) $('#hud-foot-a2a').hidden = activeHud !== 'a2a';
     syncHudHeader();
     if (announce) {
-      showToast(activeHud === 'quad'
-        ? 'HUD · <b>DHAV-Hy 50 Hz Locomotion Sim</b>'
-        : 'HUD · <b>Live MLP Backprop Trainer</b>');
+      const names = {
+        quad: 'HUD · <b>DHAV-Hy 50 Hz Blind Locomotion Sim</b>',
+        mlp: 'HUD · <b>CortexCPP Live MLP Backprop Trainer</b>',
+        a2a: 'HUD · <b>UNIHELP 7-Service A2A Agent Mesh Sim</b>'
+      };
+      showToast(names[activeHud]);
     }
+  };
+
+  const cycleHudMode = () => {
+    const next = HUD_MODES[(HUD_MODES.indexOf(activeHud) + 1) % HUD_MODES.length];
+    setHudMode(next, true);
   };
 
   $$('.hud-tab').forEach(btn => {
@@ -545,7 +712,6 @@
     const terrainH = x => {
       const sc = SCENARIOS[scIdx].id;
       if (sc === 'stairs') {
-        // Repeating stair pyramid: 5 steps up, flat landing, 5 steps down, flat runway
         const period = 16.0;
         const u = ((x % period) + period) % period;
         const stepH = 0.11, stepW = 0.72;
@@ -554,12 +720,8 @@
         if (u < 10.0) return Math.max(0, (5 - Math.floor((u - 6.4) / stepW)) * stepH);
         return 0;
       }
-      if (sc === 'rough') {
-        return 0.075 * Math.sin(x * 1.45) + 0.045 * Math.cos(x * 3.1) + 0.025 * Math.sin(x * 6.4);
-      }
-      if (sc === 'payload') {
-        return 0.03 * Math.sin(x * 0.9);
-      }
+      if (sc === 'rough') return 0.075 * Math.sin(x * 1.45) + 0.045 * Math.cos(x * 3.1) + 0.025 * Math.sin(x * 6.4);
+      if (sc === 'payload') return 0.03 * Math.sin(x * 0.9);
       return 0;
     };
 
@@ -569,7 +731,6 @@
       const a = Math.atan2(dy, dx);
       const cosKnee = (l1 * l1 + d * d - l2 * l2) / (2 * l1 * d);
       const bend = Math.acos(Math.max(-1, Math.min(1, cosKnee)));
-      // Knee bends backward/upward realistically for quadruped stance
       const th = a - bend * 0.85;
       return { kx: hx + Math.cos(th) * l1, ky: hy + Math.sin(th) * l1 };
     };
@@ -580,14 +741,12 @@
       worldX += actualVx * dt;
       wheelAngle += (actualVx / 0.18) * dt;
 
-      // Determine supervisor expert target weights
       let tR = 0, tC = 0, tM = 0, tH = 0;
       if (sc === 'stairs') {
         const slope = Math.abs(terrainH(worldX + 0.45) - terrainH(worldX - 0.45));
         tC = slope > 0.04 ? 0.86 : 0.42;
         tM = 1 - tC;
       } else if (sc === 'payload') {
-        // Supervisor locks onto payload-trained MID expert under heavy load
         tM = actualVx > 2.1 ? 0.88 : 0.35;
         tR = 1 - tM;
       } else if (actualVx < 2.45) {
@@ -612,7 +771,6 @@
       const strideFreq = 1.6 + actualVx * 0.52;
       phase += dt * strideFreq * Math.PI * 2;
 
-      // Spring-damper body pitch + terrain slope + gallop pitch + push disturbance
       const groundSlope = Math.atan2(terrainH(worldX + 0.42) - terrainH(worldX - 0.42), 0.84);
       const gallopAmp = (weights.MID * 0.055 + weights.HIGH * 0.115);
       const targetPitch = -groundSlope * 0.75 + Math.sin(phase) * gallopAmp;
@@ -627,7 +785,6 @@
         if (pitchHist.length > 44) pitchHist.shift();
       }
 
-      // Dominant expert label
       const dom = Object.entries(weights).sort((a, b) => b[1] - a[1])[0][0];
       if (cmdOut) cmdOut.textContent = `${cmdVx.toFixed(1)} m/s`;
       if (expOut) expOut.textContent = dom;
@@ -646,9 +803,7 @@
       if (!rect.width || !rect.height) return;
       const dpr = Math.min(window.devicePixelRatio || 1, 2);
       const cw = Math.round(rect.width * dpr), ch = Math.round(rect.height * dpr);
-      if (quadCanvas.width !== cw || quadCanvas.height !== ch) {
-        quadCanvas.width = cw; quadCanvas.height = ch;
-      }
+      if (quadCanvas.width !== cw || quadCanvas.height !== ch) { quadCanvas.width = cw; quadCanvas.height = ch; }
 
       const T = themeCache || readThemeTokens();
       ctx.save();
@@ -656,15 +811,14 @@
       const w = rect.width, h = rect.height;
       ctx.clearRect(0, 0, w, h);
 
-      const scale = Math.min(w / 6.2, h / 3.4); // pixels per meter
+      const scale = Math.min(w / 6.2, h / 3.4);
       const baseGroundY = h * 0.77;
       const robotScreenX = w * 0.44;
       const screenToWorldX = sx => worldX + (sx - robotScreenX) / scale;
       const worldToScreenY = wy => baseGroundY - wy * scale;
 
-      // Subtle speed lines in sprint/high mode
       if (actualVx > 4.2 && !reduced) {
-        ctx.strokeStyle = `rgba(${T.accRgb}, ${Math.min(0.22, (actualVx - 4.0) * 0.04)})`;
+        ctx.strokeStyle = `rgba(${T.accRgb}, ${Math.min(0.24, (actualVx - 4.0) * 0.045)})`;
         ctx.lineWidth = 1;
         for (let i = 0; i < 6; i++) {
           const ly = 56 + i * ((baseGroundY - 82) / 5);
@@ -676,7 +830,6 @@
         }
       }
 
-      // Draw scrolling terrain profile + grid fill
       ctx.beginPath();
       for (let sx = 0; sx <= w; sx += 4) {
         const wx = screenToWorldX(sx);
@@ -684,7 +837,7 @@
         if (sx === 0) ctx.moveTo(sx, sy);
         else ctx.lineTo(sx, sy);
       }
-      ctx.strokeStyle = `rgba(${T.accRgb}, 0.65)`;
+      ctx.strokeStyle = `rgba(${T.accRgb}, 0.75)`;
       ctx.lineWidth = 2;
       ctx.stroke();
 
@@ -692,12 +845,11 @@
       ctx.lineTo(0, h);
       ctx.closePath();
       const grad = ctx.createLinearGradient(0, baseGroundY - 30, 0, h);
-      grad.addColorStop(0, `rgba(${T.accRgb}, 0.14)`);
-      grad.addColorStop(1, `rgba(${T.accRgb}, 0.01)`);
+      grad.addColorStop(0, `rgba(${T.accRgb}, 0.16)`);
+      grad.addColorStop(1, `rgba(${T.accRgb}, 0.02)`);
       ctx.fillStyle = grad;
       ctx.fill();
 
-      // Distance tick markers on ground every 2 meters
       ctx.font = '9.5px "JetBrains Mono", monospace';
       ctx.fillStyle = T.txt3;
       ctx.textAlign = 'center';
@@ -708,16 +860,10 @@
         const sy = worldToScreenY(terrainH(m));
         ctx.strokeStyle = T.brd;
         ctx.lineWidth = 1;
-        ctx.beginPath();
-        ctx.moveTo(sx, sy);
-        ctx.lineTo(sx, sy + 7);
-        ctx.stroke();
-        if (m % 10 === 0) {
-          ctx.fillText(`${((m % 100) + 100) % 100}m`, sx, sy + 18);
-        }
+        ctx.beginPath(); ctx.moveTo(sx, sy); ctx.lineTo(sx, sy + 7); ctx.stroke();
+        if (m % 10 === 0) ctx.fillText(`${((m % 100) + 100) % 100}m`, sx, sy + 18);
       }
 
-      // Compute quadruped body pose
       const groundUnder = 0.5 * (terrainH(worldX - 0.28) + terrainH(worldX + 0.28));
       const gaitLift = (weights.MID * 0.035 + weights.HIGH * 0.068) * Math.abs(Math.sin(phase));
       const crouch = SCENARIOS[scIdx].id === 'payload' ? -0.025 : 0;
@@ -735,8 +881,6 @@
         y: by + sign * bodyHalfL * 0.78 * sinP
       });
 
-      // 4 legs: [sideSign (-1 rear, +1 front), phaseOffset, depthLayer (0 far, 1 near)]
-      // Gallop uses rotary phase offsets; Roll keeps legs steady
       const legAmpX = (weights.CLIMB * 0.13 + weights.MID * 0.16 + weights.HIGH * 0.25) * scale;
       const legAmpY = (weights.CLIMB * 0.14 + weights.MID * 0.09 + weights.HIGH * 0.14) * scale;
       const legs = [
@@ -758,27 +902,17 @@
         const knee = solveIK2Link(hip.x, hip.y, fx, fy, l1, l2);
 
         const alpha = leg.near ? 0.96 : 0.36;
-        // Thigh & Calf links
         ctx.strokeStyle = leg.near ? T.txt : T.txt2;
         ctx.globalAlpha = alpha;
         ctx.lineWidth = leg.near ? 3.4 : 2.5;
         ctx.lineCap = 'round';
-        ctx.beginPath();
-        ctx.moveTo(hip.x, hip.y);
-        ctx.lineTo(knee.x, knee.y);
-        ctx.lineTo(fx, fy);
-        ctx.stroke();
+        ctx.beginPath(); ctx.moveTo(hip.x, hip.y); ctx.lineTo(knee.x, knee.y); ctx.lineTo(fx, fy); ctx.stroke();
 
-        // Wheel
         ctx.fillStyle = T.bg2;
         ctx.strokeStyle = leg.near ? T.acc : T.txt3;
         ctx.lineWidth = leg.near ? 2.2 : 1.5;
-        ctx.beginPath();
-        ctx.arc(fx, fy, wheelR, 0, Math.PI * 2);
-        ctx.fill();
-        ctx.stroke();
+        ctx.beginPath(); ctx.arc(fx, fy, wheelR, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
 
-        // Rotating wheel spokes
         for (let k = 0; k < 3; k++) {
           const ang = wheelAngle + (k * Math.PI * 2) / 3;
           ctx.beginPath();
@@ -787,22 +921,18 @@
           ctx.stroke();
         }
 
-        // Hip & knee joints
         ctx.fillStyle = leg.near ? T.acc2 : T.txt3;
         ctx.beginPath(); ctx.arc(knee.x, knee.y, 2.6, 0, Math.PI * 2); ctx.fill();
         ctx.beginPath(); ctx.arc(hip.x, hip.y, 3.0, 0, Math.PI * 2); ctx.fill();
         ctx.globalAlpha = 1;
       };
 
-      // Far legs -> Chassis -> Near legs
       legs.filter(l => !l.near).forEach(drawLeg);
 
-      // Chassis torso
       ctx.save();
       ctx.translate(bx, by);
       ctx.rotate(pitch);
 
-      // Payload block if in payload scenario
       if (SCENARIOS[scIdx].id === 'payload') {
         ctx.fillStyle = `rgba(${T.goldRgb}, 0.22)`;
         ctx.strokeStyle = T.gold;
@@ -821,25 +951,20 @@
       ctx.lineWidth = 2;
       ctx.beginPath();
       ctx.roundRect(-bodyHalfL, -bodyH / 2, bodyHalfL * 2, bodyH, 6);
-      ctx.fill();
-      ctx.stroke();
+      ctx.fill(); ctx.stroke();
 
-      // Inner accent stripe + blind IMU core (no camera cone!)
-      ctx.fillStyle = `rgba(${T.accRgb}, 0.25)`;
+      ctx.fillStyle = `rgba(${T.accRgb}, 0.28)`;
       ctx.fillRect(-bodyHalfL + 5, -2.5, bodyHalfL * 2 - 10, 5);
       ctx.fillStyle = T.acc2;
-      ctx.beginPath();
-      ctx.arc(bodyHalfL - 8, 0, 3, 0, Math.PI * 2);
-      ctx.fill();
+      ctx.beginPath(); ctx.arc(bodyHalfL - 8, 0, 3, 0, Math.PI * 2); ctx.fill();
       ctx.restore();
 
       legs.filter(l => l.near).forEach(drawLeg);
 
-      // Top-Left HUD: Scenario & 4-Expert Supervisor Cross-Fade Bars
       const pad = 13;
       ctx.textAlign = 'left';
       ctx.font = 'bold 10px "JetBrains Mono", monospace';
-      ctx.fillStyle = T.acc;
+      ctx.fillStyle = T.acc2;
       ctx.fillText(`${SCENARIOS[scIdx].title} · BLIND 360-DIM`, pad, 19);
       ctx.font = '9.5px "JetBrains Mono", monospace';
       ctx.fillStyle = T.txt3;
@@ -852,13 +977,12 @@
         ctx.font = '9px "JetBrains Mono", monospace';
         ctx.fillText(name, pad, y + 7);
         const barX = pad + 36, barW = 56;
-        ctx.fillStyle = `rgba(${T.accRgb}, 0.12)`;
+        ctx.fillStyle = `rgba(${T.accRgb}, 0.14)`;
         ctx.fillRect(barX, y, barW, 6.5);
         ctx.fillStyle = val > 0.45 ? T.acc : T.acc2;
         ctx.fillRect(barX, y, Math.max(1.5, barW * Math.min(1, val)), 6.5);
       });
 
-      // Top-Right HUD: IMU Pitch Trace & Live Speedometer
       const rx = w - pad;
       ctx.textAlign = 'right';
       ctx.font = 'bold 18px "Anybody", sans-serif';
@@ -868,7 +992,6 @@
       ctx.fillStyle = T.txt3;
       ctx.fillText(`pitch ${(pitch * 57.3).toFixed(1)}° · 50 Hz`, rx, 38);
 
-      // Mini IMU pitch oscilloscope
       const sw = 86, sh = 24, sx0 = rx - sw, sy0 = 46;
       ctx.strokeStyle = T.brd;
       ctx.lineWidth = 1;
@@ -894,10 +1017,7 @@
       if (activeHud === 'quad' && dsBtn) dsBtn.textContent = SCENARIOS[scIdx].label;
     };
 
-    speedInput?.addEventListener('input', e => {
-      cmdVx = parseFloat(e.target.value) || 4.0;
-    });
-
+    speedInput?.addEventListener('input', e => { cmdVx = parseFloat(e.target.value) || 4.0; });
     quadCanvas.addEventListener('click', () => {
       pushImpulse = (Math.random() > 0.5 ? 1 : -1) * 7.5;
       showToast('Applied <b>250 N disturbance impulse</b> · watch blind IMU recovery');
@@ -1114,8 +1234,8 @@
           for (let i = 0; i < W[l][j].length; i++) {
             const wt = W[l][j][i], mag = Math.min(1, Math.abs(wt) / 2.2);
             const a = pos[l][i], b = pos[l + 1][j];
-            const rgb = wt >= 0 ? T.accRgb : T.acc2Rgb;
-            ctx.strokeStyle = `rgba(${rgb}, ${0.12 + mag * 0.52})`;
+            const rgb = wt >= 0 ? T.accRgb : T.goldRgb;
+            ctx.strokeStyle = `rgba(${rgb}, ${0.14 + mag * 0.52})`;
             ctx.lineWidth = 0.75 + mag * 1.9;
             ctx.beginPath();
             const mx = (a.x + b.x) * 0.5;
@@ -1128,7 +1248,7 @@
               const inv = 1 - t;
               const px = inv * inv * inv * a.x + 3 * inv * inv * t * mx + 3 * inv * t * t * mx + t * t * t * b.x;
               const py = inv * inv * inv * a.y + 3 * inv * inv * t * a.y + 3 * inv * t * t * b.y + t * t * t * b.y;
-              const prgb = isBwd ? T.acc2Rgb : T.accRgb;
+              const prgb = isBwd ? T.goldRgb : T.acc2Rgb;
               ctx.fillStyle = `rgba(${prgb}, ${0.65 + mag * 0.35})`;
               ctx.beginPath(); ctx.arc(px, py, 1.6 + mag * 1.4, 0, Math.PI * 2); ctx.fill();
             }
@@ -1145,14 +1265,14 @@
         ln.forEach((n, j) => {
           const val = isBwd ? Math.min(1, (grads[l]?.[j] || 0) * 3.5) : Math.min(1, acts[l]?.[j] || 0.2);
           const r = l === 0 || l === ARCH.length - 1 ? 8 : 6.5;
-          const rgb = isBwd ? T.acc2Rgb : T.accRgb;
+          const rgb = isBwd ? T.goldRgb : T.accRgb;
           if (val > 0.25) {
             ctx.fillStyle = `rgba(${rgb}, ${val * 0.24})`;
             ctx.beginPath(); ctx.arc(n.x, n.y, r + 4.5, 0, Math.PI * 2); ctx.fill();
           }
           ctx.fillStyle = T.bg2;
           ctx.beginPath(); ctx.arc(n.x, n.y, r, 0, Math.PI * 2); ctx.fill();
-          ctx.fillStyle = `rgba(${rgb}, ${0.20 + val * 0.75})`;
+          ctx.fillStyle = `rgba(${rgb}, ${0.22 + val * 0.75})`;
           ctx.beginPath(); ctx.arc(n.x, n.y, r - 1.5, 0, Math.PI * 2); ctx.fill();
           ctx.strokeStyle = `rgba(${rgb}, ${0.55 + val * 0.45})`;
           ctx.lineWidth = 1.25;
@@ -1178,8 +1298,8 @@
           const x1 = -1.15 + ((gx + 0.5) / G) * 2.3;
           const p = forward(x1, x2)[W.length][0];
           const conf = Math.abs(p - 0.5) * 2;
-          const rgb = p >= 0.5 ? T.accRgb : T.acc2Rgb;
-          ctx.fillStyle = `rgba(${rgb}, ${0.07 + conf * (T.isLight ? 0.28 : 0.34)})`;
+          const rgb = p >= 0.5 ? T.accRgb : T.goldRgb;
+          ctx.fillStyle = `rgba(${rgb}, ${0.08 + conf * (T.isLight ? 0.28 : 0.34)})`;
           ctx.fillRect(bx + gx * cell, by + gy * cell, cell + 0.6, cell + 0.6);
         }
       }
@@ -1193,7 +1313,7 @@
       for (const [x1, x2, y] of data) {
         const px = bx + ((x1 + 1.15) / 2.3) * side;
         const py = by + ((1.15 - x2) / 2.3) * side;
-        ctx.fillStyle = y ? T.acc : T.acc2;
+        ctx.fillStyle = y ? T.acc2 : T.gold;
         ctx.beginPath(); ctx.arc(px, py, 3.1, 0, Math.PI * 2); ctx.fill();
         ctx.strokeStyle = T.bg2; ctx.lineWidth = 1;
         ctx.stroke();
@@ -1203,11 +1323,10 @@
       ctx.strokeStyle = T.brd; ctx.lineWidth = 1;
       ctx.beginPath(); ctx.roundRect(bx, by, side, side, 8); ctx.stroke();
       ctx.fillStyle = T.txt3; ctx.textAlign = 'center';
-      ctx.fillText(hold > 0 ? 'converged ✓ (click to add pt)' : 'decision boundary (click +pt)', bx + side / 2, h - 10);
+      ctx.fillText(hold > 0 ? 'converged ✓ (click +pt)' : 'decision boundary (click +pt)', bx + side / 2, h - 10);
       ctx.restore();
     };
 
-    // Interactive click-to-add-point in the 2D decision boundary box
     const addPointFromEvent = (e, cls) => {
       const r = mlpCanvas.getBoundingClientRect();
       const cx = e.clientX - r.left, cy = e.clientY - r.top;
@@ -1217,19 +1336,15 @@
       const x2 = 1.15 - ((cy - by) / side) * 2.3;
       data.push([x1, x2, cls]);
       hold = 0;
-      if (epoch > 140) epoch = 60; // keep training smoothly around new point
+      if (epoch > 140) epoch = 60;
       evalMetrics();
       drawMlp();
       showToast(`Added class <b>${cls}</b> sample at (${x1.toFixed(2)}, ${x2.toFixed(2)})`);
       return true;
     };
 
-    mlpCanvas.addEventListener('click', e => {
-      addPointFromEvent(e, e.shiftKey ? 0 : 1);
-    });
-    mlpCanvas.addEventListener('contextmenu', e => {
-      if (addPointFromEvent(e, 0)) e.preventDefault();
-    });
+    mlpCanvas.addEventListener('click', e => { addPointFromEvent(e, e.shiftKey ? 0 : 1); });
+    mlpCanvas.addEventListener('contextmenu', e => { if (addPointFromEvent(e, 0)) e.preventDefault(); });
 
     initNet();
     let lastTs = performance.now();
@@ -1284,13 +1399,226 @@
     };
   })();
 
+  /* ---------------- ENGINE 3: UNIHELP A2A MULTI-AGENT & SEMANTIC CACHE SIM ---------------- */
+  const a2aApi = (() => {
+    if (!a2aCanvas) return { sync: () => {}, triggerBurst: () => {} };
+    const ctx = a2aCanvas.getContext('2d');
+    const CALLERS = ['Student', 'Faculty', 'Admin', 'Coding CLI'];
+    const SERVICES = ['Bus', 'Mess', 'Attend', 'Timetbl', 'Complnt', 'Notices', 'RoomBk'];
+    let cacheOn = true;
+    const packets = [];
+    let spawnTimer = 0;
+    let totalReq = 120, cacheHits = 89;
+    const svcFlash = Array(SERVICES.length).fill(0);
+
+    const spawnPacket = () => {
+      const caller = Math.floor(Math.random() * CALLERS.length);
+      const svc = Math.floor(Math.random() * SERVICES.length);
+      const cached = cacheOn && Math.random() < 0.73;
+      packets.push({ caller, svc, cached, stage: 0, t: 0, speed: 1.55 + Math.random() * 0.7 });
+    };
+
+    const triggerBurst = (toast = true) => {
+      cacheOn = !cacheOn ? true : cacheOn;
+      for (let k = 0; k < 12; k++) {
+        setTimeout(spawnPacket, k * 45);
+      }
+      if (toast) showToast('Fired <b>45,000 req/day A2A Campus Burst</b> · semantic cache absorbing load');
+    };
+
+    a2aCanvas.addEventListener('click', () => triggerBurst(true));
+
+    const updateA2A = dt => {
+      spawnTimer += dt;
+      if (spawnTimer > 0.24) {
+        spawnTimer = 0;
+        if (packets.length < 28) spawnPacket();
+      }
+
+      for (let i = packets.length - 1; i >= 0; i--) {
+        const p = packets[i];
+        p.t += dt * p.speed;
+        if (p.t >= 1) {
+          if (p.stage === 0) {
+            totalReq++;
+            if (p.cached) {
+              cacheHits++;
+              svcFlash[p.svc] = Math.max(svcFlash[p.svc], 0.45);
+              packets.splice(i, 1);
+            } else {
+              p.stage = 1;
+              p.t = 0;
+            }
+          } else {
+            svcFlash[p.svc] = 1.0;
+            packets.splice(i, 1);
+          }
+        }
+      }
+      for (let s = 0; s < svcFlash.length; s++) {
+        svcFlash[s] = Math.max(0, svcFlash[s] - dt * 1.9);
+      }
+
+      const hitPct = Math.round((cacheHits / Math.max(1, totalReq)) * 100);
+      if ($('#a2a-hit')) $('#a2a-hit').textContent = `${hitPct}%`;
+      if ($('#a2a-lat')) $('#a2a-lat').textContent = `${Math.round(115 - hitPct * 0.98)} ms`;
+      if ($('#a2a-cost')) $('#a2a-cost').textContent = `$${(14.5 * (1 - hitPct * 0.0098)).toFixed(1)}/d`;
+      if (activeHud === 'a2a' && phaseEl) {
+        phaseEl.textContent = `CACHE ${hitPct}%`;
+        phaseEl.classList.remove('bwd');
+      }
+    };
+
+    const drawA2A = () => {
+      if (activeHud !== 'a2a') return;
+      const rect = a2aCanvas.getBoundingClientRect();
+      if (!rect.width || !rect.height) return;
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const cw = Math.round(rect.width * dpr), ch = Math.round(rect.height * dpr);
+      if (a2aCanvas.width !== cw || a2aCanvas.height !== ch) { a2aCanvas.width = cw; a2aCanvas.height = ch; }
+
+      const T = themeCache || readThemeTokens();
+      ctx.save();
+      ctx.scale(dpr, dpr);
+      const w = rect.width, h = rect.height;
+      ctx.clearRect(0, 0, w, h);
+
+      const lx = 58, cx = w * 0.47, rx = w - 64;
+      const topPad = 36, botPad = h - 22;
+      const callerPos = CALLERS.map((name, i) => ({
+        name,
+        x: lx,
+        y: topPad + 14 + (i / (CALLERS.length - 1)) * (botPad - topPad - 28)
+      }));
+      const hub = { x: cx, y: (topPad + botPad) / 2 };
+      const svcPos = SERVICES.map((name, i) => ({
+        name,
+        x: rx,
+        y: topPad + 4 + (i / (SERVICES.length - 1)) * (botPad - topPad - 8)
+      }));
+
+      ctx.textAlign = 'left';
+      ctx.font = 'bold 10px "JetBrains Mono", monospace';
+      ctx.fillStyle = T.acc2;
+      ctx.fillText('UNIHELP // A2A RBAC ROUTER + PROMPT CACHE (2ND PRIZE · TECHQUEST 26)', 13, 18);
+
+      // Edges Callers -> Hub -> 7 Micro-Agents
+      ctx.lineWidth = 1.1;
+      callerPos.forEach(c => {
+        ctx.strokeStyle = `rgba(${T.accRgb}, 0.24)`;
+        ctx.beginPath();
+        ctx.moveTo(c.x + 36, c.y);
+        ctx.bezierCurveTo((c.x + hub.x) / 2, c.y, (c.x + hub.x) / 2, hub.y, hub.x - 42, hub.y);
+        ctx.stroke();
+      });
+      svcPos.forEach((s, idx) => {
+        const fl = svcFlash[idx];
+        ctx.strokeStyle = fl > 0.1 ? `rgba(${T.acc2Rgb}, ${0.35 + fl * 0.6})` : `rgba(${T.accRgb}, 0.20)`;
+        ctx.lineWidth = fl > 0.1 ? 1.8 : 1.05;
+        ctx.beginPath();
+        ctx.moveTo(hub.x + 42, hub.y);
+        ctx.bezierCurveTo((hub.x + s.x) / 2, hub.y, (hub.x + s.x) / 2, s.y, s.x - 36, s.y);
+        ctx.stroke();
+      });
+
+      // Moving A2A Request Packets
+      packets.forEach(p => {
+        const t = p.t;
+        let x0, y0, x1, y1;
+        if (p.stage === 0) {
+          x0 = callerPos[p.caller].x + 36; y0 = callerPos[p.caller].y;
+          x1 = hub.x - 42; y1 = hub.y;
+        } else {
+          x0 = hub.x + 42; y0 = hub.y;
+          x1 = svcPos[p.svc].x - 36; y1 = svcPos[p.svc].y;
+        }
+        const mx = (x0 + x1) * 0.5;
+        const inv = 1 - t;
+        const px = inv * inv * inv * x0 + 3 * inv * inv * t * mx + 3 * inv * t * t * mx + t * t * t * x1;
+        const py = inv * inv * inv * y0 + 3 * inv * inv * t * y0 + 3 * inv * t * t * y1 + t * t * t * y1;
+        ctx.fillStyle = p.cached ? '#34d399' : T.gold;
+        ctx.beginPath();
+        ctx.arc(px, py, p.cached ? 3.2 : 3.6, 0, Math.PI * 2);
+        ctx.fill();
+      });
+
+      // Caller Pill Nodes
+      ctx.font = '9.5px "JetBrains Mono", monospace';
+      ctx.textAlign = 'center';
+      callerPos.forEach(c => {
+        ctx.fillStyle = T.bg2;
+        ctx.strokeStyle = T.acc;
+        ctx.lineWidth = 1.3;
+        ctx.beginPath(); ctx.roundRect(c.x - 44, c.y - 11, 80, 22, 6); ctx.fill(); ctx.stroke();
+        ctx.fillStyle = T.txt;
+        ctx.fillText(c.name, c.x - 4, c.y + 3.5);
+      });
+
+      // Central A2A + Cache Hub
+      ctx.fillStyle = T.bg2;
+      ctx.strokeStyle = T.acc2;
+      ctx.lineWidth = 2;
+      ctx.beginPath(); ctx.roundRect(hub.x - 44, hub.y - 34, 88, 68, 12); ctx.fill(); ctx.stroke();
+      ctx.fillStyle = T.txt;
+      ctx.font = 'bold 10.5px "JetBrains Mono", monospace';
+      ctx.fillText('A2A HUB', hub.x, hub.y - 8);
+      ctx.fillStyle = '#34d399';
+      ctx.font = '9px "JetBrains Mono", monospace';
+      ctx.fillText('● CACHE', hub.x, hub.y + 7);
+      ctx.fillStyle = T.txt3;
+      ctx.fillText('RBAC SQL', hub.x, hub.y + 21);
+
+      // 7 Campus Service Micro-Agent Nodes
+      svcPos.forEach((s, idx) => {
+        const fl = svcFlash[idx];
+        ctx.fillStyle = T.bg2;
+        ctx.strokeStyle = fl > 0.15 ? T.gold : T.brd;
+        ctx.lineWidth = fl > 0.15 ? 1.8 : 1.15;
+        ctx.beginPath(); ctx.roundRect(s.x - 34, s.y - 9.5, 82, 19, 5); ctx.fill(); ctx.stroke();
+        ctx.fillStyle = fl > 0.15 ? T.txt : T.txt2;
+        ctx.font = '9.2px "JetBrains Mono", monospace';
+        ctx.fillText(s.name, s.x + 7, s.y + 3);
+      });
+
+      ctx.restore();
+    };
+
+    let lastTs = performance.now();
+    const loop = ts => {
+      const dt = Math.min(0.05, (ts - lastTs) / 1000);
+      lastTs = ts;
+      if (activeHud === 'a2a') {
+        if (!reduced) updateA2A(dt);
+        drawA2A();
+      }
+      requestAnimationFrame(loop);
+    };
+    for (let i = 0; i < 6; i++) spawnPacket();
+    requestAnimationFrame(loop);
+
+    return {
+      sync: () => {
+        if (dsBtn) dsBtn.textContent = 'burst ↻';
+        const hitPct = Math.round((cacheHits / Math.max(1, totalReq)) * 100);
+        if (phaseEl) {
+          phaseEl.textContent = `CACHE ${hitPct}%`;
+          phaseEl.classList.remove('bwd');
+        }
+        drawA2A();
+      },
+      triggerBurst: () => triggerBurst(true)
+    };
+  })();
+
   syncHudHeader = () => {
     if (activeHud === 'quad') quadApi.sync();
-    else mlpApi.sync();
+    else if (activeHud === 'mlp') mlpApi.sync();
+    else a2aApi.sync();
   };
   onHudDatasetClick = () => {
     if (activeHud === 'quad') quadApi.nextScenario();
-    else mlpApi.nextDataset();
+    else if (activeHud === 'mlp') mlpApi.nextDataset();
+    else a2aApi.triggerBurst();
   };
   syncHudHeader();
 
@@ -1314,19 +1642,17 @@
     return 'just now';
   };
   let statsShown = false;
-  const showStats = (repos, stars, langs) => {
+  const showStats = repos => {
     if (statsShown) return;
     statsShown = true;
-    setCount('repos', repos); setCount('stars', stars); setCount('langs', langs);
+    setCount('repos', repos);
   };
 
   fetch(`https://api.github.com/users/${P.handle}/repos?sort=pushed&per_page=100`)
     .then(r => r.ok ? r.json() : Promise.reject())
     .then(list => {
       const own = list.filter(r => !r.fork);
-      const stars = list.reduce((a, r) => a + r.stargazers_count, 0);
-      const langs = new Set(own.map(r => r.language).filter(Boolean)).size;
-      showStats(list.length, stars, langs);
+      showStats(list.length);
 
       list.forEach(r => { starMap[r.full_name.toLowerCase()] = r.stargazers_count || 0; });
       const byName = Object.fromEntries(list.map(r => [r.full_name.toLowerCase(), r]));
@@ -1348,7 +1674,7 @@
         $('#lastpush').innerHTML = `<a href="${recentOwn[0].html_url}" target="_blank" rel="noopener">${esc(recentOwn[0].name)}</a> · ${ago(recentOwn[0].pushed_at)}`;
       }
     })
-    .catch(() => showStats(37, 26, 7));
+    .catch(() => showStats(38));
 
   const clock = () => {
     const t = new Date().toLocaleTimeString('en-IN', { timeZone: 'Asia/Kolkata', hour: '2-digit', minute: '2-digit', hour12: false });
@@ -1360,8 +1686,8 @@
 
   /* ---------------- scroll reveals + smart nav ---------------- */
   const io = new IntersectionObserver(es => es.forEach((e, i) => {
-    if (e.isIntersecting) { setTimeout(() => e.target.classList.add('in'), (i % 6) * 60); io.unobserve(e.target); }
-  }), { threshold: 0.06, rootMargin: '0px 0px -36px 0px' });
+    if (e.isIntersecting) { setTimeout(() => e.target.classList.add('in'), (i % 6) * 55); io.unobserve(e.target); }
+  }), { threshold: 0.05, rootMargin: '0px 0px -32px 0px' });
   $$('.reveal').forEach(el => io.observe(el));
 
   const nav = $('#nav');
@@ -1427,18 +1753,21 @@
 
   /* ---------------- agent markdown mode ---------------- */
   const toMarkdown = () => [
-    `# ${P.name} (@${P.handle})`, '', `> ${P.role}`, '',
-    `${P.schoolFull} (${P.degree}) · ${P.location}`, '',
+    `# ${P.name} (${P.pronouns || ''}) · @${P.handle}`, '',
+    `> ${P.headline || P.role}`, '',
+    `${P.schoolFull} (${P.degree}) · ${P.location} (${P.workModes || 'Open to Work'})`, '',
     strip(P.aboutStatement || ''), '',
     ...P.bio.map(strip), '',
-    '## Recognition & Impact',
+    '## Experience & Leadership Roles',
+    ...(S.experience || []).map(e => `- **${e.role}** — ${e.org} (${e.period}): ${e.detail}`), '',
+    '## Achievements & Impact Metrics',
     ...(S.honors || []).map(h => `- [${h.tag}] ${h.title}: ${h.detail}`),
     ...(S.metrics || []).map(m => `- ${m.num} ${m.sup}: ${m.desc}`),
     ...S.highlights.map(h => `- ${strip(h)}`), '',
     '## Links',
     ...Object.entries(P.links).map(([k, v]) => `- ${k}: ${v}`),
     `- email: ${P.email}`, '',
-    '## Selected Work',
+    '## Flagship Builds',
     ...S.featured.flatMap((p, i) => [
       `### ${String(i + 1).padStart(2, '0')}. ${p.title} [${p.status}, ${p.year}]${p.award ? ' — ' + p.award : ''}`,
       p.subtitle ? `*${p.subtitle}*` : '',
@@ -1449,7 +1778,7 @@
     ].filter(Boolean)),
     '## Lab & Benchmarks',
     ...S.lab.map(p => `- ${p.title} (${p.cat}): ${p.blurb} — ${gh(p.repo)}`), '',
-    '## Stack & Where Used',
+    '## Technical Skills & Stack',
     ...Object.entries(S.stack).flatMap(([k, v]) => [
       `### ${k}`,
       ...v.map(it => typeof it === 'string' ? `- ${it}` : `- ${it.name}: ${strip(it.used)}`), ''
@@ -1492,20 +1821,25 @@
   $('#dev-badge')?.addEventListener('click', () => toggleDev(false));
 
   const items = [
-    ...[['about', 'About & Recognition'], ['work', 'Selected Work'], ['lab', 'The Lab'], ['stack', 'Interactive Stack'], ['contact', 'Contact']].map(([id, label]) => ({
+    ...[['showreel', 'Plate Showreel'], ['about', 'About & Honors'], ['experience', 'Experience & Leadership'], ['work', 'Flagship Builds'], ['lab', 'Lab & VisionBench Arena'], ['stack', 'Interactive Stack'], ['contact', 'Contact']].map(([id, label]) => ({
       t: `go to ${label}`, k: 'section', run: () => go('#' + id)
     })),
     { t: 'sim: DHAV-Hy 50 Hz Quadruped Locomotion', k: 'hud', run: () => { go('#top'); setHudMode('quad', true); } },
-    { t: 'sim: Live MLP Backprop Neural Net', k: 'hud', run: () => { go('#top'); setHudMode('mlp', true); } },
+    { t: 'sim: CortexCPP Live MLP Backprop Neural Net', k: 'hud', run: () => { go('#top'); setHudMode('mlp', true); } },
+    { t: 'sim: UNIHELP 7-Service A2A Multi-Agent Mesh', k: 'hud', run: () => { go('#top'); setHudMode('a2a', true); } },
     ...THEMES.map(th => ({
       t: `theme: ${th.name}`, k: 'palette', run: () => applyTheme(th.id, true)
     })),
     ...S.featured.map((p, i) => ({
       t: `specs: ${p.title} — architecture & benchmarks`, k: 'specs', run: () => openSpec(i)
     })),
+    ...(S.experience || []).map(e => ({
+      t: `role: ${e.role} @ ${e.org}`, k: 'experience', run: () => go('#experience')
+    })),
     { t: 'open resume', k: 'link', run: () => open(P.links.resume) },
     { t: 'open github', k: 'link', run: () => open(P.links.github) },
-    { t: 'open linkedin', k: 'link', run: () => open(P.links.linkedin) },
+    { t: 'open linkedin (@parth-tomar-iitp)', k: 'link', run: () => open(P.links.linkedin) },
+    { t: 'open RepoRelic on Open VSX', k: 'link', run: () => open(P.links.openvsx) },
     { t: 'open codeforces', k: 'link', run: () => open(P.links.codeforces) },
     { t: 'copy email to clipboard', k: 'action', run: () => copyEmail(false) },
     { t: 'toggle agent markdown mode (A)', k: 'action', run: () => $('#agent').click() },
@@ -1518,7 +1852,7 @@
   let shown = [], sel = 0;
   const drawPal = () => {
     const q = inp.value.toLowerCase().trim();
-    shown = items.filter(i => !q || (i.t + ' ' + i.k).toLowerCase().includes(q)).slice(0, 45);
+    shown = items.filter(i => !q || (i.t + ' ' + i.k).toLowerCase().includes(q)).slice(0, 50);
     sel = Math.min(sel, Math.max(0, shown.length - 1));
     ul.innerHTML = shown.map((i, n) => `<li class="${n === sel ? 'sel' : ''}" data-n="${n}"><span>${esc(i.t)}</span><small>${esc(i.k)}</small></li>`).join('') || '<li>no matches</li>';
     $('li.sel', ul)?.scrollIntoView({ block: 'nearest' });
@@ -1533,7 +1867,7 @@
   });
   inp?.addEventListener('input', () => { sel = 0; drawPal(); });
 
-  const jumpMap = { '0': '#top', '1': '#about', '2': '#work', '3': '#lab', '4': '#stack', '5': '#contact' };
+  const jumpMap = { '0': '#top', '1': '#showreel', '2': '#about', '3': '#experience', '4': '#work', '5': '#lab', '6': '#stack' };
   const seq = [];
   addEventListener('keydown', e => {
     if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); pal.hidden ? openPal() : closePal(); return; }
@@ -1564,9 +1898,9 @@
     else if (e.key === '?') { e.preventDefault(); openKeys(); }
     else if (jumpMap[e.key]) { e.preventDefault(); go(jumpMap[e.key]); }
     else if (e.key.toLowerCase() === 't') { e.preventDefault(); cycleTheme(); }
-    else if (e.key.toLowerCase() === 'h') { e.preventDefault(); setHudMode(activeHud === 'quad' ? 'mlp' : 'quad', true); }
+    else if (e.key.toLowerCase() === 'h') { e.preventDefault(); cycleHudMode(); }
     else if (e.key.toLowerCase() === 'a') { e.preventDefault(); $('#agent').click(); }
   });
 
-  console.log('%c PT // couder-04 · press ? for shortcuts, ⌘K to search, T for palettes, H to switch sims ', 'background:#2dd4bf;color:#041311;padding:4px 10px;border-radius:4px;font-family:monospace;font-weight:bold');
+  console.log('%c PT // couder-04 · 6 themes (T), 3 live sims (H), shortcuts (?), search (⌘K) ', 'background:#1d4ed8;color:#ffffff;padding:4px 10px;border-radius:4px;font-family:monospace;font-weight:bold');
 })();

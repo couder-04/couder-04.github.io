@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" fill="none">
+  <style>
+    .mono { font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace; }
+    .sans { font-family: 'Space Grotesk', -apple-system, BlinkMacSystemFont, sans-serif; }
+    @keyframes sig { to { stroke-dashoffset: -20; } }
+    .wire { stroke-dasharray: 5 5; animation: sig 1.4s linear infinite; }
+  </style>
+  <rect width="800" height="450" fill="#010409"/>
+  <rect x="16" y="16" width="768" height="418" rx="14" fill="#040d1e" stroke="#163469" stroke-width="1.5"/>
+
+  <rect x="16" y="16" width="768" height="42" rx="14" fill="#071530"/>
+  <line x1="16" y1="58" x2="784" y2="58" stroke="#163469" stroke-width="1.2"/>
+  <text x="38" y="41" class="mono" font-size="11.5" font-weight="700" fill="#e2e8f0">CIRCUIT VAULT // GUI + CLI FOR LOGISIM &amp; LOGISIM EVOLUTION</text>
+  <rect x="576" y="25" width="190" height="24" rx="12" fill="#0b2048" stroke="#3b82f6"/>
+  <text x="671" y="41" text-anchor="middle" class="mono" font-size="10.5" font-weight="700" fill="#93c5fd">WIN · MACOS · LINUX</text>
+
+  <!-- Left Versioned Subcircuit Tree -->
+  <rect x="36" y="78" width="248" height="278" rx="12" fill="#030916" stroke="#163366"/>
+  <text x="54" y="104" class="mono" font-size="10.5" font-weight="700" fill="#60a5fa">alu_datapath.circ (XML AST)</text>
+
+  <rect x="52" y="120" width="216" height="44" rx="8" fill="#071838" stroke="#34d399"/>
+  <text x="66" y="140" class="mono" font-size="11" font-weight="700" fill="#f8fafc">🔒 16bit_CLA_Adder</text>
+  <text x="66" y="155" class="mono" font-size="9.5" fill="#34d399">LOCKED v4 · protected snapshot</text>
+
+  <rect x="52" y="174" width="216" height="44" rx="8" fill="#071838" stroke="#3b82f6"/>
+  <text x="66" y="194" class="mono" font-size="11" font-weight="700" fill="#f8fafc">↺ Register_File_8x16</text>
+  <text x="66" y="209" class="mono" font-size="9.5" fill="#93c5fd">RESTORED v2 (isolated diff)</text>
+
+  <rect x="52" y="228" width="216" height="44" rx="8" fill="#071838" stroke="#1e40af"/>
+  <text x="66" y="248" class="mono" font-size="11" font-weight="700" fill="#f8fafc">⊕ Control_Decoder</text>
+  <text x="66" y="263" class="mono" font-size="9.5" fill="#64748b">merged from lab3.circ · synced</text>
+
+  <rect x="52" y="286" width="216" height="52" rx="8" fill="#091f47" stroke="#2563eb"/>
+  <text x="66" y="307" class="mono" font-size="10" font-weight="700" fill="#fbbf24">✨ CLAUDE PROMPT SYNTHESIS</text>
+  <text x="66" y="324" class="mono" font-size="9.5" fill="#e2e8f0">"4-bit synchronous up-counter"</text>
+
+  <!-- Right Digital Logic Gate Schematic Canvas -->
+  <rect x="304" y="78" width="460" height="278" rx="12" fill="#051126" stroke="#183870"/>
+  <text x="326" y="104" class="mono" font-size="10.5" fill="#60a5fa">SCHEMATIC DIFF &amp; AI SYNTHESIS PREVIEW</text>
+
+  <!-- Input Pins -->
+  <rect x="330" y="142" width="38" height="22" rx="4" fill="#081c42" stroke="#3b82f6"/>
+  <text x="349" y="157" text-anchor="middle" class="mono" font-size="10.5" fill="#93c5fd">A[3]</text>
+  <rect x="330" y="190" width="38" height="22" rx="4" fill="#081c42" stroke="#3b82f6"/>
+  <text x="349" y="205" text-anchor="middle" class="mono" font-size="10.5" fill="#93c5fd">B[3]</text>
+  <rect x="330" y="262" width="38" height="22" rx="4" fill="#081c42" stroke="#34d399"/>
+  <text x="349" y="277" text-anchor="middle" class="mono" font-size="10.5" fill="#34d399">CIN</text>
+
+  <!-- XOR Gate 1 -->
+  <path d="M 432 138 Q 446 172 432 206" stroke="#60a5fa" stroke-width="2.2" fill="none"/>
+  <path d="M 442 138 L 468 138 Q 504 172 468 206 L 442 206 Q 456 172 442 138 Z" fill="#09214f" stroke="#3b82f6" stroke-width="2"/>
+  <text x="467" y="176" text-anchor="middle" class="mono" font-size="10" font-weight="700" fill="#e2e8f0">XOR</text>
+
+  <!-- AND Gate -->
+  <path d="M 556 238 L 590 238 A 28 28 0 0 1 590 294 L 556 294 Z" fill="#09214f" stroke="#34d399" stroke-width="2"/>
+  <text x="582" y="270" text-anchor="middle" class="mono" font-size="10" font-weight="700" fill="#34d399">AND</text>
+
+  <!-- Output Pin -->
+  <rect x="676" y="161" width="62" height="26" rx="6" fill="#0b2559" stroke="#60a5fa" stroke-width="1.6"/>
+  <text x="707" y="178" text-anchor="middle" class="mono" font-size="11" font-weight="700" fill="#ffffff">SUM</text>
+
+  <rect x="676" y="253" width="62" height="26" rx="6" fill="#082924" stroke="#34d399" stroke-width="1.6"/>
+  <text x="707" y="270" text-anchor="middle" class="mono" font-size="11" font-weight="700" fill="#34d399">COUT</text>
+
+  <!-- Wires -->
+  <path d="M 368 153 L 438 153" stroke="#3b82f6" stroke-width="2" class="wire"/>
+  <path d="M 368 201 L 404 201 L 404 189 L 438 189" stroke="#3b82f6" stroke-width="2" class="wire"/>
+  <path d="M 492 174 L 676 174" stroke="#60a5fa" stroke-width="2.2" class="wire"/>
+  <path d="M 530 174 L 530 252 L 556 252" stroke="#34d399" stroke-width="1.8" class="wire"/>
+  <path d="M 368 273 L 556 278" stroke="#34d399" stroke-width="1.8" class="wire"/>
+  <path d="M 618 266 L 676 266" stroke="#34d399" stroke-width="2.2" class="wire"/>
+
+  <!-- Bottom GitHub Auto-Sync Bar -->
+  <rect x="36" y="374" width="728" height="40" rx="9" fill="#030916" stroke="#163366"/>
+  <text x="56" y="399" class="mono" font-size="11" fill="#34d399">● GITHUB AUTO-SYNC READY</text>
+  <text x="254" y="399" class="mono" font-size="11" fill="#94a3b8">Restore single circuit without mutating sibling XML · Import &amp; Merge</text>
+</svg>

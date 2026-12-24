@@ -1,0 +1,87 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" fill="none">
+  <style>
+    .mono { font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace; }
+    .sans { font-family: 'Space Grotesk', -apple-system, BlinkMacSystemFont, sans-serif; }
+    @keyframes orbit { 0%,100% { stroke-opacity: 0.45; } 50% { stroke-opacity: 1; } }
+    @keyframes dash { to { stroke-dashoffset: -24; } }
+    .edge { stroke-dasharray: 4 4; animation: dash 2s linear infinite; }
+    .ring { animation: orbit 2.4s ease-in-out infinite; }
+  </style>
+
+  <rect width="800" height="450" fill="#01040a"/>
+  <rect x="16" y="16" width="768" height="418" rx="14" fill="#040d1f" stroke="#17366e" stroke-width="1.5"/>
+
+  <!-- VS Code Window Chrome -->
+  <rect x="16" y="16" width="768" height="42" rx="14" fill="#071531"/>
+  <line x1="16" y1="58" x2="784" y2="58" stroke="#17366e" stroke-width="1.2"/>
+  <circle cx="38" cy="37" r="5" fill="#fb7185"/>
+  <circle cx="54" cy="37" r="5" fill="#fbbf24"/>
+  <circle cx="70" cy="37" r="5" fill="#34d399"/>
+  <text x="94" y="41" class="mono" font-size="11.5" font-weight="700" fill="#e2e8f0">VS CODE // YAP.reporelic · TypeScript UI + Python Intelligence Engine</text>
+  <rect x="606" y="25" width="162" height="24" rx="12" fill="#0b214d" stroke="#3b82f6"/>
+  <text x="687" y="41" text-anchor="middle" class="mono" font-size="10.5" font-weight="700" fill="#60a5fa">MARKETPLACE + OPEN VSX</text>
+
+  <!-- Left Explorer / Diagnostics Rail -->
+  <rect x="16" y="58" width="234" height="376" fill="#030a18"/>
+  <line x1="250" y1="58" x2="250" y2="434" stroke="#153163" stroke-width="1.2"/>
+  <text x="34" y="86" class="mono" font-size="10" font-weight="700" fill="#60a5fa" letter-spacing="1.2">AUTONOMOUS PIPELINE</text>
+
+  <rect x="32" y="100" width="202" height="52" rx="8" fill="#071736" stroke="#1e40af"/>
+  <text x="46" y="121" class="mono" font-size="11" font-weight="700" fill="#f8fafc">1. AST Static Analysis</text>
+  <text x="46" y="139" class="mono" font-size="10" fill="#93c5fd">42 modules · 188 symbols</text>
+
+  <rect x="32" y="162" width="202" height="52" rx="8" fill="#071736" stroke="#2563eb"/>
+  <text x="46" y="183" class="mono" font-size="11" font-weight="700" fill="#f8fafc">2. Knowledge Graph</text>
+  <text x="46" y="201" class="mono" font-size="10" fill="#93c5fd">call cycles &amp; risk hotspots</text>
+
+  <rect x="32" y="224" width="202" height="52" rx="8" fill="#071736" stroke="#3b82f6"/>
+  <text x="46" y="245" class="mono" font-size="11" font-weight="700" fill="#f8fafc">3. Auto Test Synthesis</text>
+  <text x="46" y="263" class="mono" font-size="10" fill="#34d399">pytest +28 cases · PASS ✓</text>
+
+  <rect x="32" y="286" width="202" height="52" rx="8" fill="#071736" stroke="#1e40af"/>
+  <text x="46" y="307" class="mono" font-size="11" font-weight="700" fill="#f8fafc">4. Failure Diagnostics</text>
+  <text x="46" y="325" class="mono" font-size="10" fill="#fbbf24">root-cause trace + AI report</text>
+
+  <rect x="32" y="354" width="202" height="60" rx="8" fill="#051126" stroke="#17366e"/>
+  <text x="46" y="376" class="mono" font-size="10" fill="#64748b">CO-ENGINEERED WITH</text>
+  <text x="46" y="396" class="sans" font-size="12.5" font-weight="700" fill="#e2e8f0">Parth Tomar &amp; Ayaan Mustafa</text>
+
+  <!-- Right Knowledge & Dependency Graph Canvas -->
+  <text x="274" y="86" class="mono" font-size="10.5" fill="#60a5fa" letter-spacing="1.2">LIVE DEPENDENCY &amp; RISK KNOWLEDGE GRAPH</text>
+
+  <!-- Graph Edges -->
+  <line x1="510" y1="215" x2="365" y2="140" stroke="#3b82f6" stroke-width="1.8" class="edge"/>
+  <line x1="510" y1="215" x2="665" y2="138" stroke="#60a5fa" stroke-width="1.8" class="edge"/>
+  <line x1="510" y1="215" x2="355" y2="305" stroke="#3b82f6" stroke-width="1.8" class="edge"/>
+  <line x1="510" y1="215" x2="670" y2="302" stroke="#fbbf24" stroke-width="1.8" class="edge"/>
+  <line x1="365" y1="140" x2="355" y2="305" stroke="#1d4ed8" stroke-width="1.3"/>
+  <line x1="665" y1="138" x2="670" y2="302" stroke="#1d4ed8" stroke-width="1.3"/>
+
+  <!-- Central Hub Node -->
+  <circle cx="510" cy="215" r="52" fill="#091f4a" stroke="#3b82f6" stroke-width="2.2" class="ring"/>
+  <text x="510" y="211" text-anchor="middle" class="mono" font-size="12" font-weight="700" fill="#ffffff">engine.py</text>
+  <text x="510" y="228" text-anchor="middle" class="mono" font-size="9.5" fill="#60a5fa">hub · deg 14</text>
+
+  <!-- Satellite Nodes -->
+  <rect x="295" y="114" width="140" height="48" rx="10" fill="#08193b" stroke="#2563eb" stroke-width="1.5"/>
+  <text x="365" y="135" text-anchor="middle" class="mono" font-size="11" font-weight="700" fill="#e2e8f0">ast_graph.py</text>
+  <text x="365" y="151" text-anchor="middle" class="mono" font-size="9.5" fill="#34d399">cov 96% · low risk</text>
+
+  <rect x="595" y="114" width="142" height="48" rx="10" fill="#08193b" stroke="#2563eb" stroke-width="1.5"/>
+  <text x="666" y="135" text-anchor="middle" class="mono" font-size="11" font-weight="700" fill="#e2e8f0">extension.ts</text>
+  <text x="666" y="151" text-anchor="middle" class="mono" font-size="9.5" fill="#93c5fd">webview IPC bridge</text>
+
+  <rect x="285" y="282" width="142" height="48" rx="10" fill="#08193b" stroke="#2563eb" stroke-width="1.5"/>
+  <text x="356" y="303" text-anchor="middle" class="mono" font-size="11" font-weight="700" fill="#e2e8f0">test_synth.py</text>
+  <text x="356" y="319" text-anchor="middle" class="mono" font-size="9.5" fill="#34d399">auto-runner active</text>
+
+  <rect x="596" y="282" width="148" height="48" rx="10" fill="#171624" stroke="#f59e0b" stroke-width="1.5"/>
+  <text x="670" y="303" text-anchor="middle" class="mono" font-size="11" font-weight="700" fill="#fde68a">auth_router.py</text>
+  <text x="670" y="319" text-anchor="middle" class="mono" font-size="9.5" fill="#fbbf24">! cyclic dep flagged</text>
+
+  <!-- Bottom Risk Insight Bar -->
+  <rect x="274" y="366" width="486" height="48" rx="10" fill="#030915" stroke="#163366"/>
+  <text x="292" y="387" class="mono" font-size="10.5" font-weight="700" fill="#60a5fa">AI RISK INSIGHT //</text>
+  <text x="415" y="387" class="mono" font-size="10.5" fill="#e2e8f0">Isolated circular import + generated 4 regression tests</text>
+  <text x="292" y="404" class="mono" font-size="10" fill="#64748b">ext install YAP.reporelic  ·  VS Code · Cursor · Windsurf · VSCodium</text>
+</svg>

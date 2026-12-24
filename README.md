@@ -1,38 +1,38 @@
 # couder-04.github.io
 
-Personal site of **Parth Tomar**: [couder-04.github.io](https://couder-04.github.io)
+Personal engineering portfolio of **Parth Tomar** (`CSE '29 @ IIT Patna`): [couder-04.github.io](https://couder-04.github.io)
 
-Plain HTML/CSS/JS. No build step, no frameworks.
+Plain HTML/CSS/JS. Zero build step, zero frameworks.
 
-## Updating
+## Architecture & Data
 
-Almost everything lives in **`data.js`**:
+Everything renders declaratively from **`data.js`**:
 
-| what | where |
+| Section | `data.js` Key |
 | --- | --- |
-| bio, statement, cycling builds, links, resume | `profile` |
-| 4-column measured impact metrics in About | `metrics` |
-| recognition & competition cards | `honors` |
-| "▸" engineering highlights | `highlights` |
-| alternating display marquee words | `marquee` |
-| flagship showcases (`code`, `media`, `links`, `specs`) | `featured` |
-| lab & benchmark cards (`cat` drives filters + instant search) | `lab` |
-| connected stack (`{ name, used, projects }`) | `stack` |
+| Identity, headline, cycling builds, links, resume | `profile` |
+| Plate-style media bento showreel (`01 / IN MOTION`) | `showreel` |
+| 6-cell measured impact metrics (`02 / ABOUT`) | `metrics` |
+| 6 competition & release honors (`02 / ABOUT`) | `honors` |
+| Work experience & IIT Patna leadership timeline (`03 / FIELD LOG`) | `experience` |
+| LinkedIn engineering post reach & community telemetry | `communityPulse` |
+| 10 flagship showcases with visual Plates & architecture specs | `featured` |
+| Interactive 25,000-image 6-architecture comparator (`05 / LAB`) | `visionBench` |
+| Lab experiments & side quests | `lab` |
+| Connected interactive technology stack (`06 / STACK`) | `stack` |
 
-Push to `main` and GitHub Pages redeploys automatically.
+## Visual & Interactive Features
 
-## Features
+- **6-Palette Theme Studio**: *Solid Dark Blue & Black* (`navy`, default), *Crimson Red & Black* (`crimson`), *Obsidian Emerald*, *Midnight Cobalt*, *Carbon Ember*, and *Editorial Daylight* — switch via navbar swatches, `T`, or `⌘K`.
+- **Tri-Engine Interactive Hero HUD (`H` to cycle)**:
+  - `dhav_hy · 50Hz`: blind 2D wheeled-quadruped locomotion simulator with `vx` throttle, 4-expert supervisor cross-fade bars, terrain switcher, IMU pitch oscilloscope, and click-to-push (`250 N`) recovery.
+  - `cortex · mlp`: live Adam backprop trainer (`2→6→6→1`) with interactive click-to-inject 2D decision boundary points.
+  - `unihelp · a2a`: live 7-service multi-agent A2A router & semantic prompt-cache simulator (`45,000 req/day` burst test).
+- **Systems-in-Motion Plate Showreel**: media-forward bento grid with precision registration corners, live footage/SVG blueprints, KPI badges, and one-click Specs deep-dives.
+- **Experience, Leadership & Community Pulse**: filterable timeline (Elevatics AI, GDGoC IITP, NJACK, Team Phoenix Robocon '26, QTC, ACC) paired with technical writing reach bars.
+- **Interactive 6-Architecture VisionBench Arena**: compare PyTorch LogReg, SVM, Custom 1M CNN, ResNet-34, EfficientNet-B0, and ViT-Base/Patch16-224 across Accuracy, F1, Latency, Params, and GFLOPs on 25,000 images.
 
-- **4-Palette Theme Studio**: *Obsidian Emerald* (default), *Midnight Cobalt*, *Carbon Ember*, and *Editorial Daylight* — switch via navbar swatches, `T`, or `⌘K`
-- **Dual-Engine Interactive Hero HUD (`H` to toggle)**:
-  - `dhav_hy.pt · 50Hz`: interactive 2D wheeled-quadruped blind locomotion simulator with live `vx` throttle (`1.0–8.2 m/s`), 4-expert supervisor cross-fade bars (`ROLL`, `CLIMB`, `MID`, `HIGH`), stairs/rough/payload terrains, IMU pitch trace, and click-to-push (`250 N`) disturbance recovery
-  - `train.py · mlp`: theme-aware live Adam backprop visualizer (`2→6→6→1`) on circles/moons/XOR — click anywhere in the 2D boundary plot to inject live training samples
-- **Architecture & Benchmarks Drawer**: open `Specs & Arch` on any flagship project for system diagrams, measured benchmarks, and copyable CLI/code snippets
-- **Lab Search & Star Sorting**: filter by category, search by keyword/tag, or sort by live GitHub star count
-- **Connected Stack Explorer**: hover or pin any tool to inspect how it was used and jump straight to the corresponding build
-- **Keyboard-first Navigation**: `?` shortcuts sheet, `0–5` section jumps, `⌘K` / `/` command palette, `T` palette cycle, `H` HUD sim switch, `A` `[agent]` LLM Markdown view, and `↑ ↑ ↓ ↓` wireframe inspector
-
-## Local preview
+## Local Preview
 
 ```bash
 python3 -m http.server 8000

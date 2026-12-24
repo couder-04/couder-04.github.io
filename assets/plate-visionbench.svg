@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" fill="none">
+  <style>
+    .mono { font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace; }
+    .sans { font-family: 'Space Grotesk', -apple-system, BlinkMacSystemFont, sans-serif; }
+  </style>
+  <rect width="800" height="450" fill="#010409"/>
+  <rect x="16" y="16" width="768" height="418" rx="14" fill="#040d1e" stroke="#163469" stroke-width="1.5"/>
+
+  <rect x="16" y="16" width="768" height="42" rx="14" fill="#071530"/>
+  <line x1="16" y1="58" x2="784" y2="58" stroke="#163469" stroke-width="1.2"/>
+  <text x="38" y="41" class="mono" font-size="11.5" font-weight="700" fill="#e2e8f0">VISIONBENCH // 6-PARADIGM HEAD-TO-HEAD ON 25,000 IMAGES</text>
+  <rect x="578" y="25" width="188" height="24" rx="12" fill="#0b2048" stroke="#3b82f6"/>
+  <text x="672" y="41" text-anchor="middle" class="mono" font-size="10.5" font-weight="700" fill="#60a5fa">6,115+ READS · PYTORCH</text>
+
+  <!-- 6 Architecture Bars -->
+  <g class="mono" font-size="11">
+    <text x="44" y="106" fill="#94a3b8">ViT-Base/Patch16-224</text>
+    <rect x="228" y="91" width="450" height="22" rx="5" fill="#081836"/>
+    <rect x="228" y="91" width="442" height="22" rx="5" fill="#3b82f6"/>
+    <text x="690" y="106" font-weight="700" fill="#ffffff">98.7% · 86M</text>
+
+    <text x="44" y="150" fill="#94a3b8">EfficientNet-B0</text>
+    <rect x="228" y="135" width="450" height="22" rx="5" fill="#081836"/>
+    <rect x="228" y="135" width="435" height="22" rx="5" fill="#2563eb"/>
+    <text x="690" y="150" font-weight="700" fill="#93c5fd">97.9% · 5.3M</text>
+
+    <text x="44" y="194" fill="#94a3b8">ResNet-34</text>
+    <rect x="228" y="179" width="450" height="22" rx="5" fill="#081836"/>
+    <rect x="228" y="179" width="426" height="22" rx="5" fill="#1d4ed8"/>
+    <text x="690" y="194" font-weight="700" fill="#93c5fd">96.8% · 21.8M</text>
+
+    <text x="44" y="238" fill="#e2e8f0">Custom 1M-Param CNN</text>
+    <rect x="228" y="223" width="450" height="22" rx="5" fill="#081836"/>
+    <rect x="228" y="223" width="388" height="22" rx="5" fill="#34d399"/>
+    <text x="690" y="238" font-weight="700" fill="#34d399">91.4% · 1.0M</text>
+
+    <text x="44" y="282" fill="#94a3b8">SVM (PyTorch Kernel)</text>
+    <rect x="228" y="267" width="450" height="22" rx="5" fill="#081836"/>
+    <rect x="228" y="267" width="276" height="22" rx="5" fill="#1e40af"/>
+    <text x="690" y="282" fill="#94a3b8">68.2% · Linear</text>
+
+    <text x="44" y="326" fill="#94a3b8">Logistic Reg (PyTorch)</text>
+    <rect x="228" y="311" width="450" height="22" rx="5" fill="#081836"/>
+    <rect x="228" y="311" width="252" height="22" rx="5" fill="#172554"/>
+    <text x="690" y="326" fill="#94a3b8">64.5% · Baseline</text>
+  </g>
+
+  <!-- 9-Metric Footer -->
+  <rect x="42" y="368" width="716" height="44" rx="9" fill="#030916" stroke="#163366"/>
+  <text x="60" y="394" class="mono" font-size="10.8" fill="#60a5fa">9 AXES MEASURED:</text>
+  <text x="180" y="394" class="mono" font-size="10.8" fill="#e2e8f0">Acc · Precision · Recall · F1 · Train Time · Latency · Params · FLOPs · Confusion Matrix</text>
+</svg>
