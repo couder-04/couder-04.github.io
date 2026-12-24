@@ -1,36 +1,33 @@
-# couder-04.github.io
+# couder-04.github.io · Toon Lab Edition 🎨
 
-Personal engineering portfolio of **Parth Tomar** (`CSE '29 @ IIT Patna`): [couder-04.github.io](https://couder-04.github.io)
+Personal engineering comic-style portfolio of **Parth Tomar** (`CSE '29 @ IIT Patna`): [couder-04.github.io](https://couder-04.github.io)
 
-Plain HTML/CSS/JS. Zero build step, zero frameworks.
+Plain HTML/CSS/JS. Zero build step, zero frameworks — cel-shaded cartoon aesthetic, tactile ink outlines, hard 3D offset shadows, halftone Ben-Day textures, and squishy button physics.
 
 ## Architecture & Data
 
 Everything renders declaratively from **`data.js`**:
 
-| Section | `data.js` Key |
+| Panel | `data.js` Key |
 | --- | --- |
-| Identity, headline, cycling builds, links, resume | `profile` |
-| Plate-style media bento showreel (`01 / IN MOTION`) | `showreel` |
-| 6-cell measured impact metrics (`02 / ABOUT`) | `metrics` |
-| 6 competition & release honors (`02 / ABOUT`) | `honors` |
-| Work experience & IIT Patna leadership timeline (`03 / FIELD LOG`) | `experience` |
+| Identity, speech bubbles, cycling sticker builds, links, resume | `profile` |
+| Comic-panel media bento showreel (`PANEL #01 // SYSTEMS IN MOTION`) | `showreel` |
+| 6-cell measured impact metrics (`PANEL #02 // ORIGIN STORY`) | `metrics` |
+| 6 competition & release trophies (`PANEL #02 // ORIGIN STORY`) | `honors` |
+| Quest log & IIT Patna leadership timeline (`PANEL #03 // QUESTS`) | `experience` |
 | LinkedIn engineering post reach & community telemetry | `communityPulse` |
-| 10 flagship showcases with visual Plates & architecture specs | `featured` |
-| Interactive 25,000-image 6-architecture comparator (`05 / LAB`) | `visionBench` |
-| Lab experiments & side quests | `lab` |
-| Connected interactive technology stack (`06 / STACK`) | `stack` |
+| 10 flagship inventions with cartoon SVG plates & blueprint modals | `featured` |
+| Interactive 25,000-image 6-architecture Boss Arena (`PANEL #05 // LAB`) | `visionBench` |
+| Lab gadgets & weekend experiments | `lab` |
+| Connected interactive cartoon toolbelt (`PANEL #06 // TOOLBELT`) | `stack` |
 
-## Visual & Interactive Features
+## Cartoon & Interactive Features
 
-- **6-Palette Theme Studio**: *Solid Dark Blue & Black* (`navy`, default), *Crimson Red & Black* (`crimson`), *Obsidian Emerald*, *Midnight Cobalt*, *Carbon Ember*, and *Editorial Daylight* — switch via navbar swatches, `T`, or `⌘K`.
-- **Tri-Engine Interactive Hero HUD (`H` to cycle)**:
-  - `dhav_hy · 50Hz`: blind 2D wheeled-quadruped locomotion simulator with `vx` throttle, 4-expert supervisor cross-fade bars, terrain switcher, IMU pitch oscilloscope, and click-to-push (`250 N`) recovery.
-  - `cortex · mlp`: live Adam backprop trainer (`2→6→6→1`) with interactive click-to-inject 2D decision boundary points.
-  - `unihelp · a2a`: live 7-service multi-agent A2A router & semantic prompt-cache simulator (`45,000 req/day` burst test).
-- **Systems-in-Motion Plate Showreel**: media-forward bento grid with precision registration corners, live footage/SVG blueprints, KPI badges, and one-click Specs deep-dives.
-- **Experience, Leadership & Community Pulse**: filterable timeline (Elevatics AI, GDGoC IITP, NJACK, Team Phoenix Robocon '26, QTC, ACC) paired with technical writing reach bars.
-- **Interactive 6-Architecture VisionBench Arena**: compare PyTorch LogReg, SVM, Custom 1M CNN, ResNet-34, EfficientNet-B0, and ViT-Base/Patch16-224 across Accuracy, F1, Latency, Params, and GFLOPs on 25,000 images.
+- **6-Palette Cartoon Paint Studio**: *Sunday Toon Paper* (`toon`, default), *Arcade Night Toon* (`arcade`, dark cel-shaded), *Cosmic Kurzgesagt* (`kurz`), *Action Manga Ink* (`manga`), *Mint & Tangerine Toon* (`matcha`), and *Cartoon Blueprint* (`blueprint`) — switch via navbar paint blobs, `T`, or `⌘K`.
+- **Tri-Engine Interactive Cartoon Hero HUD (`H` to cycle)**:
+  - `🐾 dhav_hy · 50Hz`: cel-shaded wheeled-quadruped robot dog simulator with expressive visor LED eyes, bouncing antenna, puffing cartoon dust clouds, `vx` throttle, 4-expert supervisor bars, terrain switcher, and click-to-boop **`POW! 250N!`** comic starburst recovery.
+  - `🧠 cortex · mlp`: live cel-shaded Adam backprop trainer (`2→6→6→1`) with interactive click-to-drop decision boundary dots.
+  - `⚡ unihelp · a2a`: live 7-service cartoon A2A agent router & semantic prompt-cache simulator (`45,000 req/day` ZAP burst test).
 
 ## Local Preview
 

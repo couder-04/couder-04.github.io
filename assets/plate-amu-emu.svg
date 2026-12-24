@@ -1,55 +1,65 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" fill="none">
+  <defs>
+    <pattern id="dots" width="16" height="16" patternUnits="userSpaceOnUse">
+      <circle cx="3" cy="3" r="1.5" fill="#CBD5E1"/>
+    </pattern>
+  </defs>
   <style>
-    .mono { font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace; }
+    .toon { font-family: 'Arial Rounded MT Bold', 'Trebuchet MS', 'Segoe UI', system-ui, sans-serif; font-weight: 800; }
+    .mono { font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace; font-weight: 800; }
   </style>
-  <rect width="800" height="450" fill="#010409"/>
-  <rect x="16" y="16" width="768" height="418" rx="14" fill="#040d1e" stroke="#163469" stroke-width="1.5"/>
 
-  <rect x="16" y="16" width="768" height="42" rx="14" fill="#071530"/>
-  <line x1="16" y1="58" x2="784" y2="58" stroke="#163469" stroke-width="1.2"/>
-  <text x="38" y="41" class="mono" font-size="11.5" font-weight="700" fill="#e2e8f0">AMU_EMU // 32-BIT CUSTOM ISA 2-PASS ASSEMBLER &amp; CYCLE EMULATOR</text>
-  <rect x="592" y="25" width="174" height="24" rx="12" fill="#0b2048" stroke="#3b82f6"/>
-  <text x="679" y="41" text-anchor="middle" class="mono" font-size="10.5" font-weight="700" fill="#34d399">0 DEPS · C++11 STDLIB</text>
+  <rect width="800" height="450" fill="#FFFDF5"/>
+  <rect width="800" height="450" fill="url(#dots)" opacity="0.65"/>
+  <rect x="20" y="20" width="764" height="414" rx="20" fill="#14161F"/>
+  <rect x="14" y="14" width="764" height="414" rx="20" fill="#FEFCE8" stroke="#14161F" stroke-width="3.5"/>
 
-  <!-- Left Listing (.lst) -->
-  <rect x="38" y="80" width="350" height="272" rx="10" fill="#020712" stroke="#163366"/>
-  <text x="56" y="106" class="mono" font-size="10.5" font-weight="700" fill="#60a5fa">PASS 2 BIT LISTING // bub.lst</text>
+  <path d="M 14 34 A 20 20 0 0 1 34 14 L 758 14 A 20 20 0 0 1 778 34 L 778 60 L 14 60 Z" fill="#FACC15" stroke="#14161F" stroke-width="3.2"/>
+  <text x="36" y="42" class="toon" font-size="13.8" fill="#14161F">⚙️ AMU_EMU // 32-BIT CUSTOM ISA ASSEMBLER &amp; CYCLE EMULATOR</text>
+  <rect x="586" y="24" width="176" height="26" rx="13" fill="#6EE7B7" stroke="#14161F" stroke-width="2.4"/>
+  <text x="674" y="41" text-anchor="middle" class="mono" font-size="10.2" fill="#14161F">0 DEPS · C++11 STDLIB</text>
+
+  <!-- Left Chalkboard Bit Listing (.lst) -->
+  <rect x="42" y="84" width="348" height="270" rx="16" fill="#14161F"/>
+  <rect x="37" y="79" width="348" height="270" rx="16" fill="#1E293B" stroke="#14161F" stroke-width="2.8"/>
+  <text x="55" y="106" class="mono" font-size="10.8" fill="#38BDF8">PASS 2 BIT LISTING // bub.lst</text>
   <g class="mono" font-size="11.2">
-    <text x="56" y="136" fill="#64748b">00000000</text><text x="134" y="136" fill="#93c5fd">00001400</text><text x="216" y="136" fill="#e2e8f0">ldc 20</text>
-    <text x="56" y="162" fill="#64748b">00000001</text><text x="134" y="162" fill="#93c5fd">00000005</text><text x="216" y="162" fill="#e2e8f0">stl 0</text>
-    <rect x="48" y="174" width="330" height="24" rx="4" fill="#0b214d"/>
-    <text x="56" y="190" fill="#fbbf24">00000002</text><text x="134" y="190" fill="#ffffff">FFFFFF0D</text><text x="216" y="190" fill="#fbbf24">brz loop_done</text>
-    <text x="56" y="216" fill="#64748b">00000003</text><text x="134" y="216" fill="#93c5fd">00000104</text><text x="216" y="216" fill="#e2e8f0">ldl 1</text>
-    <text x="56" y="242" fill="#64748b">00000004</text><text x="134" y="242" fill="#93c5fd">00000006</text><text x="216" y="242" fill="#e2e8f0">add</text>
-    <text x="56" y="268" fill="#64748b">00000005</text><text x="134" y="268" fill="#93c5fd">00000012</text><text x="216" y="268" fill="#34d399">HALT</text>
+    <text x="55" y="136" fill="#94A3B8">00000000</text><text x="134" y="136" fill="#BAE6FD">00001400</text><text x="216" y="136" fill="#FFFFFF">ldc 20</text>
+    <text x="55" y="162" fill="#94A3B8">00000001</text><text x="134" y="162" fill="#BAE6FD">00000005</text><text x="216" y="162" fill="#FFFFFF">stl 0</text>
+    <rect x="47" y="173" width="328" height="25" rx="6" fill="#FACC15"/>
+    <text x="55" y="190" fill="#14161F">00000002</text><text x="134" y="190" fill="#B91C1C">FFFFFF0D</text><text x="216" y="190" fill="#14161F">brz loop_done</text>
+    <text x="55" y="216" fill="#94A3B8">00000003</text><text x="134" y="216" fill="#BAE6FD">00000104</text><text x="216" y="216" fill="#FFFFFF">ldl 1</text>
+    <text x="55" y="242" fill="#94A3B8">00000004</text><text x="134" y="242" fill="#BAE6FD">00000006</text><text x="216" y="242" fill="#FFFFFF">add</text>
+    <text x="55" y="268" fill="#94A3B8">00000005</text><text x="134" y="268" fill="#BAE6FD">00000012</text><text x="216" y="268" fill="#34D399">HALT ✓</text>
   </g>
-  <text x="56" y="328" class="mono" font-size="10" fill="#34d399">✓ 0 duplicate labels · PC-relative offsets verified</text>
+  <text x="55" y="326" class="mono" font-size="10" fill="#6EE7B7">✓ 0 duplicate labels · PC-relative branches OK!</text>
 
-  <!-- Right CPU Registers & Trace -->
-  <rect x="410" y="80" width="352" height="272" rx="10" fill="#051126" stroke="#1e40af"/>
-  <text x="428" y="106" class="mono" font-size="10.5" font-weight="700" fill="#60a5fa">CPU REGISTER &amp; STACK TELEMETRY</text>
+  <!-- Right Cartoon CPU Registers & Memory -->
+  <rect x="413" y="84" width="350" height="270" rx="16" fill="#14161F"/>
+  <rect x="408" y="79" width="350" height="270" rx="16" fill="#FFFFFF" stroke="#14161F" stroke-width="2.8"/>
+  <text x="426" y="106" class="toon" font-size="12.5" fill="#2563EB">CPU REGISTERS &amp; STACK TRACE</text>
 
-  <rect x="428" y="122" width="150" height="52" rx="8" fill="#081a3c" stroke="#2563eb"/>
-  <text x="442" y="142" class="mono" font-size="10" fill="#94a3b8">REG A (ACCUM)</text>
-  <text x="442" y="162" class="mono" font-size="14" font-weight="700" fill="#ffffff">0x0000002A</text>
+  <rect x="426" y="120" width="150" height="54" rx="12" fill="#E0F2FE" stroke="#14161F" stroke-width="2.4"/>
+  <text x="440" y="140" class="mono" font-size="10" fill="#1E293B">REG A (ACCUM)</text>
+  <text x="440" y="161" class="mono" font-size="14" fill="#2563EB">0x0000002A</text>
 
-  <rect x="592" y="122" width="152" height="52" rx="8" fill="#081a3c" stroke="#2563eb"/>
-  <text x="606" y="142" class="mono" font-size="10" fill="#94a3b8">REG B (AUX)</text>
-  <text x="606" y="162" class="mono" font-size="14" font-weight="700" fill="#93c5fd">0x00000014</text>
+  <rect x="590" y="120" width="150" height="54" rx="12" fill="#FCE7F3" stroke="#14161F" stroke-width="2.4"/>
+  <text x="604" y="140" class="mono" font-size="10" fill="#1E293B">REG B (AUX)</text>
+  <text x="604" y="161" class="mono" font-size="14" fill="#DB2777">0x00000014</text>
 
-  <rect x="428" y="186" width="150" height="52" rx="8" fill="#081a3c" stroke="#3b82f6"/>
-  <text x="442" y="206" class="mono" font-size="10" fill="#94a3b8">PC (COUNTER)</text>
-  <text x="442" y="226" class="mono" font-size="14" font-weight="700" fill="#fbbf24">0x00000002</text>
+  <rect x="426" y="186" width="150" height="54" rx="12" fill="#FEF08A" stroke="#14161F" stroke-width="2.4"/>
+  <text x="440" y="206" class="mono" font-size="10" fill="#1E293B">PC (COUNTER)</text>
+  <text x="440" y="227" class="mono" font-size="14" fill="#B45309">0x00000002</text>
 
-  <rect x="592" y="186" width="152" height="52" rx="8" fill="#081a3c" stroke="#34d399"/>
-  <text x="606" y="206" class="mono" font-size="10" fill="#94a3b8">SP (STACK PTR)</text>
-  <text x="606" y="226" class="mono" font-size="14" font-weight="700" fill="#34d399">0x0000FFEC</text>
+  <rect x="590" y="186" width="150" height="54" rx="12" fill="#DCFCE7" stroke="#14161F" stroke-width="2.4"/>
+  <text x="604" y="206" class="mono" font-size="10" fill="#1E293B">SP (STACK PTR)</text>
+  <text x="604" y="227" class="mono" font-size="14" fill="#047857">0x0000FFEC</text>
 
-  <rect x="428" y="254" width="316" height="80" rx="8" fill="#020712" stroke="#163366"/>
-  <text x="442" y="276" class="mono" font-size="10" fill="#60a5fa">HEX MEMORY DUMP (-dump)</text>
-  <text x="442" y="297" class="mono" font-size="10.5" fill="#cbd5e1">0x0100: 0003 0009 000C 0015 002A 0041</text>
-  <text x="442" y="316" class="mono" font-size="10.5" fill="#34d399">sorted array invariant verified in 418 cycles</text>
+  <rect x="426" y="254" width="314" height="78" rx="12" fill="#14161F"/>
+  <text x="440" y="275" class="mono" font-size="10" fill="#FACC15">HEX MEMORY DUMP (-dump)</text>
+  <text x="440" y="295" class="mono" font-size="10.5" fill="#FFFFFF">0x0100: 0003 0009 000C 0015 002A 0041</text>
+  <text x="440" y="315" class="mono" font-size="10.2" fill="#34D399">bubble sort verified in 418 cycles!</text>
 
-  <rect x="38" y="368" width="724" height="42" rx="9" fill="#030916" stroke="#163366"/>
-  <text x="58" y="394" class="mono" font-size="11" fill="#93c5fd">21 custom 32-bit instructions · Forward label resolution · Line-level syntax &amp; branch fault checks</text>
+  <rect x="37" y="368" width="722" height="40" rx="12" fill="#14161F"/>
+  <text x="398" y="392" text-anchor="middle" class="mono" font-size="11" fill="#FACC15">21 custom 32-bit instructions · Forward label resolution · Line-level syntax &amp; branch diagnostics</text>
 </svg>

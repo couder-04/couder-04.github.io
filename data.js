@@ -53,7 +53,7 @@ window.SITE = {
   // Jayinaksha "Plate"-inspired media-forward showreel bento grid
   showreel: [
     {
-      plate: "PLATE // 01 · PHYSICAL AI",
+      plate: "PANEL // 01 · PHYSICAL AI",
       title: "DHAV-Hy · Blind 50 Hz Quadruped Gallop",
       badge: "4TH / 23 IITs",
       kpi: "8.2 m/s peak · 7.1 ms Pi 4",
@@ -63,7 +63,7 @@ window.SITE = {
       specIdx: 0
     },
     {
-      plate: "PLATE // 02 · VISION + PPO TRAFFIC",
+      plate: "PANEL // 02 · VISION + PPO TRAFFIC",
       title: "CrossFlow · PlateOCR CCT & SUMO Signal RL",
       badge: "-11.8% FUEL",
       kpi: "92.7% char · 72.7% plate exact",
@@ -73,27 +73,27 @@ window.SITE = {
       specIdx: 2
     },
     {
-      plate: "PLATE // 03 · AGENTIC A2A SYSTEMS",
+      plate: "PANEL // 03 · AGENTIC A2A SYSTEMS",
       title: "UNIHELP · 7-Service Campus Agent Mesh",
       badge: "2ND PRIZE · TECHQUEST '26",
       kpi: "$4/day @ 3,000 users · -60–80% cost",
       summary: "Unified Agent-to-Agent hierarchy (Student–Faculty–Admin) handling ~45,000 req/day with semantic prompt/data caching.",
-      media: "assets/plate-unihelp.svg",
+      media: "assets/plate-unihelp.svg?v=10",
       wide: false,
       specIdx: 3
     },
     {
-      plate: "PLATE // 04 · AI DEV TOOLS",
+      plate: "PANEL // 04 · AI DEV TOOLS",
       title: "RepoRelic · VS Code Knowledge Graph",
       badge: "VS CODE + OPEN VSX",
       kpi: "TS Extension + Python AST Engine",
       summary: "Static code analyzer, interactive dependency/knowledge graphs, autonomous test synthesis & failure diagnostics.",
-      media: "assets/plate-reporelic.svg",
+      media: "assets/plate-reporelic.svg?v=10",
       wide: false,
       specIdx: 4
     },
     {
-      plate: "PLATE // 05 · C++17 ML SYSTEMS",
+      plate: "PANEL // 05 · C++17 ML SYSTEMS",
       title: "CortexCPP v1 · From NumPy to Pointers",
       badge: "V1 RELEASED",
       kpi: "0 Deps · 6 Optimizers · 13 Metrics",
@@ -103,7 +103,7 @@ window.SITE = {
       specIdx: 1
     },
     {
-      plate: "PLATE // 06 · URBAN GIS WALL",
+      plate: "PANEL // 06 · URBAN GIS WALL",
       title: "CrossSight · Multi-Camera ANPR Control Room",
       badge: "LIVE VERCEL APP",
       kpi: "PostGIS Trajectories + ClickHouse",
@@ -503,7 +503,7 @@ window.SITE = {
       tags: ["Agentic AI", "A2A Protocol", "RBAC", "Prompt Caching", "SQL", "Python"],
       blurb: "Agent-first campus operations platform built around a unified Agent-to-Agent (A2A) interface orchestrating seven core services — Bus, Mess, Attendance, Timetable, Complaints, Notices, and Room Booking. Enforces a Student–Faculty–Admin agent hierarchy with role-based permissions, plugs directly into external coding agents, and cuts latency & LLM costs by 60–80% via layered prompt/data caching ($4/day for 3,000 users & ~45,000 requests/day).",
       code: `# Unified A2A Router -> Student | Faculty | Admin RBAC -> 7 Campus Micro-Agents\n# Semantic + Data Cache: -60..80% latency & token cost -> ~$4/day @ 45,000 req/day`,
-      media: "assets/plate-unihelp.svg",
+      media: "assets/plate-unihelp.svg?v=10",
       mediaCaption: "Unified A2A hierarchy across 7 campus services · $4/day estimated ops at 3,000 users",
       links: [
         { label: "GitHub ↗", url: "https://github.com/couder-04/UNIHELP" }
@@ -544,7 +544,7 @@ window.SITE = {
       tags: ["TypeScript", "Python AST", "VS Code Ext", "Knowledge Graphs", "Auto-Testing", "LLMs"],
       blurb: "AI-powered VS Code extension (YAP.reporelic) co-developed with Ayaan Mustafa, pairing a TypeScript extension frontend with a Python static-intelligence engine. Builds interactive dependency and knowledge graphs, autonomously generates and executes unit tests, diagnoses runtime failures, and produces AI architectural risk insights — live on VS Code Marketplace and Open VSX.",
       code: `code --install-extension YAP.reporelic\n# AST Static Scan -> Dependency & Knowledge Graph -> Auto Pytest Synth + Failure RCA`,
-      media: "assets/plate-reporelic.svg",
+      media: "assets/plate-reporelic.svg?v=10",
       mediaCaption: "Published on VS Code Marketplace & Open VSX (Cursor, Windsurf, VSCodium compatible)",
       links: [
         { label: "Open VSX ↗", url: "https://open-vsx.org/extension/YAP/reporelic" },
@@ -584,7 +584,7 @@ window.SITE = {
       tags: ["Python", "GUI + CLI", "Logisim Evolution", "GitHub Sync", "Claude AI", "Cross-Platform"],
       blurb: "Full GUI and CLI suite for Logisim and Logisim Evolution across Windows, macOS, and Linux. Versions individual subcircuits inside monolithic .circ XML files so you can lock or restore a single circuit without mutating the rest of the file — complete with automatic GitHub synchronization, safe circuit import/merging, and AI-assisted circuit generation via Claude prompts.",
       code: `circuit-vault restore alu.circ --circuit 16bit_CLA --rev v4  # sibling XML untouched\ncircuit-vault synth "4-bit synchronous up-counter with enable" --claude`,
-      media: "assets/plate-circuit-vault.svg",
+      media: "assets/plate-circuit-vault.svg?v=10",
       mediaCaption: "Surgical single-circuit restore, automatic GitHub sync & Claude prompt-to-circuit generation",
       links: [
         { label: "GitHub ↗", url: "https://github.com/couder-04/circuit-vault" }
@@ -623,7 +623,7 @@ window.SITE = {
       tags: ["PyTorch", "ViT-Base/16", "EfficientNet-B0", "ResNet-34", "Custom 1M CNN", "FLOPs"],
       blurb: "Controlled PyTorch benchmark on 25,000 cat & dog images pitting six distinct paradigms against identical splits: Logistic Regression and SVM implemented directly in PyTorch, a custom 1M-parameter CNN, ResNet-34, EfficientNet-B0, and ViT-Base/Patch16-224 — measuring accuracy, precision, recall, F1, training time, inference latency, parameter count, FLOPs, and confusion matrices.",
       code: `python bench.py --dataset dogs_vs_cats_25k --models logreg svm cnn1m resnet34 effnet_b0 vit_b16\n# Evaluates: Acc | Prec | Rec | F1 | Train s | Latency ms | Params | FLOPs | Confusion Matrix`,
-      media: "assets/plate-visionbench.svg",
+      media: "assets/plate-visionbench.svg?v=10",
       mediaCaption: "Explore the live interactive 6-architecture metric comparator below in Section 04",
       links: [
         { label: "GitHub ↗", url: "https://github.com/couder-04/VisionBench" },
@@ -661,7 +661,7 @@ window.SITE = {
       tags: ["VLMs", "Scene Graphs", "Multimodal Eval", "Python"],
       blurb: "Generates visual questions whose ground-truth answers are mathematically and pixel-wise proven before any model sees the image. An independent scene-graph checker and pixel measurement verify every template, while a blind no-image control exposes language-prior guessing.",
       code: `# ground-truth scene graph -> dual pixel + graph checker -> VLM + blind control\nbash scripts/demo.sh   # reproducible offline evaluation harness`,
-      media: "assets/plate-truthvis.svg",
+      media: "assets/plate-truthvis.svg?v=10",
       mediaCaption: "Isolates true visual grounding by subtracting image-ablated blind language-prior accuracy",
       links: [
         { label: "GitHub ↗", url: "https://github.com/couder-04/truthvis" }
@@ -698,7 +698,7 @@ window.SITE = {
       tags: ["C++11", "Assembler", "Cycle Emulator", "Custom 32-Bit ISA"],
       blurb: "Dependency-free C++11 toolchain implementing a 21-instruction custom processor. Resolves forward labels and PC-relative branches into .o binaries and .lst bit listings, then executes with per-cycle register traces, memory dumps, and fault diagnostics.",
       code: `./asm bub.asm             # -> bub.o (binary) + bub.lst (32-bit listing)\n./emu -trace -dump bub.o  # per-instruction trace, register state & dump`,
-      media: "assets/plate-amu-emu.svg",
+      media: "assets/plate-amu-emu.svg?v=10",
       mediaCaption: "Zero-dependency two-pass assembler + cycle-by-cycle register (A, B, PC, SP) & memory trace",
       links: [
         { label: "GitHub ↗", url: "https://github.com/couder-04/AMU_EMU" }
@@ -732,7 +732,7 @@ window.SITE = {
       cat: "ml",
       tags: ["PyTorch", "Multi-Task DL", "Biometrics", "Explainable AI"],
       blurb: "Jointly trains trust estimation, anomaly/risk scoring, behavioral biometrics, and policy-aware step-up authentication heads with human-readable decision attribution.",
-      media: "assets/plate-neuralauth.svg",
+      media: "assets/plate-neuralauth.svg?v=10",
       mediaCaption: "Shared representation trunk driving 4 specialized risk/biometric heads + per-event XAI",
       links: [
         { label: "GitHub ↗", url: "https://github.com/couder-04/NeuralAuth" }

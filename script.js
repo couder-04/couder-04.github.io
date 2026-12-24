@@ -1,6 +1,6 @@
 /* ============================================================
-   script.js: renders everything from data.js + powers 3 live HUD engines,
-   Plate Showreel, Experience Timeline, VisionBench Arena & 5-Theme Studio
+   script.js: renders everything from data.js + powers 3 live Cartoon HUD engines,
+   Comic Panel Showreel, Quest Timeline, VisionBench Arena & 6-Palette Toon Studio
    ============================================================ */
 (() => {
   const S = window.SITE;
@@ -27,35 +27,43 @@
     el.innerHTML = html;
     el.classList.add('show');
     clearTimeout(toastTimer);
-    toastTimer = setTimeout(() => el.classList.remove('show'), 2500);
+    toastTimer = setTimeout(() => el.classList.remove('show'), 2600);
   };
 
-  /* ---------------- 6-theme studio (incl. Solid Navy & Black + Crimson Red & Black) ---------------- */
+  /* ---------------- 6-palette cartoon studio ---------------- */
   const THEMES = [
-    { id: 'navy', name: 'Solid Dark Blue & Black', meta: '#030b1a' },
-    { id: 'crimson', name: 'Crimson Red & Black', meta: '#0c0204' },
-    { id: 'obsidian', name: 'Obsidian Emerald', meta: '#070a0f' },
-    { id: 'cobalt', name: 'Midnight Cobalt', meta: '#060814' },
-    { id: 'ember', name: 'Carbon Ember', meta: '#09090c' },
-    { id: 'light', name: 'Editorial Daylight', meta: '#f6f8fa' }
+    { id: 'toon', name: 'Sunday Toon Paper', meta: '#fffdf5' },
+    { id: 'arcade', name: 'Arcade Night Toon', meta: '#0f1324' },
+    { id: 'kurz', name: 'Cosmic Kurzgesagt', meta: '#171230' },
+    { id: 'manga', name: 'Action Manga Ink', meta: '#f8fafc' },
+    { id: 'matcha', name: 'Mint & Tangerine Toon', meta: '#f2fbf6' },
+    { id: 'blueprint', name: 'Cartoon Blueprint', meta: '#0c2545' }
   ];
   let themeCache = null;
   const readThemeTokens = () => {
     const cs = getComputedStyle(root);
     const get = k => cs.getPropertyValue(k).trim();
+    const id = root.dataset.theme || 'toon';
+    const isLight = ['toon', 'manga', 'matcha'].includes(id);
     themeCache = {
-      acc: get('--accent') || '#3b82f6',
-      accRgb: get('--accent-rgb') || '59, 130, 246',
-      acc2: get('--accent2') || '#60a5fa',
-      acc2Rgb: get('--accent2-rgb') || '96, 165, 250',
-      gold: get('--gold') || '#fbbf24',
-      goldRgb: get('--gold-rgb') || '251, 191, 36',
-      txt: get('--text') || '#f8fafc',
-      txt2: get('--text2') || '#abc1e4',
-      txt3: get('--text3') || '#5d7ba8',
-      brd: get('--border') || '#112852',
-      bg2: get('--bg2') || '#051126',
-      isLight: root.dataset.theme === 'light'
+      acc: get('--accent') || '#2563eb',
+      accRgb: get('--accent-rgb') || '37, 99, 235',
+      acc2: get('--accent2') || '#ff6b4a',
+      acc2Rgb: get('--accent2-rgb') || '255, 107, 74',
+      sticker: get('--sticker') || '#facc15',
+      stickerRgb: get('--sticker-rgb') || '250, 204, 21',
+      mint: get('--mint') || '#34d399',
+      gold: get('--gold') || '#ea580c',
+      goldRgb: get('--gold-rgb') || '234, 88, 12',
+      ink: isLight ? (get('--outline') || '#14161f') : '#0b0f1d',
+      rim: get('--outline') || '#14161f',
+      shadow: get('--shadow') || '#14161f',
+      txt: get('--text') || '#14161f',
+      txt2: get('--text2') || '#334155',
+      txt3: get('--text3') || '#64748b',
+      brd: get('--border') || '#14161f',
+      bg2: get('--bg2') || '#ffffff',
+      isLight
     };
     return themeCache;
   };
@@ -71,9 +79,9 @@
   const applyTheme = (id, announce = true) => {
     const info = THEMES.find(t => t.id === id) || THEMES[0];
     root.dataset.theme = info.id;
-    localStorage.setItem('pt_theme_v7', info.id);
+    localStorage.setItem('pt_theme_toon_v1', info.id);
     syncThemeUI(info.id);
-    if (announce) showToast(`Theme · <b>${esc(info.name)}</b>`);
+    if (announce) showToast(`🎨 Palette · <b>${esc(info.name)}</b>`);
   };
 
   const cycleTheme = () => {
@@ -82,7 +90,7 @@
     applyTheme(next.id, true);
   };
 
-  syncThemeUI(root.dataset.theme || 'navy');
+  syncThemeUI(root.dataset.theme || 'toon');
   $('#theme')?.addEventListener('click', cycleTheme);
   $$('[data-set-theme]').forEach(btn => {
     btn.addEventListener('click', () => applyTheme(btn.dataset.setTheme, true));
@@ -104,7 +112,7 @@
     ch.addEventListener('click', () => {
       ch.classList.toggle('poked');
       if ($$('.name .ch.poked').length === (P.first.length + P.last.length)) {
-        showToast('All letters activated · try <b>↑ ↑ ↓ ↓</b> next');
+        showToast('🎉 All letters booped! Try <b>↑ ↑ ↓ ↓</b> next!');
       }
     });
   });
@@ -118,7 +126,7 @@
   $('#highlights').innerHTML = S.highlights.map(h => `<li>${h}</li>`).join('');
   $('#year').textContent = new Date().getFullYear();
 
-  /* cycling "I build ___" line */
+  /* cycling "I build ___" sticker line */
   const cycleEl = $('#build-cycle');
   if (cycleEl && Array.isArray(P.builds) && P.builds.length > 1 && !reduced) {
     let bi = 0;
@@ -128,7 +136,7 @@
         bi = (bi + 1) % P.builds.length;
         cycleEl.textContent = P.builds[bi];
         cycleEl.classList.remove('swap');
-      }, 300);
+      }, 280);
     }, 2800);
   }
 
@@ -149,7 +157,7 @@
   const copyEmail = (prevent = false, ev = null) => {
     if (prevent && ev) ev.preventDefault();
     navigator.clipboard?.writeText(P.email);
-    showToast(`Copied <b>${esc(P.email)}</b> to clipboard`);
+    showToast(`⚡ Zapped <b>${esc(P.email)}</b> to clipboard!`);
   };
   const em = $('#email-link');
   em.textContent = P.email;
@@ -157,18 +165,18 @@
   em.addEventListener('click', () => copyEmail(false));
   $('#copy-orb')?.addEventListener('click', ev => copyEmail(true, ev));
 
-  /* ---------------- bold alternating marquee ---------------- */
+  /* ---------------- bold comic ticker marquee ---------------- */
   const mWords = S.marquee || ['SIM-TO-REAL RL', 'DEEP LEARNING', 'SYSTEMS'];
   const mSeq = [...mWords, ...mWords];
   $('#marquee').innerHTML = mSeq.map((w, i) =>
     `<span class="${i % 2 ? 'm-out' : 'm-fill'}">${esc(w)}</span><i class="m-dot"></i>`
   ).join('');
 
-  /* ---------------- 01 / Jayinaksha Plate Showreel Bento ---------------- */
+  /* ---------------- 01 / Comic Panel Showreel Bento ---------------- */
   const reelGrid = $('#showreel-grid');
   if (reelGrid && Array.isArray(S.showreel)) {
     reelGrid.innerHTML = S.showreel.map(r => `
-      <article class="reel-card plate-box ${r.wide ? 'wide' : ''} reveal" data-spec="${r.specIdx}" data-cursor="PLATE ↗" tabindex="0" role="button" aria-label="Inspect ${esc(r.title)} architecture">
+      <article class="reel-card plate-box ${r.wide ? 'wide' : ''} reveal" data-spec="${r.specIdx}" data-cursor="ZOOM! ↗" tabindex="0" role="button" aria-label="Inspect ${esc(r.title)} architecture">
         ${cornersHTML}
         <div class="reel-head mono">
           <span class="reel-plate">${esc(r.plate)}</span>
@@ -177,7 +185,7 @@
         <div class="reel-stage">
           <img src="${esc(r.media)}" alt="${esc(r.title)}" loading="lazy" />
           <span class="reel-kpi mono">${esc(r.kpi)}</span>
-          <span class="reel-open mono">SPECS ↗</span>
+          <span class="reel-open mono">SPECS! ↗</span>
         </div>
         <div class="reel-body">
           <h3>${esc(r.title)}</h3>
@@ -197,7 +205,7 @@
     });
   }
 
-  /* ---------------- 02 / about + metrics + honors ---------------- */
+  /* ---------------- 02 / about + metrics + trophies ---------------- */
   if (P.aboutStatement) $('#about-statement').innerHTML = P.aboutStatement;
   if (Array.isArray(S.metrics)) {
     $('#metrics-grid').innerHTML = S.metrics.map(m => `
@@ -208,20 +216,20 @@
   }
   if (Array.isArray(S.honors) && $('#honors-grid')) {
     $('#honors-grid').innerHTML = S.honors.map(h => `
-      <a class="honor-card plate-box" href="${esc(h.target || '#work')}">
+      <a class="honor-card plate-box" href="${esc(h.target || '#work')}" data-cursor="PEEK! ↗">
         ${cornersHTML}
-        <span class="honor-tag">${esc(h.tag)}</span>
+        <span class="honor-tag">★ ${esc(h.tag)}</span>
         <h3>${esc(h.title)}</h3>
         <p>${esc(h.detail)}</p>
       </a>`).join('');
   }
 
-  /* ---------------- 03 / experience, leadership & community pulse ---------------- */
+  /* ---------------- 03 / quest log, leadership & community pulse ---------------- */
   const expTimeline = $('#exp-timeline');
   const expFilters = $('#exp-filters');
   if (expTimeline && Array.isArray(S.experience)) {
     const expCats = ['all', ...new Set(S.experience.map(e => e.cat))];
-    const catNames = { all: 'all roles', industry: 'industry & robotics', research: 'ai & research', leadership: 'campus leadership' };
+    const catNames = { all: 'all quests', industry: 'industry & robotics', research: 'ai & research', leadership: 'campus leadership' };
     if (expFilters) {
       expFilters.innerHTML = expCats.map((c, i) => {
         const n = c === 'all' ? S.experience.length : S.experience.filter(x => x.cat === c).length;
@@ -280,7 +288,7 @@
   if (railEl) {
     railEl.innerHTML = S.featured.map((p, i) => {
       const id = `work-${String(i + 1).padStart(2, '0')}`;
-      return `<a href="#${id}"><b>${String(i + 1).padStart(2, '0')}</b>${esc(p.title)}</a>`;
+      return `<a href="#${id}"><b>#${String(i + 1).padStart(2, '0')}</b>${esc(p.title)}</a>`;
     }).join('');
   }
 
@@ -311,13 +319,13 @@
       <div class="work-grid">
         <div class="work-body">
           <div class="work-top">
-            <span class="work-num">${idxStr}</span>
+            <span class="work-num">#${idxStr}</span>
             <span class="work-eyebrow">${esc(p.eyebrow || p.cat)} · ${esc(p.year)}</span>
             ${p.award ? `<span class="badge award">★ ${esc(p.award)}</span>` : ''}
             <span class="badge ${p.status === 'active' ? 'active' : ''}">${esc(p.status)}</span>
             <span class="badge stars" hidden></span>
           </div>
-          <a class="work-title-link" href="${gh(p.repo)}" target="_blank" rel="noopener" data-cursor="REPO ↗">
+          <a class="work-title-link" href="${gh(p.repo)}" target="_blank" rel="noopener" data-cursor="REPO! ↗">
             <h3>${esc(p.title)} <span class="go">↗</span></h3>
           </a>
           ${p.subtitle ? `<p class="work-sub">${esc(p.subtitle)}</p>` : ''}
@@ -339,7 +347,7 @@
           </div>
         </div>
         ${p.media ? `
-          <figure class="work-media" data-spec="${i}" data-cursor="SPECS">
+          <figure class="work-media" data-spec="${i}" data-cursor="SPECS!">
             <img src="${esc(p.media)}" alt="${esc(p.title)} preview" loading="lazy" />
             ${p.mediaCaption ? `<figcaption>${esc(p.mediaCaption)}</figcaption>` : ''}
           </figure>` : ''}
@@ -352,8 +360,8 @@
     if (copyBtn) {
       navigator.clipboard?.writeText(copyBtn.dataset.copy);
       const prev = copyBtn.textContent;
-      copyBtn.textContent = 'Copied ✓';
-      showToast('Copied snippet to clipboard');
+      copyBtn.textContent = 'Copied!';
+      showToast('📋 Zapped snippet to clipboard!');
       setTimeout(() => { copyBtn.textContent = prev; }, 1400);
       return;
     }
@@ -370,7 +378,7 @@
     const p = S.featured[curSpecIdx];
     const sp = p.specs || {};
     const num = String(curSpecIdx + 1).padStart(2, '0');
-    $('#spec-eyebrow').textContent = `${num} // ${p.eyebrow || p.cat} · ${p.year}${p.award ? ' · ★ ' + p.award : ''}`;
+    $('#spec-eyebrow').textContent = `PANEL #${num} // ${p.eyebrow || p.cat} · ${p.year}${p.award ? ' · ★ ' + p.award : ''}`;
     $('#spec-title').textContent = p.title;
     $('#spec-sub').textContent = p.subtitle || '';
     $('#spec-summary').textContent = sp.summary || p.blurb;
@@ -426,14 +434,14 @@
       $('#bench-rows').innerHTML = VB.models.map(mod => {
         const val = mod[curMetric];
         const isBest = val === bestVal;
-        const pct = Math.max(4, Math.min(100, (val / mInfo.max) * 100));
+        const pct = Math.max(5, Math.min(100, (val / mInfo.max) * 100));
         const formatted = curMetric === 'f1'
           ? val.toFixed(3)
           : `${val}${mInfo.unit ? ' ' + mInfo.unit : ''}`;
         return `
           <div class="bench-row ${isBest ? 'best' : ''}">
             <div class="bench-model">
-              <b>${esc(mod.name)} ${isBest ? '★' : ''}</b>
+              <b>${esc(mod.name)} ${isBest ? '👑' : ''}</b>
               <small>${esc(mod.family)}</small>
             </div>
             <div class="bench-bar-wrap">
@@ -478,7 +486,7 @@
     });
 
     $('#lab-grid').innerHTML = visible.map(p => `
-      <a class="card reveal in" data-cat="${esc(p.cat)}" data-repo="${esc(p.repo)}" data-cursor="CODE ↗" href="${gh(p.repo)}" target="_blank" rel="noopener">
+      <a class="card reveal in" data-cat="${esc(p.cat)}" data-repo="${esc(p.repo)}" data-cursor="CODE! ↗" href="${gh(p.repo)}" target="_blank" rel="noopener">
         <div class="top"><span>${esc(p.cat)}</span><span class="st">${p._stars ? `★ ${p._stars}` : ''}</span><span>↗</span></div>
         <h4>${esc(p.title)}</h4>
         <p>${esc(p.blurb)}</p>
@@ -516,8 +524,8 @@
   });
   renderLab();
 
-  /* ---------------- 06 / connected interactive stack ---------------- */
-  const defaultHint = "Hover or tap any technology below to inspect how I've applied it in production builds — and jump straight to the repo.";
+  /* ---------------- 06 / connected cartoon toolbelt ---------------- */
+  const defaultHint = "Hover or tap any gadget below to see where I used it in real builds — and teleport straight to the repo!";
   const inspectorEl = $('#stack-inspector');
   const hintEl = $('#stack-hint');
   const projChipsEl = $('#stack-projects');
@@ -615,7 +623,7 @@
     });
   });
 
-  /* ---------------- typed prompt ---------------- */
+  /* ---------------- typed terminal bubble ---------------- */
   const cmds = [
     'python run_policy.py --policy final.pt --cmd_vx 8.0',
     'clang++ -std=c++17 -O3 cortexcpp_v1.cpp',
@@ -635,7 +643,7 @@
   })();
 
   /* ============================================================
-     TRI-ENGINE HERO HUD CONTROLLER (`quad` ⇄ `mlp` ⇄ `a2a`)
+     TRI-ENGINE CARTOON HUD CONTROLLER (`quad` ⇄ `mlp` ⇄ `a2a`)
      ============================================================ */
   const HUD_MODES = ['quad', 'mlp', 'a2a'];
   let activeHud = 'quad';
@@ -663,9 +671,9 @@
     syncHudHeader();
     if (announce) {
       const names = {
-        quad: 'HUD · <b>DHAV-Hy 50 Hz Blind Locomotion Sim</b>',
-        mlp: 'HUD · <b>CortexCPP Live MLP Backprop Trainer</b>',
-        a2a: 'HUD · <b>UNIHELP 7-Service A2A Agent Mesh Sim</b>'
+        quad: '🐾 Toon Sim · <b>DHAV-Hy 50 Hz Blind Quadruped</b>',
+        mlp: '🧠 Toon Sim · <b>CortexCPP Live MLP Backprop</b>',
+        a2a: '⚡ Toon Sim · <b>UNIHELP 7-Service A2A Mesh</b>'
       };
       showToast(names[activeHud]);
     }
@@ -681,15 +689,15 @@
   });
   dsBtn?.addEventListener('click', () => onHudDatasetClick());
 
-  /* ---------------- ENGINE 1: DHAV-Hy 50 Hz WHEELED QUADRUPED SIM ---------------- */
+  /* ---------------- ENGINE 1: CEL-SHADED CARTOON DHAV-Hy 50 Hz QUADRUPED SIM ---------------- */
   const quadApi = (() => {
     if (!quadCanvas) return { sync: () => {}, nextScenario: () => {} };
     const ctx = quadCanvas.getContext('2d');
     const SCENARIOS = [
-      { id: 'sprint', label: 'sprint ↻', title: '100M FLAT DASH', defaultVx: 7.6 },
-      { id: 'stairs', label: 'stairs ↻', title: 'STAIR CLIMB (BLIND)', defaultVx: 2.8 },
-      { id: 'rough', label: 'rough ↻', title: 'ROUGH TERRAIN', defaultVx: 4.8 },
-      { id: 'payload', label: 'payload ↻', title: '+10 KG CoM PAYLOAD', defaultVx: 5.1 }
+      { id: 'sprint', label: 'sprint ↻', title: '100M TOON DASH!', defaultVx: 7.6 },
+      { id: 'stairs', label: 'stairs ↻', title: 'BLIND STAIR CLIMB!', defaultVx: 2.8 },
+      { id: 'rough', label: 'rough ↻', title: 'BUMPY HILLS!', defaultVx: 4.8 },
+      { id: 'payload', label: 'payload ↻', title: '+10 KG CRATE HAUL!', defaultVx: 5.1 }
     ];
     let scIdx = 0;
     let cmdVx = 7.6;
@@ -698,6 +706,7 @@
     let phase = 0;
     let wheelAngle = 0;
     let pushImpulse = 0;
+    let powTimer = 0;
     let pitch = 0, pitchVel = 0;
     let weights = { ROLL: 0, CLIMB: 0, MID: 0.08, HIGH: 0.92 };
     const pitchHist = Array(44).fill(0);
@@ -735,11 +744,39 @@
       return { kx: hx + Math.cos(th) * l1, ky: hy + Math.sin(th) * l1 };
     };
 
+    const drawComicBurst = (cx, cy, label, T) => {
+      ctx.save();
+      ctx.translate(cx, cy);
+      ctx.rotate(-0.12);
+      ctx.beginPath();
+      const spikes = 12;
+      for (let i = 0; i < spikes * 2; i++) {
+        const r = i % 2 === 0 ? 34 : 21;
+        const ang = (i * Math.PI) / spikes;
+        const px = Math.cos(ang) * r * 1.38;
+        const py = Math.sin(ang) * r * 0.82;
+        if (i === 0) ctx.moveTo(px, py);
+        else ctx.lineTo(px, py);
+      }
+      ctx.closePath();
+      ctx.fillStyle = T.sticker;
+      ctx.strokeStyle = '#14161f';
+      ctx.lineWidth = 2.6;
+      ctx.fill();
+      ctx.stroke();
+      ctx.fillStyle = '#14161f';
+      ctx.font = '800 11.5px "Fredoka", sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillText(label, 0, 4);
+      ctx.restore();
+    };
+
     const updateTargets = dt => {
       const sc = SCENARIOS[scIdx].id;
       actualVx += (cmdVx - actualVx) * Math.min(1, dt * 3.4);
       worldX += actualVx * dt;
       wheelAngle += (actualVx / 0.18) * dt;
+      if (powTimer > 0) powTimer = Math.max(0, powTimer - dt);
 
       let tR = 0, tC = 0, tM = 0, tH = 0;
       if (sc === 'stairs') {
@@ -790,10 +827,10 @@
       if (expOut) expOut.textContent = dom;
       if (msOut) msOut.textContent = `${(6.9 + 0.35 * Math.sin(worldX * 1.7)).toFixed(1)} ms`;
       const cbfActive = (weights.HIGH > 0.45 || Math.abs(pitch) > 0.16);
-      if (cbfOut) cbfOut.textContent = Math.abs(pushImpulse) > 1.5 ? 'PUSH!' : (cbfActive ? 'GUARD' : 'SAFE');
+      if (cbfOut) cbfOut.textContent = powTimer > 0.25 ? 'POW!' : (cbfActive ? 'GUARD' : 'SAFE');
       if (activeHud === 'quad' && phaseEl) {
         phaseEl.textContent = `${dom} · ${actualVx.toFixed(1)}m/s`;
-        phaseEl.classList.toggle('bwd', Math.abs(pushImpulse) > 1.5);
+        phaseEl.classList.toggle('bwd', powTimer > 0.25);
       }
     };
 
@@ -806,6 +843,7 @@
       if (quadCanvas.width !== cw || quadCanvas.height !== ch) { quadCanvas.width = cw; quadCanvas.height = ch; }
 
       const T = themeCache || readThemeTokens();
+      const ink = '#14161f';
       ctx.save();
       ctx.scale(dpr, dpr);
       const w = rect.width, h = rect.height;
@@ -813,23 +851,50 @@
 
       const scale = Math.min(w / 6.2, h / 3.4);
       const baseGroundY = h * 0.77;
-      const robotScreenX = w * 0.44;
+      const robotScreenX = w * 0.45;
       const screenToWorldX = sx => worldX + (sx - robotScreenX) / scale;
       const worldToScreenY = wy => baseGroundY - wy * scale;
 
-      if (actualVx > 4.2 && !reduced) {
-        ctx.strokeStyle = `rgba(${T.accRgb}, ${Math.min(0.24, (actualVx - 4.0) * 0.045)})`;
-        ctx.lineWidth = 1;
-        for (let i = 0; i < 6; i++) {
-          const ly = 56 + i * ((baseGroundY - 82) / 5);
-          const lx = ((w - ((worldX * 95 + i * 137) % (w + 90))) - 45);
+      // Fluffy cartoon clouds in background
+      const drawCloud = (cx, cy, s) => {
+        ctx.save();
+        ctx.translate(cx, cy);
+        ctx.scale(s, s);
+        ctx.fillStyle = T.isLight ? '#ffffff' : 'rgba(255,255,255,0.14)';
+        ctx.strokeStyle = T.isLight ? ink : T.rim;
+        ctx.lineWidth = 2.2;
+        ctx.beginPath();
+        ctx.arc(0, 0, 14, Math.PI * 0.5, Math.PI * 1.5);
+        ctx.arc(14, -8, 16, Math.PI * 1.0, Math.PI * 1.88);
+        ctx.arc(31, -2, 13, Math.PI * 1.3, Math.PI * 0.5);
+        ctx.closePath();
+        ctx.fill();
+        ctx.stroke();
+        ctx.restore();
+      };
+      const cloudOffset1 = ((w + 140) - ((worldX * 18) % (w + 140))) - 70;
+      const cloudOffset2 = ((w + 140) - ((worldX * 11 + 230) % (w + 140))) - 70;
+      drawCloud(cloudOffset1, 56, 0.85);
+      drawCloud(cloudOffset2, 86, 0.68);
+
+      // Bold Comic Speed Lines
+      if (actualVx > 3.8 && !reduced) {
+        ctx.strokeStyle = T.isLight ? ink : T.acc;
+        ctx.globalAlpha = Math.min(0.45, (actualVx - 3.5) * 0.08);
+        ctx.lineWidth = 2.2;
+        ctx.lineCap = 'round';
+        for (let i = 0; i < 5; i++) {
+          const ly = 66 + i * ((baseGroundY - 94) / 4);
+          const lx = ((w - ((worldX * 105 + i * 147) % (w + 100))) - 50);
           ctx.beginPath();
           ctx.moveTo(lx, ly);
-          ctx.lineTo(lx + 24 + actualVx * 4, ly);
+          ctx.lineTo(lx + 24 + actualVx * 4.5, ly);
           ctx.stroke();
         }
+        ctx.globalAlpha = 1;
       }
 
+      // Cel-Shaded Cartoon Ground Turf
       ctx.beginPath();
       for (let sx = 0; sx <= w; sx += 4) {
         const wx = screenToWorldX(sx);
@@ -837,48 +902,73 @@
         if (sx === 0) ctx.moveTo(sx, sy);
         else ctx.lineTo(sx, sy);
       }
-      ctx.strokeStyle = `rgba(${T.accRgb}, 0.75)`;
-      ctx.lineWidth = 2;
-      ctx.stroke();
-
       ctx.lineTo(w, h);
       ctx.lineTo(0, h);
       ctx.closePath();
-      const grad = ctx.createLinearGradient(0, baseGroundY - 30, 0, h);
-      grad.addColorStop(0, `rgba(${T.accRgb}, 0.16)`);
-      grad.addColorStop(1, `rgba(${T.accRgb}, 0.02)`);
-      ctx.fillStyle = grad;
+      ctx.fillStyle = T.isLight ? '#86efac' : 'rgba(52, 211, 153, 0.24)';
       ctx.fill();
 
-      ctx.font = '9.5px "JetBrains Mono", monospace';
-      ctx.fillStyle = T.txt3;
+      // Top Ink Stroke along Terrain
+      ctx.beginPath();
+      for (let sx = 0; sx <= w; sx += 4) {
+        const wx = screenToWorldX(sx);
+        const sy = worldToScreenY(terrainH(wx));
+        if (sx === 0) ctx.moveTo(sx, sy);
+        else ctx.lineTo(sx, sy);
+      }
+      ctx.strokeStyle = T.isLight ? ink : T.mint;
+      ctx.lineWidth = 3.2;
+      ctx.stroke();
+
+      // Distance Marker Signposts
+      ctx.font = '800 9.5px "JetBrains Mono", monospace';
       ctx.textAlign = 'center';
       const firstTick = Math.floor(screenToWorldX(0) / 2) * 2;
       const lastTick = Math.ceil(screenToWorldX(w) / 2) * 2;
       for (let m = firstTick; m <= lastTick; m += 2) {
         const sx = robotScreenX + (m - worldX) * scale;
         const sy = worldToScreenY(terrainH(m));
-        ctx.strokeStyle = T.brd;
-        ctx.lineWidth = 1;
+        ctx.strokeStyle = T.isLight ? ink : T.rim;
+        ctx.lineWidth = 2;
         ctx.beginPath(); ctx.moveTo(sx, sy); ctx.lineTo(sx, sy + 7); ctx.stroke();
-        if (m % 10 === 0) ctx.fillText(`${((m % 100) + 100) % 100}m`, sx, sy + 18);
+        if (m % 10 === 0) {
+          ctx.fillStyle = T.isLight ? ink : T.txt;
+          ctx.fillText(`${((m % 100) + 100) % 100}m`, sx, sy + 19);
+        }
       }
 
       const groundUnder = 0.5 * (terrainH(worldX - 0.28) + terrainH(worldX + 0.28));
-      const gaitLift = (weights.MID * 0.035 + weights.HIGH * 0.068) * Math.abs(Math.sin(phase));
+      const gaitLift = (weights.MID * 0.038 + weights.HIGH * 0.074) * Math.abs(Math.sin(phase));
       const crouch = SCENARIOS[scIdx].id === 'payload' ? -0.025 : 0;
       const bodyWorldY = groundUnder + 0.43 + gaitLift + crouch;
       const bx = robotScreenX;
       const by = worldToScreenY(bodyWorldY);
 
-      const bodyHalfL = 0.31 * scale;
-      const bodyH = 0.13 * scale;
-      const l1 = 0.23 * scale, l2 = 0.23 * scale, wheelR = 0.086 * scale;
+      const bodyHalfL = 0.32 * scale;
+      const bodyH = 0.16 * scale;
+      const l1 = 0.23 * scale, l2 = 0.23 * scale, wheelR = 0.095 * scale;
+
+      // Cartoon Dust Puffs Behind Rear Wheel!
+      if (actualVx > 3.2 && !reduced) {
+        for (let p = 0; p < 3; p++) {
+          const prog = ((phase * 0.35 + p * 0.33) % 1);
+          const px = bx - bodyHalfL - 12 - prog * (28 + actualVx * 4);
+          const py = worldToScreenY(terrainH(worldX - 0.4)) - 7 - Math.sin(prog * Math.PI) * 11;
+          const pr = (1 - prog * 0.55) * (6 + actualVx * 0.6);
+          ctx.fillStyle = '#ffffff';
+          ctx.strokeStyle = ink;
+          ctx.lineWidth = 2;
+          ctx.beginPath();
+          ctx.arc(px, py, Math.max(2, pr), 0, Math.PI * 2);
+          ctx.fill();
+          ctx.stroke();
+        }
+      }
 
       const cosP = Math.cos(pitch), sinP = Math.sin(pitch);
       const hipPos = sign => ({
-        x: bx + sign * bodyHalfL * 0.78 * cosP,
-        y: by + sign * bodyHalfL * 0.78 * sinP
+        x: bx + sign * bodyHalfL * 0.74 * cosP,
+        y: by + sign * bodyHalfL * 0.74 * sinP
       });
 
       const legAmpX = (weights.CLIMB * 0.13 + weights.MID * 0.16 + weights.HIGH * 0.25) * scale;
@@ -901,100 +991,179 @@
         const fy = Math.min(groundY, groundY - liftY);
         const knee = solveIK2Link(hip.x, hip.y, fx, fy, l1, l2);
 
-        const alpha = leg.near ? 0.96 : 0.36;
-        ctx.strokeStyle = leg.near ? T.txt : T.txt2;
-        ctx.globalAlpha = alpha;
-        ctx.lineWidth = leg.near ? 3.4 : 2.5;
+        ctx.save();
+        ctx.globalAlpha = leg.near ? 1 : 0.62;
         ctx.lineCap = 'round';
+        ctx.lineJoin = 'round';
+
+        // Thick Inked Cartoon Leg Bone
+        ctx.strokeStyle = ink;
+        ctx.lineWidth = leg.near ? 8.5 : 7;
         ctx.beginPath(); ctx.moveTo(hip.x, hip.y); ctx.lineTo(knee.x, knee.y); ctx.lineTo(fx, fy); ctx.stroke();
 
-        ctx.fillStyle = T.bg2;
-        ctx.strokeStyle = leg.near ? T.acc : T.txt3;
-        ctx.lineWidth = leg.near ? 2.2 : 1.5;
+        ctx.strokeStyle = leg.near ? '#ffffff' : '#cbd5e1';
+        ctx.lineWidth = leg.near ? 4.2 : 3.2;
+        ctx.beginPath(); ctx.moveTo(hip.x, hip.y); ctx.lineTo(knee.x, knee.y); ctx.lineTo(fx, fy); ctx.stroke();
+
+        // Chunky Cartoon Tire + Hubcap
+        ctx.fillStyle = '#334155';
+        ctx.strokeStyle = ink;
+        ctx.lineWidth = 2.6;
         ctx.beginPath(); ctx.arc(fx, fy, wheelR, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
 
+        ctx.strokeStyle = T.sticker;
+        ctx.lineWidth = 1.8;
         for (let k = 0; k < 3; k++) {
           const ang = wheelAngle + (k * Math.PI * 2) / 3;
           ctx.beginPath();
           ctx.moveTo(fx, fy);
-          ctx.lineTo(fx + Math.cos(ang) * (wheelR - 1.5), fy + Math.sin(ang) * (wheelR - 1.5));
+          ctx.lineTo(fx + Math.cos(ang) * (wheelR - 3), fy + Math.sin(ang) * (wheelR - 3));
           ctx.stroke();
         }
+        ctx.fillStyle = T.acc2;
+        ctx.strokeStyle = ink;
+        ctx.lineWidth = 1.8;
+        ctx.beginPath(); ctx.arc(fx, fy, wheelR * 0.36, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
 
-        ctx.fillStyle = leg.near ? T.acc2 : T.txt3;
-        ctx.beginPath(); ctx.arc(knee.x, knee.y, 2.6, 0, Math.PI * 2); ctx.fill();
-        ctx.beginPath(); ctx.arc(hip.x, hip.y, 3.0, 0, Math.PI * 2); ctx.fill();
-        ctx.globalAlpha = 1;
+        // Cartoon Joint Rivets
+        ctx.fillStyle = T.sticker;
+        ctx.beginPath(); ctx.arc(knee.x, knee.y, 4, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+        ctx.beginPath(); ctx.arc(hip.x, hip.y, 4.4, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+        ctx.restore();
       };
 
       legs.filter(l => !l.near).forEach(drawLeg);
 
+      // Cel-Shaded Cartoon Robot Chassis + Visor Eyes + Bouncing Antenna!
       ctx.save();
       ctx.translate(bx, by);
       ctx.rotate(pitch);
 
+      // +10 KG Cartoon Wooden/Steel Crate Payload
       if (SCENARIOS[scIdx].id === 'payload') {
-        ctx.fillStyle = `rgba(${T.goldRgb}, 0.22)`;
-        ctx.strokeStyle = T.gold;
-        ctx.lineWidth = 1.4;
+        ctx.fillStyle = T.sticker;
+        ctx.strokeStyle = ink;
+        ctx.lineWidth = 2.6;
         ctx.beginPath();
-        ctx.roundRect(-bodyHalfL * 0.42, -bodyH * 1.42, bodyHalfL * 0.96, bodyH * 0.86, 4);
+        ctx.roundRect(-bodyHalfL * 0.55, -bodyH * 1.48, bodyHalfL * 1.0, bodyH * 0.96, 6);
         ctx.fill(); ctx.stroke();
-        ctx.fillStyle = T.gold;
-        ctx.font = 'bold 8.5px "JetBrains Mono", monospace';
+        ctx.fillStyle = ink;
+        ctx.font = '800 9px "JetBrains Mono", monospace';
         ctx.textAlign = 'center';
-        ctx.fillText('10 KG', bodyHalfL * 0.06, -bodyH * 0.86);
+        ctx.fillText('10 KG!', -bodyHalfL * 0.05, -bodyH * 0.88);
       }
 
-      ctx.fillStyle = T.bg2;
-      ctx.strokeStyle = T.acc;
-      ctx.lineWidth = 2;
+      // Little Bouncing Robot Antenna
+      const antWobble = Math.sin(phase * 1.2) * 3.5;
+      ctx.strokeStyle = ink;
+      ctx.lineWidth = 2.8;
       ctx.beginPath();
-      ctx.roundRect(-bodyHalfL, -bodyH / 2, bodyHalfL * 2, bodyH, 6);
+      ctx.moveTo(bodyHalfL * 0.48, -bodyH / 2);
+      ctx.lineTo(bodyHalfL * 0.56 + antWobble, -bodyH / 2 - 13);
+      ctx.stroke();
+      ctx.fillStyle = T.acc2;
+      ctx.beginPath();
+      ctx.arc(bodyHalfL * 0.56 + antWobble, -bodyH / 2 - 15, 4.5, 0, Math.PI * 2);
       ctx.fill(); ctx.stroke();
 
-      ctx.fillStyle = `rgba(${T.accRgb}, 0.28)`;
-      ctx.fillRect(-bodyHalfL + 5, -2.5, bodyHalfL * 2 - 10, 5);
-      ctx.fillStyle = T.acc2;
-      ctx.beginPath(); ctx.arc(bodyHalfL - 8, 0, 3, 0, Math.PI * 2); ctx.fill();
+      // Main Rounded Torso
+      ctx.fillStyle = T.acc;
+      ctx.strokeStyle = ink;
+      ctx.lineWidth = 3;
+      ctx.beginPath();
+      ctx.roundRect(-bodyHalfL, -bodyH / 2, bodyHalfL * 2, bodyH, 10);
+      ctx.fill(); ctx.stroke();
+
+      // White Cel Specular Highlight along Top of Torso
+      ctx.strokeStyle = 'rgba(255,255,255,0.65)';
+      ctx.lineWidth = 2.6;
+      ctx.lineCap = 'round';
+      ctx.beginPath();
+      ctx.moveTo(-bodyHalfL + 8, -bodyH / 2 + 4.5);
+      ctx.lineTo(bodyHalfL * 0.25, -bodyH / 2 + 4.5);
+      ctx.stroke();
+
+      // Racing Sticker Stripe
+      ctx.fillStyle = T.sticker;
+      ctx.strokeStyle = ink;
+      ctx.lineWidth = 1.8;
+      ctx.beginPath();
+      ctx.roundRect(-bodyHalfL + 8, -4.5, bodyHalfL * 0.82, 9, 4);
+      ctx.fill(); ctx.stroke();
+
+      // Cute Robot Face Visor on Front Right
+      const vx = bodyHalfL * 0.26, vy = -bodyH * 0.34, vw = bodyHalfL * 0.64, vh = bodyH * 0.68;
+      ctx.fillStyle = ink;
+      ctx.beginPath();
+      ctx.roundRect(vx, vy, vw, vh, 6);
+      ctx.fill();
+
+      // Expressive LED Eyes (wide O_O when pushed, determined eyes in sprint!)
+      const surprised = powTimer > 0.2;
+      const eyeR = surprised ? 3.8 : 2.9;
+      const eye1X = vx + vw * 0.34, eye2X = vx + vw * 0.72, eyeY = vy + vh * 0.52;
+      ctx.fillStyle = surprised ? T.sticker : '#38bdf8';
+      ctx.beginPath(); ctx.arc(eye1X, eyeY, eyeR, 0, Math.PI * 2); ctx.fill();
+      ctx.beginPath(); ctx.arc(eye2X, eyeY, eyeR, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = '#ffffff';
+      ctx.beginPath(); ctx.arc(eye1X + 0.9, eyeY - 0.9, 1.1, 0, Math.PI * 2); ctx.fill();
+      ctx.beginPath(); ctx.arc(eye2X + 0.9, eyeY - 0.9, 1.1, 0, Math.PI * 2); ctx.fill();
+
       ctx.restore();
 
       legs.filter(l => l.near).forEach(drawLeg);
 
-      const pad = 13;
+      // Comic Starburst Popup when clicked ("POW! 250N!")
+      if (powTimer > 0) {
+        drawComicBurst(bx - 12, by - bodyH - 36, 'POW! 250N!', T);
+      }
+
+      // Top-left Comic Telemetry Sticker Card
+      const pad = 12;
+      ctx.fillStyle = T.bg2;
+      ctx.strokeStyle = T.rim;
+      ctx.lineWidth = 2.2;
+      ctx.beginPath(); ctx.roundRect(pad, 10, 184, 86, 12); ctx.fill(); ctx.stroke();
+
       ctx.textAlign = 'left';
-      ctx.font = 'bold 10px "JetBrains Mono", monospace';
+      ctx.font = '800 10px "JetBrains Mono", monospace';
+      ctx.fillStyle = T.acc;
+      ctx.fillText(SCENARIOS[scIdx].title, pad + 10, 25);
+      ctx.font = '700 8.8px "JetBrains Mono", monospace';
       ctx.fillStyle = T.acc2;
-      ctx.fillText(`${SCENARIOS[scIdx].title} · BLIND 360-DIM`, pad, 19);
-      ctx.font = '9.5px "JetBrains Mono", monospace';
-      ctx.fillStyle = T.txt3;
-      ctx.fillText('click robot for 250N push test', pad, 32);
+      ctx.fillText('boop robot for 250N POW!', pad + 10, 37);
 
       const expList = [['ROLL', weights.ROLL], ['CLIMB', weights.CLIMB], ['MID', weights.MID], ['HIGH', weights.HIGH]];
       expList.forEach(([name, val], idx) => {
-        const y = 44 + idx * 13;
+        const y = 44 + idx * 11.5;
         ctx.fillStyle = val > 0.45 ? T.txt : T.txt3;
-        ctx.font = '9px "JetBrains Mono", monospace';
-        ctx.fillText(name, pad, y + 7);
-        const barX = pad + 36, barW = 56;
-        ctx.fillStyle = `rgba(${T.accRgb}, 0.14)`;
+        ctx.font = '800 8.5px "JetBrains Mono", monospace';
+        ctx.fillText(name, pad + 10, y + 6.5);
+        const barX = pad + 48, barW = 122;
+        ctx.fillStyle = `rgba(${T.accRgb}, 0.16)`;
         ctx.fillRect(barX, y, barW, 6.5);
-        ctx.fillStyle = val > 0.45 ? T.acc : T.acc2;
-        ctx.fillRect(barX, y, Math.max(1.5, barW * Math.min(1, val)), 6.5);
+        ctx.fillStyle = val > 0.45 ? T.acc2 : T.acc;
+        ctx.fillRect(barX, y, Math.max(2, barW * Math.min(1, val)), 6.5);
       });
 
+      // Top-right Speed & Pitch Oscilloscope Pill
       const rx = w - pad;
-      ctx.textAlign = 'right';
-      ctx.font = 'bold 18px "Anybody", sans-serif';
-      ctx.fillStyle = T.txt;
-      ctx.fillText(`${actualVx.toFixed(1)} m/s`, rx, 25);
-      ctx.font = '9.5px "JetBrains Mono", monospace';
-      ctx.fillStyle = T.txt3;
-      ctx.fillText(`pitch ${(pitch * 57.3).toFixed(1)}° · 50 Hz`, rx, 38);
+      ctx.fillStyle = T.bg2;
+      ctx.strokeStyle = T.rim;
+      ctx.lineWidth = 2.2;
+      ctx.beginPath(); ctx.roundRect(rx - 110, 10, 110, 70, 12); ctx.fill(); ctx.stroke();
 
-      const sw = 86, sh = 24, sx0 = rx - sw, sy0 = 46;
-      ctx.strokeStyle = T.brd;
-      ctx.lineWidth = 1;
+      ctx.textAlign = 'right';
+      ctx.font = '700 18px "Fredoka", sans-serif';
+      ctx.fillStyle = T.txt;
+      ctx.fillText(`${actualVx.toFixed(1)} m/s`, rx - 10, 30);
+      ctx.font = '700 9px "JetBrains Mono", monospace';
+      ctx.fillStyle = T.txt3;
+      ctx.fillText(`pitch ${(pitch * 57.3).toFixed(1)}°`, rx - 10, 42);
+
+      const sw = 90, sh = 20, sx0 = rx - 100, sy0 = 50;
+      ctx.strokeStyle = T.rim;
+      ctx.lineWidth = 1.4;
       ctx.strokeRect(sx0, sy0, sw, sh);
       ctx.beginPath();
       pitchHist.forEach((pVal, i) => {
@@ -1004,7 +1173,7 @@
         else ctx.lineTo(px, py);
       });
       ctx.strokeStyle = T.acc2;
-      ctx.lineWidth = 1.4;
+      ctx.lineWidth = 2;
       ctx.stroke();
 
       ctx.restore();
@@ -1019,8 +1188,9 @@
 
     speedInput?.addEventListener('input', e => { cmdVx = parseFloat(e.target.value) || 4.0; });
     quadCanvas.addEventListener('click', () => {
-      pushImpulse = (Math.random() > 0.5 ? 1 : -1) * 7.5;
-      showToast('Applied <b>250 N disturbance impulse</b> · watch blind IMU recovery');
+      pushImpulse = (Math.random() > 0.5 ? 1 : -1) * 8.2;
+      powTimer = 1.15;
+      showToast('💥 <b>POW! 250 N push!</b> Watch blind 50 Hz IMU recovery!');
     });
 
     let lastTs = performance.now();
@@ -1050,7 +1220,7 @@
     };
   })();
 
-  /* ---------------- ENGINE 2: THEME-AWARE INTERACTIVE MLP TRAINER ---------------- */
+  /* ---------------- ENGINE 2: CEL-SHADED CARTOON MLP TRAINER ---------------- */
   const mlpApi = (() => {
     if (!mlpCanvas) return { sync: () => {}, nextDataset: () => {} };
     const ctx = mlpCanvas.getContext('2d');
@@ -1206,13 +1376,14 @@
       if (mlpCanvas.width !== cw || mlpCanvas.height !== ch) { mlpCanvas.width = cw; mlpCanvas.height = ch; }
 
       const T = themeCache || readThemeTokens();
+      const ink = '#14161f';
       ctx.save();
       ctx.scale(dpr, dpr);
       const w = rect.width, h = rect.height;
       ctx.clearRect(0, 0, w, h);
 
-      const pad = 20, splitX = Math.round(w * 0.62);
-      const netW = splitX - pad * 1.5, netH = h - pad * 2 - 14;
+      const pad = 20, splitX = Math.round(w * 0.61);
+      const netW = splitX - pad * 1.4, netH = h - pad * 2 - 14;
       const layerX = ARCH.map((_, l) => pad + 18 + (l / (ARCH.length - 1)) * (netW - 36));
       const pos = ARCH.map((n, l) => Array.from({ length: n }, (_, j) => ({
         x: layerX[l],
@@ -1226,57 +1397,56 @@
       const gapT = (pGlobal * gapCount) - activeGap;
       const curL = isBwd ? (gapCount - 1 - activeGap) : activeGap;
 
-      ctx.strokeStyle = T.brd; ctx.lineWidth = 1;
+      ctx.strokeStyle = T.rim; ctx.lineWidth = 2;
+      ctx.setLineDash([6, 5]);
       ctx.beginPath(); ctx.moveTo(splitX, 14); ctx.lineTo(splitX, h - 14); ctx.stroke();
+      ctx.setLineDash([]);
 
       for (let l = 0; l < W.length; l++) {
         for (let j = 0; j < W[l].length; j++) {
           for (let i = 0; i < W[l][j].length; i++) {
             const wt = W[l][j][i], mag = Math.min(1, Math.abs(wt) / 2.2);
             const a = pos[l][i], b = pos[l + 1][j];
-            const rgb = wt >= 0 ? T.accRgb : T.goldRgb;
-            ctx.strokeStyle = `rgba(${rgb}, ${0.14 + mag * 0.52})`;
-            ctx.lineWidth = 0.75 + mag * 1.9;
+            const rgb = wt >= 0 ? T.accRgb : T.acc2Rgb;
+            ctx.strokeStyle = `rgba(${rgb}, ${0.22 + mag * 0.65})`;
+            ctx.lineWidth = 1.2 + mag * 2.4;
             ctx.beginPath();
             const mx = (a.x + b.x) * 0.5;
             ctx.moveTo(a.x, a.y);
             ctx.bezierCurveTo(mx, a.y, mx, b.y, b.x, b.y);
             ctx.stroke();
 
-            if (!reduced && hold === 0 && l === curL && mag > 0.16) {
+            if (!reduced && hold === 0 && l === curL && mag > 0.18) {
               const t = isBwd ? 1 - gapT : gapT;
               const inv = 1 - t;
               const px = inv * inv * inv * a.x + 3 * inv * inv * t * mx + 3 * inv * t * t * mx + t * t * t * b.x;
               const py = inv * inv * inv * a.y + 3 * inv * inv * t * a.y + 3 * inv * t * t * b.y + t * t * t * b.y;
-              const prgb = isBwd ? T.goldRgb : T.acc2Rgb;
-              ctx.fillStyle = `rgba(${prgb}, ${0.65 + mag * 0.35})`;
-              ctx.beginPath(); ctx.arc(px, py, 1.6 + mag * 1.4, 0, Math.PI * 2); ctx.fill();
+              ctx.fillStyle = isBwd ? T.sticker : T.acc2;
+              ctx.strokeStyle = ink;
+              ctx.lineWidth = 1.4;
+              ctx.beginPath(); ctx.arc(px, py, 2.6 + mag * 1.3, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
             }
           }
         }
       }
 
       const labels = ['x₁,x₂', 'h₁ (6)', 'h₂ (6)', 'ŷ'];
-      ctx.font = '10px "JetBrains Mono", monospace';
+      ctx.font = '800 10px "JetBrains Mono", monospace';
       ctx.textAlign = 'center';
       pos.forEach((ln, l) => {
-        ctx.fillStyle = T.txt3;
-        ctx.fillText(labels[l], layerX[l], h - 10);
+        ctx.fillStyle = T.txt;
+        ctx.fillText(labels[l], layerX[l], h - 9);
         ln.forEach((n, j) => {
           const val = isBwd ? Math.min(1, (grads[l]?.[j] || 0) * 3.5) : Math.min(1, acts[l]?.[j] || 0.2);
-          const r = l === 0 || l === ARCH.length - 1 ? 8 : 6.5;
-          const rgb = isBwd ? T.goldRgb : T.accRgb;
-          if (val > 0.25) {
-            ctx.fillStyle = `rgba(${rgb}, ${val * 0.24})`;
-            ctx.beginPath(); ctx.arc(n.x, n.y, r + 4.5, 0, Math.PI * 2); ctx.fill();
-          }
-          ctx.fillStyle = T.bg2;
-          ctx.beginPath(); ctx.arc(n.x, n.y, r, 0, Math.PI * 2); ctx.fill();
-          ctx.fillStyle = `rgba(${rgb}, ${0.22 + val * 0.75})`;
-          ctx.beginPath(); ctx.arc(n.x, n.y, r - 1.5, 0, Math.PI * 2); ctx.fill();
-          ctx.strokeStyle = `rgba(${rgb}, ${0.55 + val * 0.45})`;
-          ctx.lineWidth = 1.25;
-          ctx.beginPath(); ctx.arc(n.x, n.y, r, 0, Math.PI * 2); ctx.stroke();
+          const r = l === 0 || l === ARCH.length - 1 ? 10 : 8.5;
+          // Cel-shaded cartoon neuron with thick ink border + white shine dot!
+          ctx.fillStyle = isBwd ? T.sticker : (val > 0.45 ? T.acc : T.bg2);
+          ctx.strokeStyle = ink;
+          ctx.lineWidth = 2.4;
+          ctx.beginPath(); ctx.arc(n.x, n.y, r, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+
+          ctx.fillStyle = '#ffffff';
+          ctx.beginPath(); ctx.arc(n.x - r * 0.32, n.y - r * 0.32, r * 0.24, 0, Math.PI * 2); ctx.fill();
         });
       });
 
@@ -1285,12 +1455,19 @@
       const side = Math.max(80, Math.min(availW, availH));
       const bx = splitX + (w - splitX - side) / 2, by = (h - 14 - side) / 2;
       plotBox = { bx, by, side };
-      const G = 26, cell = side / G;
+      const G = 24, cell = side / G;
+
+      // Hard cartoon offset shadow behind decision boundary box
+      ctx.fillStyle = ink;
+      ctx.beginPath(); ctx.roundRect(bx + 4, by + 4, side, side, 12); ctx.fill();
 
       ctx.save();
       ctx.beginPath();
-      ctx.roundRect(bx, by, side, side, 8);
+      ctx.roundRect(bx, by, side, side, 12);
       ctx.clip();
+
+      ctx.fillStyle = T.bg2;
+      ctx.fillRect(bx, by, side, side);
 
       for (let gy = 0; gy < G; gy++) {
         const x2 = 1.15 - ((gy + 0.5) / G) * 2.3;
@@ -1298,32 +1475,26 @@
           const x1 = -1.15 + ((gx + 0.5) / G) * 2.3;
           const p = forward(x1, x2)[W.length][0];
           const conf = Math.abs(p - 0.5) * 2;
-          const rgb = p >= 0.5 ? T.accRgb : T.goldRgb;
-          ctx.fillStyle = `rgba(${rgb}, ${0.08 + conf * (T.isLight ? 0.28 : 0.34)})`;
-          ctx.fillRect(bx + gx * cell, by + gy * cell, cell + 0.6, cell + 0.6);
+          const rgb = p >= 0.5 ? T.accRgb : T.stickerRgb;
+          ctx.fillStyle = `rgba(${rgb}, ${0.18 + conf * 0.42})`;
+          ctx.fillRect(bx + gx * cell, by + gy * cell, cell + 0.7, cell + 0.7);
         }
       }
-
-      ctx.strokeStyle = T.brd; ctx.lineWidth = 1;
-      ctx.beginPath();
-      ctx.moveTo(bx + side / 2, by); ctx.lineTo(bx + side / 2, by + side);
-      ctx.moveTo(bx, by + side / 2); ctx.lineTo(bx + side, by + side / 2);
-      ctx.stroke();
 
       for (const [x1, x2, y] of data) {
         const px = bx + ((x1 + 1.15) / 2.3) * side;
         const py = by + ((1.15 - x2) / 2.3) * side;
-        ctx.fillStyle = y ? T.acc2 : T.gold;
-        ctx.beginPath(); ctx.arc(px, py, 3.1, 0, Math.PI * 2); ctx.fill();
-        ctx.strokeStyle = T.bg2; ctx.lineWidth = 1;
-        ctx.stroke();
+        ctx.fillStyle = y ? T.acc : T.accent2 || T.acc2;
+        ctx.strokeStyle = ink;
+        ctx.lineWidth = 1.8;
+        ctx.beginPath(); ctx.arc(px, py, 4.1, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
       }
       ctx.restore();
 
-      ctx.strokeStyle = T.brd; ctx.lineWidth = 1;
-      ctx.beginPath(); ctx.roundRect(bx, by, side, side, 8); ctx.stroke();
-      ctx.fillStyle = T.txt3; ctx.textAlign = 'center';
-      ctx.fillText(hold > 0 ? 'converged ✓ (click +pt)' : 'decision boundary (click +pt)', bx + side / 2, h - 10);
+      ctx.strokeStyle = ink; ctx.lineWidth = 2.6;
+      ctx.beginPath(); ctx.roundRect(bx, by, side, side, 12); ctx.stroke();
+      ctx.fillStyle = T.txt; ctx.textAlign = 'center';
+      ctx.fillText(hold > 0 ? 'CONVERGED! (click +pt)' : 'click plot to add dot!', bx + side / 2, h - 9);
       ctx.restore();
     };
 
@@ -1339,7 +1510,7 @@
       if (epoch > 140) epoch = 60;
       evalMetrics();
       drawMlp();
-      showToast(`Added class <b>${cls}</b> sample at (${x1.toFixed(2)}, ${x2.toFixed(2)})`);
+      showToast(`🎯 Dropped class <b>${cls}</b> dot at (${x1.toFixed(2)}, ${x2.toFixed(2)})!`);
       return true;
     };
 
@@ -1399,7 +1570,7 @@
     };
   })();
 
-  /* ---------------- ENGINE 3: UNIHELP A2A MULTI-AGENT & SEMANTIC CACHE SIM ---------------- */
+  /* ---------------- ENGINE 3: CARTOON UNIHELP A2A MULTI-AGENT SIM ---------------- */
   const a2aApi = (() => {
     if (!a2aCanvas) return { sync: () => {}, triggerBurst: () => {} };
     const ctx = a2aCanvas.getContext('2d');
@@ -1423,7 +1594,7 @@
       for (let k = 0; k < 12; k++) {
         setTimeout(spawnPacket, k * 45);
       }
-      if (toast) showToast('Fired <b>45,000 req/day A2A Campus Burst</b> · semantic cache absorbing load');
+      if (toast) showToast('⚡ <b>ZAP! 45,000 req/day A2A Burst!</b> Prompt cache eating load!');
     };
 
     a2aCanvas.addEventListener('click', () => triggerBurst(true));
@@ -1469,6 +1640,19 @@
       }
     };
 
+    const drawCartoonPill = (x, y, pw, ph, rx, fill, stroke, text, textCol, fontStr) => {
+      ctx.fillStyle = '#14161f';
+      ctx.beginPath(); ctx.roundRect(x + 2.5, y + 2.5, pw, ph, rx); ctx.fill();
+      ctx.fillStyle = fill;
+      ctx.strokeStyle = stroke;
+      ctx.lineWidth = 2.2;
+      ctx.beginPath(); ctx.roundRect(x, y, pw, ph, rx); ctx.fill(); ctx.stroke();
+      ctx.fillStyle = textCol;
+      ctx.font = fontStr;
+      ctx.textAlign = 'center';
+      ctx.fillText(text, x + pw / 2, y + ph / 2 + 3.5);
+    };
+
     const drawA2A = () => {
       if (activeHud !== 'a2a') return;
       const rect = a2aCanvas.getBoundingClientRect();
@@ -1478,13 +1662,14 @@
       if (a2aCanvas.width !== cw || a2aCanvas.height !== ch) { a2aCanvas.width = cw; a2aCanvas.height = ch; }
 
       const T = themeCache || readThemeTokens();
+      const ink = '#14161f';
       ctx.save();
       ctx.scale(dpr, dpr);
       const w = rect.width, h = rect.height;
       ctx.clearRect(0, 0, w, h);
 
       const lx = 58, cx = w * 0.47, rx = w - 64;
-      const topPad = 36, botPad = h - 22;
+      const topPad = 38, botPad = h - 20;
       const callerPos = CALLERS.map((name, i) => ({
         name,
         x: lx,
@@ -1498,86 +1683,82 @@
       }));
 
       ctx.textAlign = 'left';
-      ctx.font = 'bold 10px "JetBrains Mono", monospace';
-      ctx.fillStyle = T.acc2;
-      ctx.fillText('UNIHELP // A2A RBAC ROUTER + PROMPT CACHE (2ND PRIZE · TECHQUEST 26)', 13, 18);
+      ctx.font = '800 10px "JetBrains Mono", monospace';
+      ctx.fillStyle = T.txt;
+      ctx.fillText('⚡ UNIHELP // A2A RBAC ROUTER + CACHE (2ND PRIZE · TECHQUEST 26)', 13, 19);
 
-      // Edges Callers -> Hub -> 7 Micro-Agents
-      ctx.lineWidth = 1.1;
+      // Inked Pipes Callers -> Hub -> 7 Micro-Agents
       callerPos.forEach(c => {
-        ctx.strokeStyle = `rgba(${T.accRgb}, 0.24)`;
+        ctx.strokeStyle = T.isLight ? 'rgba(20,22,31,0.35)' : `rgba(${T.accRgb}, 0.42)`;
+        ctx.lineWidth = 2;
         ctx.beginPath();
         ctx.moveTo(c.x + 36, c.y);
-        ctx.bezierCurveTo((c.x + hub.x) / 2, c.y, (c.x + hub.x) / 2, hub.y, hub.x - 42, hub.y);
+        ctx.bezierCurveTo((c.x + hub.x) / 2, c.y, (c.x + hub.x) / 2, hub.y, hub.x - 45, hub.y);
         ctx.stroke();
       });
       svcPos.forEach((s, idx) => {
         const fl = svcFlash[idx];
-        ctx.strokeStyle = fl > 0.1 ? `rgba(${T.acc2Rgb}, ${0.35 + fl * 0.6})` : `rgba(${T.accRgb}, 0.20)`;
-        ctx.lineWidth = fl > 0.1 ? 1.8 : 1.05;
+        ctx.strokeStyle = fl > 0.1 ? T.acc2 : (T.isLight ? 'rgba(20,22,31,0.32)' : `rgba(${T.accRgb}, 0.35)`);
+        ctx.lineWidth = fl > 0.1 ? 3 : 1.8;
         ctx.beginPath();
-        ctx.moveTo(hub.x + 42, hub.y);
+        ctx.moveTo(hub.x + 45, hub.y);
         ctx.bezierCurveTo((hub.x + s.x) / 2, hub.y, (hub.x + s.x) / 2, s.y, s.x - 36, s.y);
         ctx.stroke();
       });
 
-      // Moving A2A Request Packets
+      // Moving Cartoon Request Bubbles
       packets.forEach(p => {
         const t = p.t;
         let x0, y0, x1, y1;
         if (p.stage === 0) {
           x0 = callerPos[p.caller].x + 36; y0 = callerPos[p.caller].y;
-          x1 = hub.x - 42; y1 = hub.y;
+          x1 = hub.x - 45; y1 = hub.y;
         } else {
-          x0 = hub.x + 42; y0 = hub.y;
+          x0 = hub.x + 45; y0 = hub.y;
           x1 = svcPos[p.svc].x - 36; y1 = svcPos[p.svc].y;
         }
         const mx = (x0 + x1) * 0.5;
         const inv = 1 - t;
         const px = inv * inv * inv * x0 + 3 * inv * inv * t * mx + 3 * inv * t * t * mx + t * t * t * x1;
         const py = inv * inv * inv * y0 + 3 * inv * inv * t * y0 + 3 * inv * t * t * y1 + t * t * t * y1;
-        ctx.fillStyle = p.cached ? '#34d399' : T.gold;
+        ctx.fillStyle = p.cached ? '#34d399' : T.sticker;
+        ctx.strokeStyle = ink;
+        ctx.lineWidth = 1.8;
         ctx.beginPath();
-        ctx.arc(px, py, p.cached ? 3.2 : 3.6, 0, Math.PI * 2);
+        ctx.arc(px, py, 4.6, 0, Math.PI * 2);
         ctx.fill();
+        ctx.stroke();
       });
 
-      // Caller Pill Nodes
-      ctx.font = '9.5px "JetBrains Mono", monospace';
-      ctx.textAlign = 'center';
+      // Caller Cartoon Pill Nodes
       callerPos.forEach(c => {
-        ctx.fillStyle = T.bg2;
-        ctx.strokeStyle = T.acc;
-        ctx.lineWidth = 1.3;
-        ctx.beginPath(); ctx.roundRect(c.x - 44, c.y - 11, 80, 22, 6); ctx.fill(); ctx.stroke();
-        ctx.fillStyle = T.txt;
-        ctx.fillText(c.name, c.x - 4, c.y + 3.5);
+        drawCartoonPill(c.x - 44, c.y - 11, 82, 22, 8, T.bg2, ink, c.name, T.txt, '800 9.5px "JetBrains Mono", monospace');
       });
 
-      // Central A2A + Cache Hub
-      ctx.fillStyle = T.bg2;
-      ctx.strokeStyle = T.acc2;
-      ctx.lineWidth = 2;
-      ctx.beginPath(); ctx.roundRect(hub.x - 44, hub.y - 34, 88, 68, 12); ctx.fill(); ctx.stroke();
-      ctx.fillStyle = T.txt;
-      ctx.font = 'bold 10.5px "JetBrains Mono", monospace';
-      ctx.fillText('A2A HUB', hub.x, hub.y - 8);
-      ctx.fillStyle = '#34d399';
-      ctx.font = '9px "JetBrains Mono", monospace';
-      ctx.fillText('● CACHE', hub.x, hub.y + 7);
-      ctx.fillStyle = T.txt3;
-      ctx.fillText('RBAC SQL', hub.x, hub.y + 21);
+      // Central Cartoon Robot A2A Hub
+      ctx.fillStyle = ink;
+      ctx.beginPath(); ctx.roundRect(hub.x - 43, hub.y - 33, 92, 72, 16); ctx.fill();
+      ctx.fillStyle = T.sticker;
+      ctx.strokeStyle = ink;
+      ctx.lineWidth = 2.6;
+      ctx.beginPath(); ctx.roundRect(hub.x - 46, hub.y - 36, 92, 72, 16); ctx.fill(); ctx.stroke();
 
-      // 7 Campus Service Micro-Agent Nodes
+      ctx.fillStyle = '#14161f';
+      ctx.font = '800 11px "Fredoka", sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillText('A2A BOT', hub.x, hub.y - 10);
+      ctx.fillStyle = '#059669';
+      ctx.font = '800 9.2px "JetBrains Mono", monospace';
+      ctx.fillText('● CACHE ON', hub.x, hub.y + 6);
+      ctx.fillStyle = '#14161f';
+      ctx.fillText('RBAC · SQL', hub.x, hub.y + 21);
+
+      // 7 Campus Micro-Agent Pills
       svcPos.forEach((s, idx) => {
         const fl = svcFlash[idx];
-        ctx.fillStyle = T.bg2;
-        ctx.strokeStyle = fl > 0.15 ? T.gold : T.brd;
-        ctx.lineWidth = fl > 0.15 ? 1.8 : 1.15;
-        ctx.beginPath(); ctx.roundRect(s.x - 34, s.y - 9.5, 82, 19, 5); ctx.fill(); ctx.stroke();
-        ctx.fillStyle = fl > 0.15 ? T.txt : T.txt2;
-        ctx.font = '9.2px "JetBrains Mono", monospace';
-        ctx.fillText(s.name, s.x + 7, s.y + 3);
+        const fill = fl > 0.15 ? T.acc2 : T.bg2;
+        const fg = fl > 0.15 ? '#ffffff' : T.txt;
+        drawCartoonPill(s.x - 34, s.y - 9.5, 84, 19.5, 7, fill, ink, s.name, fg, '800 9.2px "JetBrains Mono", monospace');
       });
 
       ctx.restore();
@@ -1598,7 +1779,7 @@
 
     return {
       sync: () => {
-        if (dsBtn) dsBtn.textContent = 'burst ↻';
+        if (dsBtn) dsBtn.textContent = 'zap! ↻';
         const hitPct = Math.round((cacheHits / Math.max(1, totalReq)) * 100);
         if (phaseEl) {
           phaseEl.textContent = `CACHE ${hitPct}%`;
@@ -1686,7 +1867,7 @@
 
   /* ---------------- scroll reveals + smart nav ---------------- */
   const io = new IntersectionObserver(es => es.forEach((e, i) => {
-    if (e.isIntersecting) { setTimeout(() => e.target.classList.add('in'), (i % 6) * 55); io.unobserve(e.target); }
+    if (e.isIntersecting) { setTimeout(() => e.target.classList.add('in'), (i % 6) * 50); io.unobserve(e.target); }
   }), { threshold: 0.05, rootMargin: '0px 0px -32px 0px' });
   $$('.reveal').forEach(el => io.observe(el));
 
@@ -1710,13 +1891,13 @@
   };
   addEventListener('scroll', onScroll, { passive: true }); onScroll();
 
-  /* ---------------- contextual cursor + spotlight + magnetic orb ---------------- */
+  /* ---------------- cartoon sticker cursor + bouncy orb ---------------- */
   if (matchMedia('(hover: hover) and (pointer: fine)').matches && !reduced) {
     document.body.classList.add('has-cursor');
     const dot = $('.cursor'), ring = $('.cursor-ring'), lbl = $('#cursor-label');
     let mx = innerWidth / 2, my = innerHeight / 2, rx = mx, ry = my;
     addEventListener('mousemove', e => { mx = e.clientX; my = e.clientY; dot.style.left = mx + 'px'; dot.style.top = my + 'px'; });
-    (function loop() { rx += (mx - rx) * .16; ry += (my - ry) * .16; ring.style.left = rx + 'px'; ring.style.top = ry + 'px'; requestAnimationFrame(loop); })();
+    (function loop() { rx += (mx - rx) * .18; ry += (my - ry) * .18; ring.style.left = rx + 'px'; ring.style.top = ry + 'px'; requestAnimationFrame(loop); })();
     document.addEventListener('mouseover', e => {
       const ctxTarget = e.target.closest('[data-cursor]');
       if (ctxTarget) {
@@ -1731,22 +1912,13 @@
     });
   } else { $('.cursor')?.remove(); $('.cursor-ring')?.remove(); }
 
-  document.addEventListener('pointermove', e => {
-    const spot = e.target.closest('.card, .work-item');
-    if (spot) {
-      const r = spot.getBoundingClientRect();
-      spot.style.setProperty('--mx', `${e.clientX - r.left}px`);
-      spot.style.setProperty('--my', `${e.clientY - r.top}px`);
-    }
-  });
-
   const ctaOrb = $('#copy-orb');
   if (ctaOrb && !reduced) {
     ctaOrb.addEventListener('pointermove', e => {
       const r = ctaOrb.getBoundingClientRect();
       const dx = e.clientX - (r.left + r.width / 2);
       const dy = e.clientY - (r.top + r.height / 2);
-      ctaOrb.style.transform = `translate(${dx * 0.22}px, ${dy * 0.22}px)`;
+      ctaOrb.style.transform = `translate(${dx * 0.2}px, ${dy * 0.2}px) rotate(4deg)`;
     });
     ctaOrb.addEventListener('pointerleave', () => { ctaOrb.style.transform = ''; });
   }
@@ -1797,12 +1969,12 @@
   $('#copy-md').addEventListener('click', e => {
     navigator.clipboard?.writeText(toMarkdown());
     e.target.textContent = 'copied ✓';
-    showToast('Copied agent Markdown to clipboard');
+    showToast('📋 Copied agent Markdown to clipboard!');
     setTimeout(() => e.target.textContent = 'copy markdown', 1500);
   });
   if (location.hash === '#agent') setMode('agent');
 
-  /* ---------------- command palette, ? shortcuts & ↑↑↓↓ wireframe ---------------- */
+  /* ---------------- command palette, ? cheat codes & ↑↑↓↓ sketch grid ---------------- */
   const open = u => window.open(u, '_blank', 'noopener');
   const go = id => { setMode('human'); nav?.classList.remove('hidden'); setTimeout(() => $(id)?.scrollIntoView({ behavior: 'smooth' }), 30); };
   const keysModal = $('#keys-modal');
@@ -1816,35 +1988,35 @@
     const on = typeof force === 'boolean' ? force : !root.classList.contains('dev-mode');
     root.classList.toggle('dev-mode', on);
     $('#dev-badge').hidden = !on;
-    showToast(on ? 'Wireframe inspector · <b>ON</b>' : 'Wireframe inspector · <b>OFF</b>');
+    showToast(on ? '✏️ Comic Sketch Grid · <b>ON</b>' : '✏️ Comic Sketch Grid · <b>OFF</b>');
   };
   $('#dev-badge')?.addEventListener('click', () => toggleDev(false));
 
   const items = [
-    ...[['showreel', 'Plate Showreel'], ['about', 'About & Honors'], ['experience', 'Experience & Leadership'], ['work', 'Flagship Builds'], ['lab', 'Lab & VisionBench Arena'], ['stack', 'Interactive Stack'], ['contact', 'Contact']].map(([id, label]) => ({
-      t: `go to ${label}`, k: 'section', run: () => go('#' + id)
+    ...[['showreel', 'Comic Showreel'], ['about', 'Origin Story & Trophies'], ['experience', 'Quests & Leadership'], ['work', 'Flagship Inventions'], ['lab', 'Toon Lab & VisionBench Arena'], ['stack', 'Cartoon Toolbelt'], ['contact', 'Contact']].map(([id, label]) => ({
+      t: `go to ${label}`, k: 'panel', run: () => go('#' + id)
     })),
-    { t: 'sim: DHAV-Hy 50 Hz Quadruped Locomotion', k: 'hud', run: () => { go('#top'); setHudMode('quad', true); } },
-    { t: 'sim: CortexCPP Live MLP Backprop Neural Net', k: 'hud', run: () => { go('#top'); setHudMode('mlp', true); } },
-    { t: 'sim: UNIHELP 7-Service A2A Multi-Agent Mesh', k: 'hud', run: () => { go('#top'); setHudMode('a2a', true); } },
+    { t: 'sim: DHAV-Hy 50 Hz Cartoon Quadruped Dog', k: 'toon sim', run: () => { go('#top'); setHudMode('quad', true); } },
+    { t: 'sim: CortexCPP Live Cartoon MLP Backprop', k: 'toon sim', run: () => { go('#top'); setHudMode('mlp', true); } },
+    { t: 'sim: UNIHELP 7-Service Cartoon A2A Mesh', k: 'toon sim', run: () => { go('#top'); setHudMode('a2a', true); } },
     ...THEMES.map(th => ({
-      t: `theme: ${th.name}`, k: 'palette', run: () => applyTheme(th.id, true)
+      t: `palette: ${th.name}`, k: 'cartoon theme', run: () => applyTheme(th.id, true)
     })),
     ...S.featured.map((p, i) => ({
-      t: `specs: ${p.title} — architecture & benchmarks`, k: 'specs', run: () => openSpec(i)
+      t: `specs: ${p.title} — blueprint & benchmarks`, k: 'specs', run: () => openSpec(i)
     })),
     ...(S.experience || []).map(e => ({
-      t: `role: ${e.role} @ ${e.org}`, k: 'experience', run: () => go('#experience')
+      t: `quest: ${e.role} @ ${e.org}`, k: 'quest', run: () => go('#experience')
     })),
     { t: 'open resume', k: 'link', run: () => open(P.links.resume) },
-    { t: 'open github', k: 'link', run: () => open(P.links.github) },
+    { t: 'open github (@couder-04)', k: 'link', run: () => open(P.links.github) },
     { t: 'open linkedin (@parth-tomar-iitp)', k: 'link', run: () => open(P.links.linkedin) },
     { t: 'open RepoRelic on Open VSX', k: 'link', run: () => open(P.links.openvsx) },
     { t: 'open codeforces', k: 'link', run: () => open(P.links.codeforces) },
     { t: 'copy email to clipboard', k: 'action', run: () => copyEmail(false) },
     { t: 'toggle agent markdown mode (A)', k: 'action', run: () => $('#agent').click() },
-    { t: 'keyboard shortcuts (?)', k: 'action', run: openKeys },
-    { t: 'toggle wireframe inspector (↑↑↓↓)', k: 'secret', run: () => toggleDev() },
+    { t: 'cheat codes & shortcuts (?)', k: 'action', run: openKeys },
+    { t: 'toggle comic sketch grid (↑↑↓↓)', k: 'secret', run: () => toggleDev() },
     ...[...S.featured, ...S.lab].map(p => ({ t: `repo: ${p.title}`, k: 'github', run: () => open(gh(p.repo)) }))
   ];
 
@@ -1854,7 +2026,7 @@
     const q = inp.value.toLowerCase().trim();
     shown = items.filter(i => !q || (i.t + ' ' + i.k).toLowerCase().includes(q)).slice(0, 50);
     sel = Math.min(sel, Math.max(0, shown.length - 1));
-    ul.innerHTML = shown.map((i, n) => `<li class="${n === sel ? 'sel' : ''}" data-n="${n}"><span>${esc(i.t)}</span><small>${esc(i.k)}</small></li>`).join('') || '<li>no matches</li>';
+    ul.innerHTML = shown.map((i, n) => `<li class="${n === sel ? 'sel' : ''}" data-n="${n}"><span>${esc(i.t)}</span><small>${esc(i.k)}</small></li>`).join('') || '<li>no matches!</li>';
     $('li.sel', ul)?.scrollIntoView({ block: 'nearest' });
   };
   const openPal = () => { closeKeys(); closeSpec(); pal.hidden = false; inp.value = ''; sel = 0; drawPal(); inp.focus(); };
@@ -1902,5 +2074,5 @@
     else if (e.key.toLowerCase() === 'a') { e.preventDefault(); $('#agent').click(); }
   });
 
-  console.log('%c PT // couder-04 · 6 themes (T), 3 live sims (H), shortcuts (?), search (⌘K) ', 'background:#1d4ed8;color:#ffffff;padding:4px 10px;border-radius:4px;font-family:monospace;font-weight:bold');
+  console.log('%c 🎨 PT // TOON LAB · 6 cartoon palettes (T), 3 live sims (H), cheat codes (?), search (⌘K) ', 'background:#facc15;color:#14161f;border:2px solid #14161f;padding:4px 10px;border-radius:6px;font-family:monospace;font-weight:bold');
 })();
