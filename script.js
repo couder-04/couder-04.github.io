@@ -1,6 +1,6 @@
 /* ============================================================
-   script.js: renders everything from data.js + powers 3 live Cartoon HUD engines,
-   Comic Panel Showreel, Quest Timeline, VisionBench Arena & 6-Palette Toon Studio
+   script.js: renders concise UI from data.js + powers 3 cel-shaded
+   technical simulations, specs modal, VisionBench & 5 cel palettes
    ============================================================ */
 (() => {
   const S = window.SITE;
@@ -13,13 +13,7 @@
   const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const root = document.documentElement;
 
-  const cornersHTML = `
-    <span class="plate-corner tl" aria-hidden="true"></span>
-    <span class="plate-corner tr" aria-hidden="true"></span>
-    <span class="plate-corner bl" aria-hidden="true"></span>
-    <span class="plate-corner br" aria-hidden="true"></span>`;
-
-  /* ---------------- toast helper ---------------- */
+  /* ---------------- toast ---------------- */
   let toastTimer = null;
   const showToast = html => {
     const el = $('#toast');
@@ -27,42 +21,36 @@
     el.innerHTML = html;
     el.classList.add('show');
     clearTimeout(toastTimer);
-    toastTimer = setTimeout(() => el.classList.remove('show'), 2600);
+    toastTimer = setTimeout(() => el.classList.remove('show'), 2400);
   };
 
-  /* ---------------- 6-palette cartoon studio ---------------- */
+  /* ---------------- 5-palette cel-ink studio ---------------- */
   const THEMES = [
-    { id: 'toon', name: 'Sunday Toon Paper', meta: '#fffdf5' },
-    { id: 'arcade', name: 'Arcade Night Toon', meta: '#0f1324' },
-    { id: 'kurz', name: 'Cosmic Kurzgesagt', meta: '#171230' },
-    { id: 'manga', name: 'Action Manga Ink', meta: '#f8fafc' },
-    { id: 'matcha', name: 'Mint & Tangerine Toon', meta: '#f2fbf6' },
-    { id: 'blueprint', name: 'Cartoon Blueprint', meta: '#0c2545' }
+    { id: 'paper', name: 'Editorial Studio Paper', meta: '#f4f1ea' },
+    { id: 'noir', name: 'Cel Noir', meta: '#0f1117' },
+    { id: 'cobalt', name: 'Drafting Cobalt', meta: '#0b1320' },
+    { id: 'forest', name: 'Sage Ink', meta: '#edf1ee' },
+    { id: 'crimson', name: 'Graphic Crimson', meta: '#110b0e' }
   ];
   let themeCache = null;
   const readThemeTokens = () => {
     const cs = getComputedStyle(root);
     const get = k => cs.getPropertyValue(k).trim();
-    const id = root.dataset.theme || 'toon';
-    const isLight = ['toon', 'manga', 'matcha'].includes(id);
+    const id = root.dataset.theme || 'paper';
+    const isLight = ['paper', 'forest'].includes(id);
     themeCache = {
-      acc: get('--accent') || '#2563eb',
-      accRgb: get('--accent-rgb') || '37, 99, 235',
-      acc2: get('--accent2') || '#ff6b4a',
-      acc2Rgb: get('--accent2-rgb') || '255, 107, 74',
-      sticker: get('--sticker') || '#facc15',
-      stickerRgb: get('--sticker-rgb') || '250, 204, 21',
-      mint: get('--mint') || '#34d399',
-      gold: get('--gold') || '#ea580c',
-      goldRgb: get('--gold-rgb') || '234, 88, 12',
-      ink: isLight ? (get('--outline') || '#14161f') : '#0b0f1d',
-      rim: get('--outline') || '#14161f',
-      shadow: get('--shadow') || '#14161f',
-      txt: get('--text') || '#14161f',
-      txt2: get('--text2') || '#334155',
-      txt3: get('--text3') || '#64748b',
-      brd: get('--border') || '#14161f',
+      acc: get('--accent') || '#e04826',
+      accRgb: get('--accent-rgb') || '224, 72, 38',
+      acc2: get('--accent2') || '#1d4ed8',
+      acc2Rgb: get('--accent2-rgb') || '29, 78, 216',
+      ok: get('--ok') || '#0f766e',
+      ink: isLight ? (get('--ink') || '#12141a') : '#090b10',
+      rim: get('--ink') || '#12141a',
+      txt: get('--text') || '#12141a',
+      txt2: get('--text2') || '#3f4654',
+      txt3: get('--text3') || '#6b7280',
       bg2: get('--bg2') || '#ffffff',
+      tint: get('--surface-tint') || '#ece7dc',
       isLight
     };
     return themeCache;
@@ -79,9 +67,9 @@
   const applyTheme = (id, announce = true) => {
     const info = THEMES.find(t => t.id === id) || THEMES[0];
     root.dataset.theme = info.id;
-    localStorage.setItem('pt_theme_toon_v1', info.id);
+    localStorage.setItem('pt_cel_theme_v1', info.id);
     syncThemeUI(info.id);
-    if (announce) showToast(`🎨 Palette · <b>${esc(info.name)}</b>`);
+    if (announce) showToast(`Theme · <b>${esc(info.name)}</b>`);
   };
 
   const cycleTheme = () => {
@@ -90,43 +78,31 @@
     applyTheme(next.id, true);
   };
 
-  syncThemeUI(root.dataset.theme || 'toon');
+  syncThemeUI(root.dataset.theme || 'paper');
   $('#theme')?.addEventListener('click', cycleTheme);
   $$('[data-set-theme]').forEach(btn => {
     btn.addEventListener('click', () => applyTheme(btn.dataset.setTheme, true));
   });
 
-  /* ---------------- render identity & hero ---------------- */
+  /* ---------------- render hero & identity ---------------- */
   if (P.initials) $('#logo-init').textContent = P.initials;
   if (P.yearTag) $('#logo-yr').textContent = P.yearTag;
-
-  const renderChars = (sel, word) => {
-    const el = $(sel);
-    if (!el) return;
-    el.innerHTML = [...word].map(ch => `<span class="ch">${esc(ch)}</span>`).join('');
-  };
-  renderChars('[data-name="first"]', P.first);
-  renderChars('[data-name="last"]', P.last);
-
-  $$('.name .ch').forEach(ch => {
-    ch.addEventListener('click', () => {
-      ch.classList.toggle('poked');
-      if ($$('.name .ch.poked').length === (P.first.length + P.last.length)) {
-        showToast('🎉 All letters booped! Try <b>↑ ↑ ↓ ↓</b> next!');
-      }
-    });
-  });
+  if ($('[data-name="first"]')) $('[data-name="first"]').textContent = P.first;
+  if ($('[data-name="last"]')) $('[data-name="last"]').textContent = P.last;
 
   $$('[data-bind]').forEach(el => {
     const k = el.dataset.bind;
-    if (k === 'bio') el.innerHTML = P.bio.map(p => `<p>${p}</p>`).join('');
-    else if (P[k] != null) el.textContent = P[k];
+    if (P[k] != null) el.textContent = P[k];
   });
   $$('[data-link]').forEach(a => { if (P.links[a.dataset.link]) a.href = P.links[a.dataset.link]; });
-  $('#highlights').innerHTML = S.highlights.map(h => `<li>${h}</li>`).join('');
   $('#year').textContent = new Date().getFullYear();
 
-  /* cycling "I build ___" sticker line */
+  if ($('#hero-honors') && Array.isArray(P.heroHonors)) {
+    $('#hero-honors').innerHTML = P.heroHonors.map(h =>
+      `<a class="honor-pill" href="${esc(h.href)}"><b>${esc(h.tag)}</b><span>${esc(h.label)}</span></a>`
+    ).join('');
+  }
+
   const cycleEl = $('#build-cycle');
   if (cycleEl && Array.isArray(P.builds) && P.builds.length > 1 && !reduced) {
     let bi = 0;
@@ -136,162 +112,52 @@
         bi = (bi + 1) % P.builds.length;
         cycleEl.textContent = P.builds[bi];
         cycleEl.classList.remove('swap');
-      }, 280);
+      }, 220);
     }, 2800);
   }
 
-  const linkSet = [
+  const heroLinks = [
     ['Resume ↗', P.links.resume, 'primary'],
     ['GitHub', P.links.github],
     ['LinkedIn', P.links.linkedin],
-    ['Open VSX', P.links.openvsx],
-    ['Codeforces', P.links.codeforces],
-    ['Email', `mailto:${P.email}`]
+    ['Codeforces', P.links.codeforces]
   ].filter(([, url]) => Boolean(url));
 
-  $('#hero-links').innerHTML = linkSet.map(([t, h, c]) =>
+  $('#hero-links').innerHTML = heroLinks.map(([t, h, c]) =>
     `<a class="btn ${c || ''}" href="${h}" target="_blank" rel="noopener">${t}</a>`).join('');
-  $('#contact-links').innerHTML = linkSet.map(([t, h]) =>
-    `<a href="${h}" target="_blank" rel="noopener">${t.replace(' ↗', '')} ↗</a>`).join('');
+
+  const allLinks = [
+    ['GitHub', P.links.github],
+    ['LinkedIn', P.links.linkedin],
+    ['Resume', P.links.resume],
+    ['Open VSX (RepoRelic)', P.links.openvsx],
+    ['Codeforces', P.links.codeforces]
+  ].filter(([, url]) => Boolean(url));
+
+  $('#contact-links').innerHTML = allLinks.map(([t, h]) =>
+    `<a href="${h}" target="_blank" rel="noopener">${esc(t)} ↗</a>`).join('');
 
   const copyEmail = (prevent = false, ev = null) => {
     if (prevent && ev) ev.preventDefault();
     navigator.clipboard?.writeText(P.email);
-    showToast(`⚡ Zapped <b>${esc(P.email)}</b> to clipboard!`);
+    showToast(`Copied <b>${esc(P.email)}</b>`);
   };
   const em = $('#email-link');
-  em.textContent = P.email;
-  em.href = `mailto:${P.email}`;
-  em.addEventListener('click', () => copyEmail(false));
+  if (em) {
+    em.textContent = P.email;
+    em.href = `mailto:${P.email}`;
+    em.addEventListener('click', () => copyEmail(false));
+  }
   $('#copy-orb')?.addEventListener('click', ev => copyEmail(true, ev));
 
-  /* ---------------- bold comic ticker marquee ---------------- */
-  const mWords = S.marquee || ['SIM-TO-REAL RL', 'DEEP LEARNING', 'SYSTEMS'];
+  /* ---------------- marquee ---------------- */
+  const mWords = S.marquee || ['SIM-TO-REAL RL', 'C++17 ML RUNTIMES'];
   const mSeq = [...mWords, ...mWords];
   $('#marquee').innerHTML = mSeq.map((w, i) =>
     `<span class="${i % 2 ? 'm-out' : 'm-fill'}">${esc(w)}</span><i class="m-dot"></i>`
   ).join('');
 
-  /* ---------------- 01 / Comic Panel Showreel Bento ---------------- */
-  const reelGrid = $('#showreel-grid');
-  if (reelGrid && Array.isArray(S.showreel)) {
-    reelGrid.innerHTML = S.showreel.map(r => `
-      <article class="reel-card plate-box ${r.wide ? 'wide' : ''} reveal" data-spec="${r.specIdx}" data-cursor="ZOOM! ↗" tabindex="0" role="button" aria-label="Inspect ${esc(r.title)} architecture">
-        ${cornersHTML}
-        <div class="reel-head mono">
-          <span class="reel-plate">${esc(r.plate)}</span>
-          <span class="reel-badge">★ ${esc(r.badge)}</span>
-        </div>
-        <div class="reel-stage">
-          <img src="${esc(r.media)}" alt="${esc(r.title)}" loading="lazy" />
-          <span class="reel-kpi mono">${esc(r.kpi)}</span>
-          <span class="reel-open mono">SPECS! ↗</span>
-        </div>
-        <div class="reel-body">
-          <h3>${esc(r.title)}</h3>
-          <p>${esc(r.summary)}</p>
-        </div>
-      </article>`).join('');
-
-    reelGrid.addEventListener('click', e => {
-      const card = e.target.closest('[data-spec]');
-      if (card) openSpec(+card.dataset.spec);
-    });
-    reelGrid.addEventListener('keydown', e => {
-      if (e.key === 'Enter' || e.key === ' ') {
-        const card = e.target.closest('[data-spec]');
-        if (card) { e.preventDefault(); openSpec(+card.dataset.spec); }
-      }
-    });
-  }
-
-  /* ---------------- 02 / about + metrics + trophies ---------------- */
-  if (P.aboutStatement) $('#about-statement').innerHTML = P.aboutStatement;
-  if (Array.isArray(S.metrics)) {
-    $('#metrics-grid').innerHTML = S.metrics.map(m => `
-      <div class="metric">
-        <div class="metric-num"><span>${esc(m.num)}</span><sup>${esc(m.sup || '')}</sup></div>
-        <p>${esc(m.desc)}</p>
-      </div>`).join('');
-  }
-  if (Array.isArray(S.honors) && $('#honors-grid')) {
-    $('#honors-grid').innerHTML = S.honors.map(h => `
-      <a class="honor-card plate-box" href="${esc(h.target || '#work')}" data-cursor="PEEK! ↗">
-        ${cornersHTML}
-        <span class="honor-tag">★ ${esc(h.tag)}</span>
-        <h3>${esc(h.title)}</h3>
-        <p>${esc(h.detail)}</p>
-      </a>`).join('');
-  }
-
-  /* ---------------- 03 / quest log, leadership & community pulse ---------------- */
-  const expTimeline = $('#exp-timeline');
-  const expFilters = $('#exp-filters');
-  if (expTimeline && Array.isArray(S.experience)) {
-    const expCats = ['all', ...new Set(S.experience.map(e => e.cat))];
-    const catNames = { all: 'all quests', industry: 'industry & robotics', research: 'ai & research', leadership: 'campus leadership' };
-    if (expFilters) {
-      expFilters.innerHTML = expCats.map((c, i) => {
-        const n = c === 'all' ? S.experience.length : S.experience.filter(x => x.cat === c).length;
-        return `<button class="${i ? '' : 'on'}" data-ef="${esc(c)}" type="button">${esc(catNames[c] || c)}<span class="count">${n}</span></button>`;
-      }).join('');
-      expFilters.addEventListener('click', e => {
-        const b = e.target.closest('button'); if (!b) return;
-        $$('#exp-filters button').forEach(x => x.classList.toggle('on', x === b));
-        $$('.exp-card', expTimeline).forEach(card => {
-          card.classList.toggle('hide', b.dataset.ef !== 'all' && card.dataset.cat !== b.dataset.ef);
-        });
-      });
-    }
-
-    expTimeline.innerHTML = S.experience.map(item => `
-      <article class="exp-card reveal" data-cat="${esc(item.cat)}">
-        <div class="exp-top">
-          <span class="exp-badge">${esc(item.badge)}</span>
-          <span class="exp-period">${esc(item.period)}</span>
-        </div>
-        <h3>${esc(item.role)}</h3>
-        <div class="exp-org">${esc(item.org)}</div>
-        <p>${esc(item.detail)}</p>
-        <div class="tags">${(item.tags || []).map(t => `<span class="tag">${esc(t)}</span>`).join('')}</div>
-      </article>`).join('');
-  }
-
-  if (S.communityPulse) {
-    const kpiEl = $('#pulse-kpis');
-    if (kpiEl && Array.isArray(S.communityPulse.stats)) {
-      kpiEl.innerHTML = S.communityPulse.stats.map(st => `
-        <div class="pulse-kpi">
-          <span>${esc(st.k)}</span>
-          <b>${esc(st.v)}</b>
-        </div>`).join('');
-    }
-    const barsEl = $('#pulse-bars');
-    if (barsEl && Array.isArray(S.communityPulse.posts)) {
-      const maxViews = Math.max(...S.communityPulse.posts.map(p => p.views), 1);
-      barsEl.innerHTML = S.communityPulse.posts.map(p => {
-        const pct = Math.max(12, Math.round((p.views / maxViews) * 100));
-        return `
-          <a class="pulse-bar-row" href="${esc(p.target || '#work')}">
-            <div class="pulse-bar-meta">
-              <span>${esc(p.title)}</span>
-              <b>${p.views.toLocaleString()} reads</b>
-            </div>
-            <div class="pulse-track"><div class="pulse-fill" style="width:${pct}%"></div></div>
-          </a>`;
-      }).join('');
-    }
-  }
-
-  /* ---------------- 04 / selected work: filters, rail, showcases & specs modal ---------------- */
-  const railEl = $('#work-rail');
-  if (railEl) {
-    railEl.innerHTML = S.featured.map((p, i) => {
-      const id = `work-${String(i + 1).padStart(2, '0')}`;
-      return `<a href="#${id}"><b>#${String(i + 1).padStart(2, '0')}</b>${esc(p.title)}</a>`;
-    }).join('');
-  }
-
+  /* ---------------- 01 / Selected Work (clean 2-column grid) ---------------- */
   const workCats = ['all', ...new Set(S.featured.map(p => p.cat))];
   const wfEl = $('#work-filters');
   if (wfEl) {
@@ -302,7 +168,7 @@
     wfEl.addEventListener('click', e => {
       const b = e.target.closest('button'); if (!b) return;
       $$('#work-filters button').forEach(x => x.classList.toggle('on', x === b));
-      $$('.work-item').forEach(item => {
+      $$('.work-card').forEach(item => {
         item.classList.toggle('hide', b.dataset.wf !== 'all' && item.dataset.cat !== b.dataset.wf);
       });
     });
@@ -310,66 +176,46 @@
 
   $('#work-list').innerHTML = S.featured.map((p, i) => {
     const idxStr = String(i + 1).padStart(2, '0');
-    const links = Array.isArray(p.links) && p.links.length
-      ? p.links
-      : [{ label: 'GitHub ↗', url: gh(p.repo) }];
+    const primaryLinks = (p.links || [{ label: 'GitHub ↗', url: gh(p.repo) }]).slice(0, 2);
     return `
-    <li id="work-${idxStr}" class="work-item plate-box ${p.media ? 'has-media' : ''} reveal" data-cat="${esc(p.cat)}" data-repo="${esc(p.repo)}" data-idx="${i}">
-      ${cornersHTML}
-      <div class="work-grid">
-        <div class="work-body">
-          <div class="work-top">
-            <span class="work-num">#${idxStr}</span>
-            <span class="work-eyebrow">${esc(p.eyebrow || p.cat)} · ${esc(p.year)}</span>
-            ${p.award ? `<span class="badge award">★ ${esc(p.award)}</span>` : ''}
-            <span class="badge ${p.status === 'active' ? 'active' : ''}">${esc(p.status)}</span>
-            <span class="badge stars" hidden></span>
+      <article id="work-${idxStr}" class="work-card" data-cat="${esc(p.cat)}" data-repo="${esc(p.repo)}" data-idx="${i}">
+        <div class="work-card-head mono">
+          <span class="work-card-eyebrow">${idxStr} // ${esc(p.eyebrow)}</span>
+          ${p.award ? `<span class="work-card-award">${esc(p.award)}</span>` : ''}
+        </div>
+        <div class="work-card-media" data-spec="${i}" role="button" tabindex="0" aria-label="Open ${esc(p.title)} architecture specs">
+          <img src="${esc(p.media)}" alt="${esc(p.title)}" loading="lazy" />
+          ${p.kpi ? `<span class="work-card-kpi mono">${esc(p.kpi)}</span>` : ''}
+        </div>
+        <div class="work-card-body">
+          <div class="work-card-title-row">
+            <h3><a href="${gh(p.repo)}" target="_blank" rel="noopener">${esc(p.title)}</a></h3>
+            <span class="work-card-stars mono" hidden></span>
           </div>
-          <a class="work-title-link" href="${gh(p.repo)}" target="_blank" rel="noopener" data-cursor="REPO! ↗">
-            <h3>${esc(p.title)} <span class="go">↗</span></h3>
-          </a>
-          ${p.subtitle ? `<p class="work-sub">${esc(p.subtitle)}</p>` : ''}
-          <p class="work-blurb">${esc(p.blurb)}</p>
-          ${p.code ? `
-            <div class="code-wrap">
-              <pre class="work-code">${esc(p.code)}</pre>
-              <button class="code-copy" type="button" data-copy="${esc(p.code)}">Copy</button>
-            </div>` : ''}
-          <div class="work-foot">
-            <div class="tags">${p.tags.map(t => `<span class="tag">${esc(t)}</span>`).join('')}</div>
+          <p class="work-card-summary">${esc(p.summary)}</p>
+          <div class="work-card-foot">
+            <div class="tags">${(p.tags || []).slice(0, 4).map(t => `<span class="tag">${esc(t)}</span>`).join('')}</div>
             <div class="work-actions">
-              ${p.specs ? `<button class="act-btn spec-trigger" type="button" data-spec="${i}">Specs &amp; Arch</button>` : ''}
-              ${links.map(l => {
-                const internal = l.url.startsWith('#');
-                return `<a class="act-btn" href="${esc(l.url)}" ${internal ? '' : 'target="_blank" rel="noopener"'}>${esc(l.label)}</a>`;
-              }).join('')}
+              <button class="act-btn spec-trigger" type="button" data-spec="${i}">Specs</button>
+              ${primaryLinks.map(l => `<a class="act-btn" href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.label)}</a>`).join('')}
             </div>
           </div>
         </div>
-        ${p.media ? `
-          <figure class="work-media" data-spec="${i}" data-cursor="SPECS!">
-            <img src="${esc(p.media)}" alt="${esc(p.title)} preview" loading="lazy" />
-            ${p.mediaCaption ? `<figcaption>${esc(p.mediaCaption)}</figcaption>` : ''}
-          </figure>` : ''}
-      </div>
-    </li>`;
+      </article>`;
   }).join('');
 
   $('#work-list').addEventListener('click', e => {
-    const copyBtn = e.target.closest('[data-copy]');
-    if (copyBtn) {
-      navigator.clipboard?.writeText(copyBtn.dataset.copy);
-      const prev = copyBtn.textContent;
-      copyBtn.textContent = 'Copied!';
-      showToast('📋 Zapped snippet to clipboard!');
-      setTimeout(() => { copyBtn.textContent = prev; }, 1400);
-      return;
+    const specEl = e.target.closest('[data-spec]');
+    if (specEl) openSpec(+specEl.dataset.spec);
+  });
+  $('#work-list').addEventListener('keydown', e => {
+    if (e.key === 'Enter' || e.key === ' ') {
+      const specEl = e.target.closest('.work-card-media[data-spec]');
+      if (specEl) { e.preventDefault(); openSpec(+specEl.dataset.spec); }
     }
-    const specBtn = e.target.closest('[data-spec]');
-    if (specBtn) openSpec(+specBtn.dataset.spec);
   });
 
-  /* ---------------- Project Architecture & Specs Modal ---------------- */
+  /* ---------------- Specs Modal ---------------- */
   const specModal = $('#spec-modal');
   let curSpecIdx = 0;
 
@@ -378,13 +224,24 @@
     const p = S.featured[curSpecIdx];
     const sp = p.specs || {};
     const num = String(curSpecIdx + 1).padStart(2, '0');
-    $('#spec-eyebrow').textContent = `PANEL #${num} // ${p.eyebrow || p.cat} · ${p.year}${p.award ? ' · ★ ' + p.award : ''}`;
+    $('#spec-eyebrow').textContent = `${num} // ${p.eyebrow}${p.award ? ' · ' + p.award : ''}`;
     $('#spec-title').textContent = p.title;
-    $('#spec-sub').textContent = p.subtitle || '';
-    $('#spec-summary').textContent = sp.summary || p.blurb;
+    $('#spec-sub').textContent = sp.subtitle || p.summary;
+    $('#spec-summary').textContent = sp.summary || p.summary;
     $('#spec-bench').innerHTML = (sp.benchmarks || []).map(b =>
       `<div class="bench-cell"><span>${esc(b.k)}</span><b>${esc(b.v)}</b></div>`
     ).join('');
+
+    const codeWrap = $('#spec-code-wrap');
+    if (codeWrap) {
+      if (sp.code) {
+        codeWrap.hidden = false;
+        $('#spec-code').textContent = sp.code;
+      } else {
+        codeWrap.hidden = true;
+      }
+    }
+
     const diagWrap = $('.spec-diag-wrap', specModal);
     if (sp.diagram) {
       diagWrap.hidden = false;
@@ -393,8 +250,7 @@
       diagWrap.hidden = true;
     }
     $('#spec-bullets').innerHTML = (sp.bullets || []).map(b => `<li>${esc(b)}</li>`).join('');
-    const links = (Array.isArray(p.links) && p.links.length ? p.links : [{ label: 'GitHub ↗', url: gh(p.repo) }])
-      .filter(l => !l.url.startsWith('#'));
+    const links = Array.isArray(p.links) && p.links.length ? p.links : [{ label: 'GitHub ↗', url: gh(p.repo) }];
     $('#spec-links').innerHTML = links.map(l =>
       `<a href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.label)}</a>`
     ).join('');
@@ -414,7 +270,29 @@
   $('#spec-next')?.addEventListener('click', () => renderSpec(curSpecIdx + 1));
   specModal?.addEventListener('click', e => { if (e.target === specModal) closeSpec(); });
 
-  /* ---------------- 05A / Interactive 6-Architecture VisionBench Arena ---------------- */
+  /* ---------------- 02 / Metrics & Experience ---------------- */
+  if (Array.isArray(S.metrics) && $('#metrics-grid')) {
+    $('#metrics-grid').innerHTML = S.metrics.map(m => `
+      <div class="metric">
+        <div class="metric-num"><span>${esc(m.num)}</span><sup>${esc(m.sup || '')}</sup></div>
+        <p>${esc(m.desc)}</p>
+      </div>`).join('');
+  }
+
+  if (Array.isArray(S.experience) && $('#exp-timeline')) {
+    $('#exp-timeline').innerHTML = S.experience.map(item => `
+      <article class="exp-card">
+        <div class="exp-top">
+          <span class="exp-badge">${esc(item.badge)}</span>
+          <span class="exp-period">${esc(item.period)}</span>
+        </div>
+        <h3>${esc(item.role)}</h3>
+        <div class="exp-org">${esc(item.org)}</div>
+        <p>${esc(item.detail)}</p>
+      </article>`).join('');
+  }
+
+  /* ---------------- 03 / VisionBench & Compact Lab ---------------- */
   if (S.visionBench && $('#bench-rows') && $('#bench-tabs')) {
     const VB = S.visionBench;
     let curMetric = VB.metrics[0].id;
@@ -434,20 +312,17 @@
       $('#bench-rows').innerHTML = VB.models.map(mod => {
         const val = mod[curMetric];
         const isBest = val === bestVal;
-        const pct = Math.max(5, Math.min(100, (val / mInfo.max) * 100));
+        const pct = Math.max(4, Math.min(100, (val / mInfo.max) * 100));
         const formatted = curMetric === 'f1'
           ? val.toFixed(3)
           : `${val}${mInfo.unit ? ' ' + mInfo.unit : ''}`;
         return `
           <div class="bench-row ${isBest ? 'best' : ''}">
             <div class="bench-model">
-              <b>${esc(mod.name)} ${isBest ? '👑' : ''}</b>
+              <b>${esc(mod.name)}${isBest ? ' ★' : ''}</b>
               <small>${esc(mod.family)}</small>
             </div>
-            <div class="bench-bar-wrap">
-              <div class="bench-bar-track"><div class="bench-bar-fill" style="width:${pct}%"></div></div>
-              <span class="bench-note">${esc(mod.note)}</span>
-            </div>
+            <div class="bench-bar-track"><div class="bench-bar-fill" style="width:${pct}%"></div></div>
             <div class="bench-val">${esc(formatted)}</div>
           </div>`;
       }).join('');
@@ -467,31 +342,28 @@
     renderVisionBench();
   }
 
-  /* ---------------- 05B / lab grid: filters, instant search & sort ---------------- */
   let labCat = 'all';
   let labQuery = '';
-  let labSortStars = false;
   const starMap = {};
 
   const renderLab = () => {
     const q = labQuery.trim().toLowerCase();
-    const indexed = S.lab.map((p, idx) => ({ ...p, _idx: idx, _stars: starMap[p.repo.toLowerCase()] || 0 }));
-    if (labSortStars) indexed.sort((a, b) => (b._stars - a._stars) || (a._idx - b._idx));
-
-    const visible = indexed.filter(p => {
+    const visible = S.lab.filter(p => {
       if (labCat !== 'all' && p.cat !== labCat) return false;
       if (!q) return true;
-      const hay = `${p.title} ${p.cat} ${p.blurb} ${p.tags.join(' ')}`.toLowerCase();
-      return hay.includes(q);
+      return `${p.title} ${p.cat} ${p.blurb} ${p.tags.join(' ')}`.toLowerCase().includes(q);
     });
 
-    $('#lab-grid').innerHTML = visible.map(p => `
-      <a class="card reveal in" data-cat="${esc(p.cat)}" data-repo="${esc(p.repo)}" data-cursor="CODE! ↗" href="${gh(p.repo)}" target="_blank" rel="noopener">
-        <div class="top"><span>${esc(p.cat)}</span><span class="st">${p._stars ? `★ ${p._stars}` : ''}</span><span>↗</span></div>
-        <h4>${esc(p.title)}</h4>
-        <p>${esc(p.blurb)}</p>
-        <div class="tags">${p.tags.map(t => `<span class="tag">${esc(t)}</span>`).join('')}</div>
-      </a>`).join('');
+    $('#lab-grid').innerHTML = visible.map(p => {
+      const st = starMap[p.repo.toLowerCase()] || 0;
+      return `
+        <a class="card" href="${gh(p.repo)}" target="_blank" rel="noopener">
+          <div class="top"><span>${esc(p.cat)}</span><span>${st ? `★ ${st} · ` : ''}↗</span></div>
+          <h4>${esc(p.title)}</h4>
+          <p>${esc(p.blurb)}</p>
+          <div class="tags">${p.tags.map(t => `<span class="tag">${esc(t)}</span>`).join('')}</div>
+        </a>`;
+    }).join('');
 
     const emptyEl = $('#lab-empty');
     if (emptyEl) emptyEl.hidden = visible.length > 0;
@@ -508,14 +380,7 @@
     $$('#filters button').forEach(x => x.classList.toggle('on', x === b));
     renderLab();
   });
-
   $('#lab-search')?.addEventListener('input', e => { labQuery = e.target.value; renderLab(); });
-  $('#lab-sort')?.addEventListener('click', e => {
-    labSortStars = !labSortStars;
-    e.currentTarget.classList.toggle('on', labSortStars);
-    e.currentTarget.textContent = labSortStars ? 'Sort: Stars ★' : 'Sort: Featured';
-    renderLab();
-  });
   $('#lab-reset')?.addEventListener('click', () => {
     labCat = 'all'; labQuery = '';
     if ($('#lab-search')) $('#lab-search').value = '';
@@ -524,8 +389,8 @@
   });
   renderLab();
 
-  /* ---------------- 06 / connected cartoon toolbelt ---------------- */
-  const defaultHint = "Hover or tap any gadget below to see where I used it in real builds — and teleport straight to the repo!";
+  /* ---------------- 04 / Connected Stack ---------------- */
+  const defaultHint = "Hover or click any item below to see how it is used in production builds.";
   const inspectorEl = $('#stack-inspector');
   const hintEl = $('#stack-hint');
   const projChipsEl = $('#stack-projects');
@@ -535,37 +400,28 @@
     const featIdx = S.featured.findIndex(p => p.title.toLowerCase() === name.toLowerCase());
     if (featIdx >= 0) {
       return {
-        label: `${S.featured[featIdx].title} ↑`,
         run: () => {
           $$('#work-filters button').forEach((b, i) => b.classList.toggle('on', i === 0));
-          $$('.work-item').forEach(it => it.classList.remove('hide'));
+          $$('.work-card').forEach(it => it.classList.remove('hide'));
           const target = $(`#work-${String(featIdx + 1).padStart(2, '0')}`);
           if (target) {
             target.scrollIntoView({ behavior: 'smooth', block: 'center' });
             target.classList.add('flash');
-            setTimeout(() => target.classList.remove('flash'), 1800);
+            setTimeout(() => target.classList.remove('flash'), 1600);
           }
         }
       };
     }
     const labProj = S.lab.find(p => p.title.toLowerCase() === name.toLowerCase());
-    if (labProj) {
-      return {
-        label: `${labProj.title} ↗`,
-        run: () => window.open(gh(labProj.repo), '_blank', 'noopener')
-      };
-    }
+    if (labProj) return { run: () => window.open(gh(labProj.repo), '_blank', 'noopener') };
     return null;
   };
 
   $('#stack-list').innerHTML = Object.entries(S.stack).map(([group, list]) => `
-    <div class="stack-row reveal">
+    <div class="stack-row">
       <span class="label">${esc(group)}</span>
       <div class="items">
-        ${list.map(item => {
-          const obj = typeof item === 'string'
-            ? { name: item, used: `<b>${esc(item)}</b> — core part of my daily toolkit.`, projects: [] }
-            : item;
+        ${list.map(obj => {
           const projs = (obj.projects || []).join('|');
           return `<button type="button" class="tool-item" data-used="${esc(obj.used)}" data-projs="${esc(projs)}">${esc(obj.name)}</button>`;
         }).join('')}
@@ -580,8 +436,8 @@
     if (projChipsEl) {
       if (names.length) {
         projChipsEl.hidden = false;
-        projChipsEl.innerHTML = `<span>Jump to:</span>` + names.map(n =>
-          `<button type="button" class="stack-proj-chip" data-jump-proj="${esc(n)}">${esc(n)}</button>`
+        projChipsEl.innerHTML = `<span>Builds:</span>` + names.map(n =>
+          `<button type="button" class="stack-proj-chip" data-jump-proj="${esc(n)}">${esc(n)} ↗</button>`
         ).join('');
       } else {
         projChipsEl.hidden = true;
@@ -614,36 +470,13 @@
       const same = pinnedTool === btn;
       $$('.tool-item').forEach(b => b.classList.remove('active'));
       pinnedTool = same ? null : btn;
-      if (pinnedTool) {
-        pinnedTool.classList.add('active');
-        showToolHint(pinnedTool);
-      } else {
-        clearToolHint();
-      }
+      if (pinnedTool) { pinnedTool.classList.add('active'); showToolHint(pinnedTool); }
+      else clearToolHint();
     });
   });
 
-  /* ---------------- typed terminal bubble ---------------- */
-  const cmds = [
-    'python run_policy.py --policy final.pt --cmd_vx 8.0',
-    'clang++ -std=c++17 -O3 cortexcpp_v1.cpp',
-    'code --install-extension YAP.reporelic',
-    'python unihelp_a2a.py --services 7 --cache on',
-    'python bench.py --dataset 25k --models all_6',
-    'circuit-vault synth "16-bit CLA" --claude'
-  ];
-  (function type(ci = 0, i = 0, del = false) {
-    const el = $('#typed'), c = cmds[ci];
-    if (!el) return;
-    el.textContent = c.slice(0, i);
-    if (!del && i < c.length) return setTimeout(() => type(ci, i + 1), 42 + Math.random() * 44);
-    if (!del) return setTimeout(() => type(ci, i, true), 1800);
-    if (i > 0) return setTimeout(() => type(ci, i - 1, true), 18);
-    setTimeout(() => type((ci + 1) % cmds.length, 0), 250);
-  })();
-
   /* ============================================================
-     TRI-ENGINE CARTOON HUD CONTROLLER (`quad` ⇄ `mlp` ⇄ `a2a`)
+     TRI-ENGINE CEL-SHADED TECHNICAL CONSOLE (`quad` ⇄ `mlp` ⇄ `a2a`)
      ============================================================ */
   const HUD_MODES = ['quad', 'mlp', 'a2a'];
   let activeHud = 'quad';
@@ -671,9 +504,9 @@
     syncHudHeader();
     if (announce) {
       const names = {
-        quad: '🐾 Toon Sim · <b>DHAV-Hy 50 Hz Blind Quadruped</b>',
-        mlp: '🧠 Toon Sim · <b>CortexCPP Live MLP Backprop</b>',
-        a2a: '⚡ Toon Sim · <b>UNIHELP 7-Service A2A Mesh</b>'
+        quad: 'Sim · <b>DHAV-Hy 50 Hz Blind Locomotion</b>',
+        mlp: 'Sim · <b>CortexCPP MLP Backprop</b>',
+        a2a: 'Sim · <b>UNIHELP 7-Service A2A Router</b>'
       };
       showToast(names[activeHud]);
     }
@@ -689,34 +522,25 @@
   });
   dsBtn?.addEventListener('click', () => onHudDatasetClick());
 
-  /* ---------------- ENGINE 1: CEL-SHADED CARTOON DHAV-Hy 50 Hz QUADRUPED SIM ---------------- */
+  /* ---------------- ENGINE 1: CEL-SHADED TECHNICAL QUADRUPED SIM ---------------- */
   const quadApi = (() => {
     if (!quadCanvas) return { sync: () => {}, nextScenario: () => {} };
     const ctx = quadCanvas.getContext('2d');
     const SCENARIOS = [
-      { id: 'sprint', label: 'sprint ↻', title: '100M TOON DASH!', defaultVx: 7.6 },
-      { id: 'stairs', label: 'stairs ↻', title: 'BLIND STAIR CLIMB!', defaultVx: 2.8 },
-      { id: 'rough', label: 'rough ↻', title: 'BUMPY HILLS!', defaultVx: 4.8 },
-      { id: 'payload', label: 'payload ↻', title: '+10 KG CRATE HAUL!', defaultVx: 5.1 }
+      { id: 'sprint', label: 'sprint ↻', title: '100M FLAT DASH', defaultVx: 7.6 },
+      { id: 'stairs', label: 'stairs ↻', title: 'BLIND STAIR CLIMB', defaultVx: 2.8 },
+      { id: 'rough', label: 'rough ↻', title: 'UNEVEN TERRAIN', defaultVx: 4.8 },
+      { id: 'payload', label: 'payload ↻', title: '+10 KG CoM PAYLOAD', defaultVx: 5.1 }
     ];
     let scIdx = 0;
-    let cmdVx = 7.6;
-    let actualVx = 7.2;
-    let worldX = 0;
-    let phase = 0;
-    let wheelAngle = 0;
-    let pushImpulse = 0;
-    let powTimer = 0;
-    let pitch = 0, pitchVel = 0;
+    let cmdVx = 7.6, actualVx = 7.2, worldX = 0, phase = 0, wheelAngle = 0;
+    let pushImpulse = 0, impulseTagTimer = 0, pitch = 0, pitchVel = 0;
     let weights = { ROLL: 0, CLIMB: 0, MID: 0.08, HIGH: 0.92 };
     const pitchHist = Array(44).fill(0);
     let histTick = 0;
 
     const speedInput = $('#q-speed');
-    const cmdOut = $('#q-cmd');
-    const expOut = $('#q-exp');
-    const msOut = $('#q-ms');
-    const cbfOut = $('#q-cbf');
+    const cmdOut = $('#q-cmd'), expOut = $('#q-exp'), msOut = $('#q-ms'), cbfOut = $('#q-cbf');
 
     const terrainH = x => {
       const sc = SCENARIOS[scIdx].id;
@@ -744,48 +568,19 @@
       return { kx: hx + Math.cos(th) * l1, ky: hy + Math.sin(th) * l1 };
     };
 
-    const drawComicBurst = (cx, cy, label, T) => {
-      ctx.save();
-      ctx.translate(cx, cy);
-      ctx.rotate(-0.12);
-      ctx.beginPath();
-      const spikes = 12;
-      for (let i = 0; i < spikes * 2; i++) {
-        const r = i % 2 === 0 ? 34 : 21;
-        const ang = (i * Math.PI) / spikes;
-        const px = Math.cos(ang) * r * 1.38;
-        const py = Math.sin(ang) * r * 0.82;
-        if (i === 0) ctx.moveTo(px, py);
-        else ctx.lineTo(px, py);
-      }
-      ctx.closePath();
-      ctx.fillStyle = T.sticker;
-      ctx.strokeStyle = '#14161f';
-      ctx.lineWidth = 2.6;
-      ctx.fill();
-      ctx.stroke();
-      ctx.fillStyle = '#14161f';
-      ctx.font = '800 11.5px "Fredoka", sans-serif';
-      ctx.textAlign = 'center';
-      ctx.fillText(label, 0, 4);
-      ctx.restore();
-    };
-
     const updateTargets = dt => {
       const sc = SCENARIOS[scIdx].id;
       actualVx += (cmdVx - actualVx) * Math.min(1, dt * 3.4);
       worldX += actualVx * dt;
       wheelAngle += (actualVx / 0.18) * dt;
-      if (powTimer > 0) powTimer = Math.max(0, powTimer - dt);
+      if (impulseTagTimer > 0) impulseTagTimer = Math.max(0, impulseTagTimer - dt);
 
       let tR = 0, tC = 0, tM = 0, tH = 0;
       if (sc === 'stairs') {
         const slope = Math.abs(terrainH(worldX + 0.45) - terrainH(worldX - 0.45));
-        tC = slope > 0.04 ? 0.86 : 0.42;
-        tM = 1 - tC;
+        tC = slope > 0.04 ? 0.86 : 0.42; tM = 1 - tC;
       } else if (sc === 'payload') {
-        tM = actualVx > 2.1 ? 0.88 : 0.35;
-        tR = 1 - tM;
+        tM = actualVx > 2.1 ? 0.88 : 0.35; tR = 1 - tM;
       } else if (actualVx < 2.45) {
         tR = 1;
       } else if (actualVx < 5.4) {
@@ -795,8 +590,7 @@
         tH = Math.max(0, 1 - tR - tM);
       } else {
         const alpha = Math.min(1, (actualVx - 5.4) / 1.4);
-        tH = 0.72 + 0.28 * alpha;
-        tM = 1 - tH;
+        tH = 0.72 + 0.28 * alpha; tM = 1 - tH;
       }
 
       const blend = Math.min(1, dt * 6.5);
@@ -827,10 +621,10 @@
       if (expOut) expOut.textContent = dom;
       if (msOut) msOut.textContent = `${(6.9 + 0.35 * Math.sin(worldX * 1.7)).toFixed(1)} ms`;
       const cbfActive = (weights.HIGH > 0.45 || Math.abs(pitch) > 0.16);
-      if (cbfOut) cbfOut.textContent = powTimer > 0.25 ? 'POW!' : (cbfActive ? 'GUARD' : 'SAFE');
+      if (cbfOut) cbfOut.textContent = impulseTagTimer > 0.2 ? '250N!' : (cbfActive ? 'GUARD' : 'SAFE');
       if (activeHud === 'quad' && phaseEl) {
-        phaseEl.textContent = `${dom} · ${actualVx.toFixed(1)}m/s`;
-        phaseEl.classList.toggle('bwd', powTimer > 0.25);
+        phaseEl.textContent = dom;
+        phaseEl.classList.toggle('bwd', impulseTagTimer > 0.2);
       }
     };
 
@@ -843,58 +637,35 @@
       if (quadCanvas.width !== cw || quadCanvas.height !== ch) { quadCanvas.width = cw; quadCanvas.height = ch; }
 
       const T = themeCache || readThemeTokens();
-      const ink = '#14161f';
+      const strokeCol = T.isLight ? '#12141a' : '#e2e8f0';
+      const darkJoint = '#12141a';
       ctx.save();
       ctx.scale(dpr, dpr);
       const w = rect.width, h = rect.height;
       ctx.clearRect(0, 0, w, h);
 
       const scale = Math.min(w / 6.2, h / 3.4);
-      const baseGroundY = h * 0.77;
+      const baseGroundY = h * 0.78;
       const robotScreenX = w * 0.45;
       const screenToWorldX = sx => worldX + (sx - robotScreenX) / scale;
       const worldToScreenY = wy => baseGroundY - wy * scale;
 
-      // Fluffy cartoon clouds in background
-      const drawCloud = (cx, cy, s) => {
-        ctx.save();
-        ctx.translate(cx, cy);
-        ctx.scale(s, s);
-        ctx.fillStyle = T.isLight ? '#ffffff' : 'rgba(255,255,255,0.14)';
-        ctx.strokeStyle = T.isLight ? ink : T.rim;
-        ctx.lineWidth = 2.2;
-        ctx.beginPath();
-        ctx.arc(0, 0, 14, Math.PI * 0.5, Math.PI * 1.5);
-        ctx.arc(14, -8, 16, Math.PI * 1.0, Math.PI * 1.88);
-        ctx.arc(31, -2, 13, Math.PI * 1.3, Math.PI * 0.5);
-        ctx.closePath();
-        ctx.fill();
-        ctx.stroke();
-        ctx.restore();
-      };
-      const cloudOffset1 = ((w + 140) - ((worldX * 18) % (w + 140))) - 70;
-      const cloudOffset2 = ((w + 140) - ((worldX * 11 + 230) % (w + 140))) - 70;
-      drawCloud(cloudOffset1, 56, 0.85);
-      drawCloud(cloudOffset2, 86, 0.68);
-
-      // Bold Comic Speed Lines
-      if (actualVx > 3.8 && !reduced) {
-        ctx.strokeStyle = T.isLight ? ink : T.acc;
-        ctx.globalAlpha = Math.min(0.45, (actualVx - 3.5) * 0.08);
-        ctx.lineWidth = 2.2;
+      // Crisp horizontal velocity drafting streaks
+      if (actualVx > 4.0 && !reduced) {
+        ctx.strokeStyle = `rgba(${T.accRgb}, ${Math.min(0.32, (actualVx - 3.8) * 0.06)})`;
+        ctx.lineWidth = 1.6;
         ctx.lineCap = 'round';
-        for (let i = 0; i < 5; i++) {
-          const ly = 66 + i * ((baseGroundY - 94) / 4);
-          const lx = ((w - ((worldX * 105 + i * 147) % (w + 100))) - 50);
+        for (let i = 0; i < 4; i++) {
+          const ly = 96 + i * ((baseGroundY - 122) / 3);
+          const lx = ((w - ((worldX * 98 + i * 145) % (w + 90))) - 45);
           ctx.beginPath();
           ctx.moveTo(lx, ly);
-          ctx.lineTo(lx + 24 + actualVx * 4.5, ly);
+          ctx.lineTo(lx + 20 + actualVx * 3.8, ly);
           ctx.stroke();
         }
-        ctx.globalAlpha = 1;
       }
 
-      // Cel-Shaded Cartoon Ground Turf
+      // Cel-shaded ground fill + bold 2.4px ink surface line
       ctx.beginPath();
       for (let sx = 0; sx <= w; sx += 4) {
         const wx = screenToWorldX(sx);
@@ -905,10 +676,9 @@
       ctx.lineTo(w, h);
       ctx.lineTo(0, h);
       ctx.closePath();
-      ctx.fillStyle = T.isLight ? '#86efac' : 'rgba(52, 211, 153, 0.24)';
+      ctx.fillStyle = T.tint;
       ctx.fill();
 
-      // Top Ink Stroke along Terrain
       ctx.beginPath();
       for (let sx = 0; sx <= w; sx += 4) {
         const wx = screenToWorldX(sx);
@@ -916,59 +686,40 @@
         if (sx === 0) ctx.moveTo(sx, sy);
         else ctx.lineTo(sx, sy);
       }
-      ctx.strokeStyle = T.isLight ? ink : T.mint;
-      ctx.lineWidth = 3.2;
+      ctx.strokeStyle = strokeCol;
+      ctx.lineWidth = 2.4;
       ctx.stroke();
 
-      // Distance Marker Signposts
-      ctx.font = '800 9.5px "JetBrains Mono", monospace';
+      // Clean meter ticks
+      ctx.font = '600 9.5px "JetBrains Mono", monospace';
       ctx.textAlign = 'center';
       const firstTick = Math.floor(screenToWorldX(0) / 2) * 2;
       const lastTick = Math.ceil(screenToWorldX(w) / 2) * 2;
       for (let m = firstTick; m <= lastTick; m += 2) {
         const sx = robotScreenX + (m - worldX) * scale;
         const sy = worldToScreenY(terrainH(m));
-        ctx.strokeStyle = T.isLight ? ink : T.rim;
-        ctx.lineWidth = 2;
-        ctx.beginPath(); ctx.moveTo(sx, sy); ctx.lineTo(sx, sy + 7); ctx.stroke();
+        ctx.strokeStyle = T.txt3;
+        ctx.lineWidth = 1.3;
+        ctx.beginPath(); ctx.moveTo(sx, sy); ctx.lineTo(sx, sy + 6); ctx.stroke();
         if (m % 10 === 0) {
-          ctx.fillStyle = T.isLight ? ink : T.txt;
-          ctx.fillText(`${((m % 100) + 100) % 100}m`, sx, sy + 19);
+          ctx.fillStyle = T.txt2;
+          ctx.fillText(`${((m % 100) + 100) % 100}m`, sx, sy + 18);
         }
       }
 
       const groundUnder = 0.5 * (terrainH(worldX - 0.28) + terrainH(worldX + 0.28));
-      const gaitLift = (weights.MID * 0.038 + weights.HIGH * 0.074) * Math.abs(Math.sin(phase));
+      const gaitLift = (weights.MID * 0.036 + weights.HIGH * 0.07) * Math.abs(Math.sin(phase));
       const crouch = SCENARIOS[scIdx].id === 'payload' ? -0.025 : 0;
       const bodyWorldY = groundUnder + 0.43 + gaitLift + crouch;
-      const bx = robotScreenX;
-      const by = worldToScreenY(bodyWorldY);
+      const bx = robotScreenX, by = worldToScreenY(bodyWorldY);
 
-      const bodyHalfL = 0.32 * scale;
-      const bodyH = 0.16 * scale;
-      const l1 = 0.23 * scale, l2 = 0.23 * scale, wheelR = 0.095 * scale;
-
-      // Cartoon Dust Puffs Behind Rear Wheel!
-      if (actualVx > 3.2 && !reduced) {
-        for (let p = 0; p < 3; p++) {
-          const prog = ((phase * 0.35 + p * 0.33) % 1);
-          const px = bx - bodyHalfL - 12 - prog * (28 + actualVx * 4);
-          const py = worldToScreenY(terrainH(worldX - 0.4)) - 7 - Math.sin(prog * Math.PI) * 11;
-          const pr = (1 - prog * 0.55) * (6 + actualVx * 0.6);
-          ctx.fillStyle = '#ffffff';
-          ctx.strokeStyle = ink;
-          ctx.lineWidth = 2;
-          ctx.beginPath();
-          ctx.arc(px, py, Math.max(2, pr), 0, Math.PI * 2);
-          ctx.fill();
-          ctx.stroke();
-        }
-      }
+      const bodyHalfL = 0.32 * scale, bodyH = 0.145 * scale;
+      const l1 = 0.23 * scale, l2 = 0.23 * scale, wheelR = 0.09 * scale;
 
       const cosP = Math.cos(pitch), sinP = Math.sin(pitch);
       const hipPos = sign => ({
-        x: bx + sign * bodyHalfL * 0.74 * cosP,
-        y: by + sign * bodyHalfL * 0.74 * sinP
+        x: bx + sign * bodyHalfL * 0.76 * cosP,
+        y: by + sign * bodyHalfL * 0.76 * sinP
       });
 
       const legAmpX = (weights.CLIMB * 0.13 + weights.MID * 0.16 + weights.HIGH * 0.25) * scale;
@@ -992,178 +743,150 @@
         const knee = solveIK2Link(hip.x, hip.y, fx, fy, l1, l2);
 
         ctx.save();
-        ctx.globalAlpha = leg.near ? 1 : 0.62;
+        ctx.globalAlpha = leg.near ? 1 : 0.48;
         ctx.lineCap = 'round';
         ctx.lineJoin = 'round';
 
-        // Thick Inked Cartoon Leg Bone
-        ctx.strokeStyle = ink;
-        ctx.lineWidth = leg.near ? 8.5 : 7;
+        // Cel-inked actuator linkage
+        ctx.strokeStyle = darkJoint;
+        ctx.lineWidth = leg.near ? 7.2 : 5.6;
         ctx.beginPath(); ctx.moveTo(hip.x, hip.y); ctx.lineTo(knee.x, knee.y); ctx.lineTo(fx, fy); ctx.stroke();
 
-        ctx.strokeStyle = leg.near ? '#ffffff' : '#cbd5e1';
-        ctx.lineWidth = leg.near ? 4.2 : 3.2;
+        ctx.strokeStyle = leg.near ? '#f8fafc' : '#94a3b8';
+        ctx.lineWidth = leg.near ? 3.4 : 2.4;
         ctx.beginPath(); ctx.moveTo(hip.x, hip.y); ctx.lineTo(knee.x, knee.y); ctx.lineTo(fx, fy); ctx.stroke();
 
-        // Chunky Cartoon Tire + Hubcap
-        ctx.fillStyle = '#334155';
-        ctx.strokeStyle = ink;
-        ctx.lineWidth = 2.6;
+        // Cel-shaded motorized wheel
+        ctx.fillStyle = '#1e293b';
+        ctx.strokeStyle = darkJoint;
+        ctx.lineWidth = 2.2;
         ctx.beginPath(); ctx.arc(fx, fy, wheelR, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
 
-        ctx.strokeStyle = T.sticker;
-        ctx.lineWidth = 1.8;
+        ctx.strokeStyle = '#94a3b8';
+        ctx.lineWidth = 1.4;
         for (let k = 0; k < 3; k++) {
           const ang = wheelAngle + (k * Math.PI * 2) / 3;
           ctx.beginPath();
           ctx.moveTo(fx, fy);
-          ctx.lineTo(fx + Math.cos(ang) * (wheelR - 3), fy + Math.sin(ang) * (wheelR - 3));
+          ctx.lineTo(fx + Math.cos(ang) * (wheelR - 2.5), fy + Math.sin(ang) * (wheelR - 2.5));
           ctx.stroke();
         }
-        ctx.fillStyle = T.acc2;
-        ctx.strokeStyle = ink;
-        ctx.lineWidth = 1.8;
-        ctx.beginPath(); ctx.arc(fx, fy, wheelR * 0.36, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+        ctx.fillStyle = T.acc;
+        ctx.beginPath(); ctx.arc(fx, fy, wheelR * 0.3, 0, Math.PI * 2); ctx.fill();
 
-        // Cartoon Joint Rivets
-        ctx.fillStyle = T.sticker;
-        ctx.beginPath(); ctx.arc(knee.x, knee.y, 4, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
-        ctx.beginPath(); ctx.arc(hip.x, hip.y, 4.4, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+        // Actuator joints
+        ctx.fillStyle = leg.near ? T.acc : '#64748b';
+        ctx.strokeStyle = darkJoint;
+        ctx.lineWidth = 1.8;
+        ctx.beginPath(); ctx.arc(knee.x, knee.y, 3.4, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+        ctx.beginPath(); ctx.arc(hip.x, hip.y, 3.8, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
         ctx.restore();
       };
 
       legs.filter(l => !l.near).forEach(drawLeg);
 
-      // Cel-Shaded Cartoon Robot Chassis + Visor Eyes + Bouncing Antenna!
+      // Industrial Cel-Shaded Chassis (Teenage Engineering aesthetic)
       ctx.save();
       ctx.translate(bx, by);
       ctx.rotate(pitch);
 
-      // +10 KG Cartoon Wooden/Steel Crate Payload
       if (SCENARIOS[scIdx].id === 'payload') {
-        ctx.fillStyle = T.sticker;
-        ctx.strokeStyle = ink;
-        ctx.lineWidth = 2.6;
+        ctx.fillStyle = T.acc;
+        ctx.strokeStyle = darkJoint;
+        ctx.lineWidth = 2;
         ctx.beginPath();
-        ctx.roundRect(-bodyHalfL * 0.55, -bodyH * 1.48, bodyHalfL * 1.0, bodyH * 0.96, 6);
+        ctx.roundRect(-bodyHalfL * 0.45, -bodyH * 1.45, bodyHalfL * 0.94, bodyH * 0.9, 4);
         ctx.fill(); ctx.stroke();
-        ctx.fillStyle = ink;
-        ctx.font = '800 9px "JetBrains Mono", monospace';
+        ctx.fillStyle = '#ffffff';
+        ctx.font = '700 8.5px "JetBrains Mono", monospace';
         ctx.textAlign = 'center';
-        ctx.fillText('10 KG!', -bodyHalfL * 0.05, -bodyH * 0.88);
+        ctx.fillText('10 KG', bodyHalfL * 0.02, -bodyH * 0.88);
       }
 
-      // Little Bouncing Robot Antenna
-      const antWobble = Math.sin(phase * 1.2) * 3.5;
-      ctx.strokeStyle = ink;
-      ctx.lineWidth = 2.8;
+      // Main chassis body
+      ctx.fillStyle = '#f8fafc';
+      ctx.strokeStyle = darkJoint;
+      ctx.lineWidth = 2.4;
       ctx.beginPath();
-      ctx.moveTo(bodyHalfL * 0.48, -bodyH / 2);
-      ctx.lineTo(bodyHalfL * 0.56 + antWobble, -bodyH / 2 - 13);
-      ctx.stroke();
-      ctx.fillStyle = T.acc2;
-      ctx.beginPath();
-      ctx.arc(bodyHalfL * 0.56 + antWobble, -bodyH / 2 - 15, 4.5, 0, Math.PI * 2);
+      ctx.roundRect(-bodyHalfL, -bodyH / 2, bodyHalfL * 2, bodyH, 7);
       ctx.fill(); ctx.stroke();
 
-      // Main Rounded Torso
+      // Technical accent band + status LED
       ctx.fillStyle = T.acc;
-      ctx.strokeStyle = ink;
-      ctx.lineWidth = 3;
+      ctx.fillRect(-bodyHalfL + 8, -3, bodyHalfL * 1.25, 6);
+      ctx.fillStyle = darkJoint;
       ctx.beginPath();
-      ctx.roundRect(-bodyHalfL, -bodyH / 2, bodyHalfL * 2, bodyH, 10);
-      ctx.fill(); ctx.stroke();
-
-      // White Cel Specular Highlight along Top of Torso
-      ctx.strokeStyle = 'rgba(255,255,255,0.65)';
-      ctx.lineWidth = 2.6;
-      ctx.lineCap = 'round';
-      ctx.beginPath();
-      ctx.moveTo(-bodyHalfL + 8, -bodyH / 2 + 4.5);
-      ctx.lineTo(bodyHalfL * 0.25, -bodyH / 2 + 4.5);
-      ctx.stroke();
-
-      // Racing Sticker Stripe
-      ctx.fillStyle = T.sticker;
-      ctx.strokeStyle = ink;
-      ctx.lineWidth = 1.8;
-      ctx.beginPath();
-      ctx.roundRect(-bodyHalfL + 8, -4.5, bodyHalfL * 0.82, 9, 4);
-      ctx.fill(); ctx.stroke();
-
-      // Cute Robot Face Visor on Front Right
-      const vx = bodyHalfL * 0.26, vy = -bodyH * 0.34, vw = bodyHalfL * 0.64, vh = bodyH * 0.68;
-      ctx.fillStyle = ink;
-      ctx.beginPath();
-      ctx.roundRect(vx, vy, vw, vh, 6);
+      ctx.roundRect(bodyHalfL * 0.44, -bodyH * 0.28, bodyHalfL * 0.42, bodyH * 0.56, 3);
       ctx.fill();
-
-      // Expressive LED Eyes (wide O_O when pushed, determined eyes in sprint!)
-      const surprised = powTimer > 0.2;
-      const eyeR = surprised ? 3.8 : 2.9;
-      const eye1X = vx + vw * 0.34, eye2X = vx + vw * 0.72, eyeY = vy + vh * 0.52;
-      ctx.fillStyle = surprised ? T.sticker : '#38bdf8';
-      ctx.beginPath(); ctx.arc(eye1X, eyeY, eyeR, 0, Math.PI * 2); ctx.fill();
-      ctx.beginPath(); ctx.arc(eye2X, eyeY, eyeR, 0, Math.PI * 2); ctx.fill();
-      ctx.fillStyle = '#ffffff';
-      ctx.beginPath(); ctx.arc(eye1X + 0.9, eyeY - 0.9, 1.1, 0, Math.PI * 2); ctx.fill();
-      ctx.beginPath(); ctx.arc(eye2X + 0.9, eyeY - 0.9, 1.1, 0, Math.PI * 2); ctx.fill();
-
+      ctx.fillStyle = '#38bdf8';
+      ctx.beginPath(); ctx.arc(bodyHalfL * 0.68, 0, 2.5, 0, Math.PI * 2); ctx.fill();
       ctx.restore();
 
       legs.filter(l => l.near).forEach(drawLeg);
 
-      // Comic Starburst Popup when clicked ("POW! 250N!")
-      if (powTimer > 0) {
-        drawComicBurst(bx - 12, by - bodyH - 36, 'POW! 250N!', T);
+      // Crisp Telemetry Vector Badge on 250 N Push
+      if (impulseTagTimer > 0) {
+        ctx.save();
+        const tx = bx - 54, ty = by - bodyH - 36;
+        ctx.fillStyle = darkJoint;
+        ctx.beginPath(); ctx.roundRect(tx + 2, ty + 2, 108, 22, 5); ctx.fill();
+        ctx.fillStyle = T.acc;
+        ctx.strokeStyle = darkJoint;
+        ctx.lineWidth = 1.8;
+        ctx.beginPath(); ctx.roundRect(tx, ty, 108, 22, 5); ctx.fill(); ctx.stroke();
+        ctx.fillStyle = '#ffffff';
+        ctx.font = '700 9.5px "JetBrains Mono", monospace';
+        ctx.textAlign = 'center';
+        ctx.fillText('250N IMPULSE', tx + 54, ty + 14.5);
+        ctx.restore();
       }
 
-      // Top-left Comic Telemetry Sticker Card
+      // Top-left Cel Telemetry Panel
       const pad = 12;
       ctx.fillStyle = T.bg2;
       ctx.strokeStyle = T.rim;
-      ctx.lineWidth = 2.2;
-      ctx.beginPath(); ctx.roundRect(pad, 10, 184, 86, 12); ctx.fill(); ctx.stroke();
+      ctx.lineWidth = 1.8;
+      ctx.beginPath(); ctx.roundRect(pad, 10, 178, 82, 9); ctx.fill(); ctx.stroke();
 
       ctx.textAlign = 'left';
-      ctx.font = '800 10px "JetBrains Mono", monospace';
-      ctx.fillStyle = T.acc;
+      ctx.font = '700 9.8px "JetBrains Mono", monospace';
+      ctx.fillStyle = T.txt;
       ctx.fillText(SCENARIOS[scIdx].title, pad + 10, 25);
-      ctx.font = '700 8.8px "JetBrains Mono", monospace';
-      ctx.fillStyle = T.acc2;
-      ctx.fillText('boop robot for 250N POW!', pad + 10, 37);
+      ctx.font = '500 8.5px "JetBrains Mono", monospace';
+      ctx.fillStyle = T.txt3;
+      ctx.fillText('click robot: 250N push', pad + 10, 36);
 
       const expList = [['ROLL', weights.ROLL], ['CLIMB', weights.CLIMB], ['MID', weights.MID], ['HIGH', weights.HIGH]];
       expList.forEach(([name, val], idx) => {
-        const y = 44 + idx * 11.5;
+        const y = 43 + idx * 11;
         ctx.fillStyle = val > 0.45 ? T.txt : T.txt3;
-        ctx.font = '800 8.5px "JetBrains Mono", monospace';
-        ctx.fillText(name, pad + 10, y + 6.5);
-        const barX = pad + 48, barW = 122;
-        ctx.fillStyle = `rgba(${T.accRgb}, 0.16)`;
-        ctx.fillRect(barX, y, barW, 6.5);
-        ctx.fillStyle = val > 0.45 ? T.acc2 : T.acc;
-        ctx.fillRect(barX, y, Math.max(2, barW * Math.min(1, val)), 6.5);
+        ctx.font = '700 8.5px "JetBrains Mono", monospace';
+        ctx.fillText(name, pad + 10, y + 6);
+        const barX = pad + 46, barW = 118;
+        ctx.fillStyle = T.tint;
+        ctx.fillRect(barX, y, barW, 5.8);
+        ctx.fillStyle = val > 0.45 ? T.acc : T.acc2;
+        ctx.fillRect(barX, y, Math.max(2, barW * Math.min(1, val)), 5.8);
       });
 
-      // Top-right Speed & Pitch Oscilloscope Pill
+      // Top-right Speed & Pitch Scope Panel
       const rx = w - pad;
       ctx.fillStyle = T.bg2;
       ctx.strokeStyle = T.rim;
-      ctx.lineWidth = 2.2;
-      ctx.beginPath(); ctx.roundRect(rx - 110, 10, 110, 70, 12); ctx.fill(); ctx.stroke();
+      ctx.lineWidth = 1.8;
+      ctx.beginPath(); ctx.roundRect(rx - 108, 10, 108, 68, 9); ctx.fill(); ctx.stroke();
 
       ctx.textAlign = 'right';
-      ctx.font = '700 18px "Fredoka", sans-serif';
+      ctx.font = '800 17px "Bricolage Grotesque", sans-serif';
       ctx.fillStyle = T.txt;
-      ctx.fillText(`${actualVx.toFixed(1)} m/s`, rx - 10, 30);
-      ctx.font = '700 9px "JetBrains Mono", monospace';
+      ctx.fillText(`${actualVx.toFixed(1)} m/s`, rx - 10, 29);
+      ctx.font = '500 8.8px "JetBrains Mono", monospace';
       ctx.fillStyle = T.txt3;
-      ctx.fillText(`pitch ${(pitch * 57.3).toFixed(1)}°`, rx - 10, 42);
+      ctx.fillText(`pitch ${(pitch * 57.3).toFixed(1)}°`, rx - 10, 41);
 
-      const sw = 90, sh = 20, sx0 = rx - 100, sy0 = 50;
-      ctx.strokeStyle = T.rim;
-      ctx.lineWidth = 1.4;
+      const sw = 88, sh = 18, sx0 = rx - 98, sy0 = 49;
+      ctx.strokeStyle = T.tint;
+      ctx.lineWidth = 1.2;
       ctx.strokeRect(sx0, sy0, sw, sh);
       ctx.beginPath();
       pitchHist.forEach((pVal, i) => {
@@ -1172,8 +895,8 @@
         if (i === 0) ctx.moveTo(px, py);
         else ctx.lineTo(px, py);
       });
-      ctx.strokeStyle = T.acc2;
-      ctx.lineWidth = 2;
+      ctx.strokeStyle = T.acc;
+      ctx.lineWidth = 1.6;
       ctx.stroke();
 
       ctx.restore();
@@ -1188,9 +911,9 @@
 
     speedInput?.addEventListener('input', e => { cmdVx = parseFloat(e.target.value) || 4.0; });
     quadCanvas.addEventListener('click', () => {
-      pushImpulse = (Math.random() > 0.5 ? 1 : -1) * 8.2;
-      powTimer = 1.15;
-      showToast('💥 <b>POW! 250 N push!</b> Watch blind 50 Hz IMU recovery!');
+      pushImpulse = (Math.random() > 0.5 ? 1 : -1) * 7.8;
+      impulseTagTimer = 1.0;
+      showToast('Applied <b>250 N impulse</b> · blind IMU recovery');
     });
 
     let lastTs = performance.now();
@@ -1211,7 +934,7 @@
         if (dsBtn) dsBtn.textContent = SCENARIOS[scIdx].label;
         const dom = Object.entries(weights).sort((a, b) => b[1] - a[1])[0][0];
         if (phaseEl) {
-          phaseEl.textContent = `${dom} · ${actualVx.toFixed(1)}m/s`;
+          phaseEl.textContent = dom;
           phaseEl.classList.remove('bwd');
         }
         drawQuad();
@@ -1220,7 +943,7 @@
     };
   })();
 
-  /* ---------------- ENGINE 2: CEL-SHADED CARTOON MLP TRAINER ---------------- */
+  /* ---------------- ENGINE 2: CEL-INK MLP BACKPROP TRAINER ---------------- */
   const mlpApi = (() => {
     if (!mlpCanvas) return { sync: () => {}, nextDataset: () => {} };
     const ctx = mlpCanvas.getContext('2d');
@@ -1376,7 +1099,7 @@
       if (mlpCanvas.width !== cw || mlpCanvas.height !== ch) { mlpCanvas.width = cw; mlpCanvas.height = ch; }
 
       const T = themeCache || readThemeTokens();
-      const ink = '#14161f';
+      const ink = '#12141a';
       ctx.save();
       ctx.scale(dpr, dpr);
       const w = rect.width, h = rect.height;
@@ -1397,19 +1120,14 @@
       const gapT = (pGlobal * gapCount) - activeGap;
       const curL = isBwd ? (gapCount - 1 - activeGap) : activeGap;
 
-      ctx.strokeStyle = T.rim; ctx.lineWidth = 2;
-      ctx.setLineDash([6, 5]);
-      ctx.beginPath(); ctx.moveTo(splitX, 14); ctx.lineTo(splitX, h - 14); ctx.stroke();
-      ctx.setLineDash([]);
-
       for (let l = 0; l < W.length; l++) {
         for (let j = 0; j < W[l].length; j++) {
           for (let i = 0; i < W[l][j].length; i++) {
             const wt = W[l][j][i], mag = Math.min(1, Math.abs(wt) / 2.2);
             const a = pos[l][i], b = pos[l + 1][j];
-            const rgb = wt >= 0 ? T.accRgb : T.acc2Rgb;
-            ctx.strokeStyle = `rgba(${rgb}, ${0.22 + mag * 0.65})`;
-            ctx.lineWidth = 1.2 + mag * 2.4;
+            const rgb = wt >= 0 ? T.acc2Rgb : T.accRgb;
+            ctx.strokeStyle = `rgba(${rgb}, ${0.18 + mag * 0.58})`;
+            ctx.lineWidth = 1.0 + mag * 2.1;
             ctx.beginPath();
             const mx = (a.x + b.x) * 0.5;
             ctx.moveTo(a.x, a.y);
@@ -1421,32 +1139,26 @@
               const inv = 1 - t;
               const px = inv * inv * inv * a.x + 3 * inv * inv * t * mx + 3 * inv * t * t * mx + t * t * t * b.x;
               const py = inv * inv * inv * a.y + 3 * inv * inv * t * a.y + 3 * inv * t * t * b.y + t * t * t * b.y;
-              ctx.fillStyle = isBwd ? T.sticker : T.acc2;
-              ctx.strokeStyle = ink;
-              ctx.lineWidth = 1.4;
-              ctx.beginPath(); ctx.arc(px, py, 2.6 + mag * 1.3, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+              ctx.fillStyle = isBwd ? T.acc : T.acc2;
+              ctx.beginPath(); ctx.arc(px, py, 2.5, 0, Math.PI * 2); ctx.fill();
             }
           }
         }
       }
 
-      const labels = ['x₁,x₂', 'h₁ (6)', 'h₂ (6)', 'ŷ'];
-      ctx.font = '800 10px "JetBrains Mono", monospace';
+      const labels = ['x₁,x₂', 'h₁(6)', 'h₂(6)', 'ŷ'];
+      ctx.font = '600 10px "JetBrains Mono", monospace';
       ctx.textAlign = 'center';
       pos.forEach((ln, l) => {
-        ctx.fillStyle = T.txt;
-        ctx.fillText(labels[l], layerX[l], h - 9);
+        ctx.fillStyle = T.txt2;
+        ctx.fillText(labels[l], layerX[l], h - 10);
         ln.forEach((n, j) => {
           const val = isBwd ? Math.min(1, (grads[l]?.[j] || 0) * 3.5) : Math.min(1, acts[l]?.[j] || 0.2);
-          const r = l === 0 || l === ARCH.length - 1 ? 10 : 8.5;
-          // Cel-shaded cartoon neuron with thick ink border + white shine dot!
-          ctx.fillStyle = isBwd ? T.sticker : (val > 0.45 ? T.acc : T.bg2);
-          ctx.strokeStyle = ink;
-          ctx.lineWidth = 2.4;
+          const r = l === 0 || l === ARCH.length - 1 ? 8.5 : 7.2;
+          ctx.fillStyle = val > 0.45 ? (isBwd ? T.acc : T.acc2) : T.bg2;
+          ctx.strokeStyle = T.isLight ? ink : '#cbd5e1';
+          ctx.lineWidth = 2;
           ctx.beginPath(); ctx.arc(n.x, n.y, r, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
-
-          ctx.fillStyle = '#ffffff';
-          ctx.beginPath(); ctx.arc(n.x - r * 0.32, n.y - r * 0.32, r * 0.24, 0, Math.PI * 2); ctx.fill();
         });
       });
 
@@ -1457,15 +1169,11 @@
       plotBox = { bx, by, side };
       const G = 24, cell = side / G;
 
-      // Hard cartoon offset shadow behind decision boundary box
       ctx.fillStyle = ink;
-      ctx.beginPath(); ctx.roundRect(bx + 4, by + 4, side, side, 12); ctx.fill();
+      ctx.beginPath(); ctx.roundRect(bx + 3, by + 3, side, side, 9); ctx.fill();
 
       ctx.save();
-      ctx.beginPath();
-      ctx.roundRect(bx, by, side, side, 12);
-      ctx.clip();
-
+      ctx.beginPath(); ctx.roundRect(bx, by, side, side, 9); ctx.clip();
       ctx.fillStyle = T.bg2;
       ctx.fillRect(bx, by, side, side);
 
@@ -1475,8 +1183,8 @@
           const x1 = -1.15 + ((gx + 0.5) / G) * 2.3;
           const p = forward(x1, x2)[W.length][0];
           const conf = Math.abs(p - 0.5) * 2;
-          const rgb = p >= 0.5 ? T.accRgb : T.stickerRgb;
-          ctx.fillStyle = `rgba(${rgb}, ${0.18 + conf * 0.42})`;
+          const rgb = p >= 0.5 ? T.acc2Rgb : T.accRgb;
+          ctx.fillStyle = `rgba(${rgb}, ${0.12 + conf * 0.34})`;
           ctx.fillRect(bx + gx * cell, by + gy * cell, cell + 0.7, cell + 0.7);
         }
       }
@@ -1484,17 +1192,17 @@
       for (const [x1, x2, y] of data) {
         const px = bx + ((x1 + 1.15) / 2.3) * side;
         const py = by + ((1.15 - x2) / 2.3) * side;
-        ctx.fillStyle = y ? T.acc : T.accent2 || T.acc2;
-        ctx.strokeStyle = ink;
-        ctx.lineWidth = 1.8;
-        ctx.beginPath(); ctx.arc(px, py, 4.1, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+        ctx.fillStyle = y ? T.acc2 : T.acc;
+        ctx.strokeStyle = '#ffffff';
+        ctx.lineWidth = 1.4;
+        ctx.beginPath(); ctx.arc(px, py, 3.6, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
       }
       ctx.restore();
 
-      ctx.strokeStyle = ink; ctx.lineWidth = 2.6;
-      ctx.beginPath(); ctx.roundRect(bx, by, side, side, 12); ctx.stroke();
-      ctx.fillStyle = T.txt; ctx.textAlign = 'center';
-      ctx.fillText(hold > 0 ? 'CONVERGED! (click +pt)' : 'click plot to add dot!', bx + side / 2, h - 9);
+      ctx.strokeStyle = T.rim; ctx.lineWidth = 2;
+      ctx.beginPath(); ctx.roundRect(bx, by, side, side, 9); ctx.stroke();
+      ctx.fillStyle = T.txt3; ctx.textAlign = 'center';
+      ctx.fillText(hold > 0 ? 'converged ✓' : 'decision boundary', bx + side / 2, h - 10);
       ctx.restore();
     };
 
@@ -1510,7 +1218,7 @@
       if (epoch > 140) epoch = 60;
       evalMetrics();
       drawMlp();
-      showToast(`🎯 Dropped class <b>${cls}</b> dot at (${x1.toFixed(2)}, ${x2.toFixed(2)})!`);
+      showToast(`Added class <b>${cls}</b> sample`);
       return true;
     };
 
@@ -1529,9 +1237,7 @@
         } else if (!reduced) {
           const prevBwd = animT >= 1;
           animT += dt * 2.1;
-          if (!prevBwd && animT >= 1 && phaseEl) {
-            phaseEl.textContent = 'BWD'; phaseEl.classList.add('bwd');
-          }
+          if (!prevBwd && animT >= 1 && phaseEl) { phaseEl.textContent = 'BWD'; phaseEl.classList.add('bwd'); }
           if (animT >= 2) {
             animT -= 2;
             if (phaseEl) { phaseEl.textContent = 'FWD'; phaseEl.classList.remove('bwd'); }
@@ -1546,12 +1252,8 @@
       }
       requestAnimationFrame(frame);
     };
-    if (reduced) {
-      for (let i = 0; i < 90; i++) trainStep();
-      hold = 1;
-    } else {
-      requestAnimationFrame(frame);
-    }
+    if (reduced) { for (let i = 0; i < 90; i++) trainStep(); hold = 1; }
+    else requestAnimationFrame(frame);
 
     return {
       sync: () => {
@@ -1562,49 +1264,39 @@
         }
         requestAnimationFrame(drawMlp);
       },
-      nextDataset: () => {
-        dsIdx = (dsIdx + 1) % DATASETS.length;
-        initNet();
-        drawMlp();
-      }
+      nextDataset: () => { dsIdx = (dsIdx + 1) % DATASETS.length; initNet(); drawMlp(); }
     };
   })();
 
-  /* ---------------- ENGINE 3: CARTOON UNIHELP A2A MULTI-AGENT SIM ---------------- */
+  /* ---------------- ENGINE 3: CEL-INK UNIHELP A2A ROUTER SIM ---------------- */
   const a2aApi = (() => {
     if (!a2aCanvas) return { sync: () => {}, triggerBurst: () => {} };
     const ctx = a2aCanvas.getContext('2d');
-    const CALLERS = ['Student', 'Faculty', 'Admin', 'Coding CLI'];
+    const CALLERS = ['Student', 'Faculty', 'Admin', 'CLI Agent'];
     const SERVICES = ['Bus', 'Mess', 'Attend', 'Timetbl', 'Complnt', 'Notices', 'RoomBk'];
-    let cacheOn = true;
     const packets = [];
-    let spawnTimer = 0;
-    let totalReq = 120, cacheHits = 89;
+    let spawnTimer = 0, totalReq = 120, cacheHits = 89;
     const svcFlash = Array(SERVICES.length).fill(0);
 
     const spawnPacket = () => {
-      const caller = Math.floor(Math.random() * CALLERS.length);
-      const svc = Math.floor(Math.random() * SERVICES.length);
-      const cached = cacheOn && Math.random() < 0.73;
-      packets.push({ caller, svc, cached, stage: 0, t: 0, speed: 1.55 + Math.random() * 0.7 });
+      packets.push({
+        caller: Math.floor(Math.random() * CALLERS.length),
+        svc: Math.floor(Math.random() * SERVICES.length),
+        cached: Math.random() < 0.73,
+        stage: 0, t: 0, speed: 1.55 + Math.random() * 0.7
+      });
     };
 
     const triggerBurst = (toast = true) => {
-      cacheOn = !cacheOn ? true : cacheOn;
-      for (let k = 0; k < 12; k++) {
-        setTimeout(spawnPacket, k * 45);
-      }
-      if (toast) showToast('⚡ <b>ZAP! 45,000 req/day A2A Burst!</b> Prompt cache eating load!');
+      for (let k = 0; k < 12; k++) setTimeout(spawnPacket, k * 45);
+      if (toast) showToast('Triggered <b>45K req/day A2A load burst</b>');
     };
 
     a2aCanvas.addEventListener('click', () => triggerBurst(true));
 
     const updateA2A = dt => {
       spawnTimer += dt;
-      if (spawnTimer > 0.24) {
-        spawnTimer = 0;
-        if (packets.length < 28) spawnPacket();
-      }
+      if (spawnTimer > 0.24) { spawnTimer = 0; if (packets.length < 28) spawnPacket(); }
 
       for (let i = packets.length - 1; i >= 0; i--) {
         const p = packets[i];
@@ -1612,23 +1304,15 @@
         if (p.t >= 1) {
           if (p.stage === 0) {
             totalReq++;
-            if (p.cached) {
-              cacheHits++;
-              svcFlash[p.svc] = Math.max(svcFlash[p.svc], 0.45);
-              packets.splice(i, 1);
-            } else {
-              p.stage = 1;
-              p.t = 0;
-            }
+            if (p.cached) { cacheHits++; svcFlash[p.svc] = Math.max(svcFlash[p.svc], 0.45); packets.splice(i, 1); }
+            else { p.stage = 1; p.t = 0; }
           } else {
             svcFlash[p.svc] = 1.0;
             packets.splice(i, 1);
           }
         }
       }
-      for (let s = 0; s < svcFlash.length; s++) {
-        svcFlash[s] = Math.max(0, svcFlash[s] - dt * 1.9);
-      }
+      for (let s = 0; s < svcFlash.length; s++) svcFlash[s] = Math.max(0, svcFlash[s] - dt * 1.9);
 
       const hitPct = Math.round((cacheHits / Math.max(1, totalReq)) * 100);
       if ($('#a2a-hit')) $('#a2a-hit').textContent = `${hitPct}%`;
@@ -1640,17 +1324,17 @@
       }
     };
 
-    const drawCartoonPill = (x, y, pw, ph, rx, fill, stroke, text, textCol, fontStr) => {
-      ctx.fillStyle = '#14161f';
-      ctx.beginPath(); ctx.roundRect(x + 2.5, y + 2.5, pw, ph, rx); ctx.fill();
+    const drawPill = (x, y, pw, ph, rx, fill, stroke, text, fg) => {
+      ctx.fillStyle = '#12141a';
+      ctx.beginPath(); ctx.roundRect(x + 2, y + 2, pw, ph, rx); ctx.fill();
       ctx.fillStyle = fill;
       ctx.strokeStyle = stroke;
-      ctx.lineWidth = 2.2;
+      ctx.lineWidth = 1.8;
       ctx.beginPath(); ctx.roundRect(x, y, pw, ph, rx); ctx.fill(); ctx.stroke();
-      ctx.fillStyle = textCol;
-      ctx.font = fontStr;
+      ctx.fillStyle = fg;
+      ctx.font = '600 9.4px "JetBrains Mono", monospace';
       ctx.textAlign = 'center';
-      ctx.fillText(text, x + pw / 2, y + ph / 2 + 3.5);
+      ctx.fillText(text, x + pw / 2, y + ph / 2 + 3.2);
     };
 
     const drawA2A = () => {
@@ -1662,35 +1346,29 @@
       if (a2aCanvas.width !== cw || a2aCanvas.height !== ch) { a2aCanvas.width = cw; a2aCanvas.height = ch; }
 
       const T = themeCache || readThemeTokens();
-      const ink = '#14161f';
       ctx.save();
       ctx.scale(dpr, dpr);
       const w = rect.width, h = rect.height;
       ctx.clearRect(0, 0, w, h);
 
       const lx = 58, cx = w * 0.47, rx = w - 64;
-      const topPad = 38, botPad = h - 20;
+      const topPad = 36, botPad = h - 20;
       const callerPos = CALLERS.map((name, i) => ({
-        name,
-        x: lx,
-        y: topPad + 14 + (i / (CALLERS.length - 1)) * (botPad - topPad - 28)
+        name, x: lx, y: topPad + 14 + (i / (CALLERS.length - 1)) * (botPad - topPad - 28)
       }));
       const hub = { x: cx, y: (topPad + botPad) / 2 };
       const svcPos = SERVICES.map((name, i) => ({
-        name,
-        x: rx,
-        y: topPad + 4 + (i / (SERVICES.length - 1)) * (botPad - topPad - 8)
+        name, x: rx, y: topPad + 4 + (i / (SERVICES.length - 1)) * (botPad - topPad - 8)
       }));
 
       ctx.textAlign = 'left';
-      ctx.font = '800 10px "JetBrains Mono", monospace';
-      ctx.fillStyle = T.txt;
-      ctx.fillText('⚡ UNIHELP // A2A RBAC ROUTER + CACHE (2ND PRIZE · TECHQUEST 26)', 13, 19);
+      ctx.font = '700 9.8px "JetBrains Mono", monospace';
+      ctx.fillStyle = T.txt2;
+      ctx.fillText('UNIHELP // A2A RBAC ROUTER + PROMPT CACHE', 14, 19);
 
-      // Inked Pipes Callers -> Hub -> 7 Micro-Agents
       callerPos.forEach(c => {
-        ctx.strokeStyle = T.isLight ? 'rgba(20,22,31,0.35)' : `rgba(${T.accRgb}, 0.42)`;
-        ctx.lineWidth = 2;
+        ctx.strokeStyle = T.isLight ? 'rgba(18,20,26,0.28)' : 'rgba(148,163,184,0.32)';
+        ctx.lineWidth = 1.5;
         ctx.beginPath();
         ctx.moveTo(c.x + 36, c.y);
         ctx.bezierCurveTo((c.x + hub.x) / 2, c.y, (c.x + hub.x) / 2, hub.y, hub.x - 45, hub.y);
@@ -1698,67 +1376,47 @@
       });
       svcPos.forEach((s, idx) => {
         const fl = svcFlash[idx];
-        ctx.strokeStyle = fl > 0.1 ? T.acc2 : (T.isLight ? 'rgba(20,22,31,0.32)' : `rgba(${T.accRgb}, 0.35)`);
-        ctx.lineWidth = fl > 0.1 ? 3 : 1.8;
+        ctx.strokeStyle = fl > 0.1 ? T.acc : (T.isLight ? 'rgba(18,20,26,0.24)' : 'rgba(148,163,184,0.28)');
+        ctx.lineWidth = fl > 0.1 ? 2.2 : 1.4;
         ctx.beginPath();
         ctx.moveTo(hub.x + 45, hub.y);
         ctx.bezierCurveTo((hub.x + s.x) / 2, hub.y, (hub.x + s.x) / 2, s.y, s.x - 36, s.y);
         ctx.stroke();
       });
 
-      // Moving Cartoon Request Bubbles
       packets.forEach(p => {
         const t = p.t;
         let x0, y0, x1, y1;
-        if (p.stage === 0) {
-          x0 = callerPos[p.caller].x + 36; y0 = callerPos[p.caller].y;
-          x1 = hub.x - 45; y1 = hub.y;
-        } else {
-          x0 = hub.x + 45; y0 = hub.y;
-          x1 = svcPos[p.svc].x - 36; y1 = svcPos[p.svc].y;
-        }
-        const mx = (x0 + x1) * 0.5;
-        const inv = 1 - t;
+        if (p.stage === 0) { x0 = callerPos[p.caller].x + 36; y0 = callerPos[p.caller].y; x1 = hub.x - 45; y1 = hub.y; }
+        else { x0 = hub.x + 45; y0 = hub.y; x1 = svcPos[p.svc].x - 36; y1 = svcPos[p.svc].y; }
+        const mx = (x0 + x1) * 0.5, inv = 1 - t;
         const px = inv * inv * inv * x0 + 3 * inv * inv * t * mx + 3 * inv * t * t * mx + t * t * t * x1;
         const py = inv * inv * inv * y0 + 3 * inv * inv * t * y0 + 3 * inv * t * t * y1 + t * t * t * y1;
-        ctx.fillStyle = p.cached ? '#34d399' : T.sticker;
-        ctx.strokeStyle = ink;
-        ctx.lineWidth = 1.8;
-        ctx.beginPath();
-        ctx.arc(px, py, 4.6, 0, Math.PI * 2);
-        ctx.fill();
-        ctx.stroke();
+        ctx.fillStyle = p.cached ? T.ok : T.acc;
+        ctx.beginPath(); ctx.arc(px, py, 3.8, 0, Math.PI * 2); ctx.fill();
       });
 
-      // Caller Cartoon Pill Nodes
-      callerPos.forEach(c => {
-        drawCartoonPill(c.x - 44, c.y - 11, 82, 22, 8, T.bg2, ink, c.name, T.txt, '800 9.5px "JetBrains Mono", monospace');
-      });
+      callerPos.forEach(c => drawPill(c.x - 44, c.y - 11, 82, 22, 6, T.bg2, T.rim, c.name, T.txt));
 
-      // Central Cartoon Robot A2A Hub
-      ctx.fillStyle = ink;
-      ctx.beginPath(); ctx.roundRect(hub.x - 43, hub.y - 33, 92, 72, 16); ctx.fill();
-      ctx.fillStyle = T.sticker;
-      ctx.strokeStyle = ink;
-      ctx.lineWidth = 2.6;
-      ctx.beginPath(); ctx.roundRect(hub.x - 46, hub.y - 36, 92, 72, 16); ctx.fill(); ctx.stroke();
-
-      ctx.fillStyle = '#14161f';
-      ctx.font = '800 11px "Fredoka", sans-serif';
+      ctx.fillStyle = '#12141a';
+      ctx.beginPath(); ctx.roundRect(hub.x - 43, hub.y - 32, 90, 68, 11); ctx.fill();
+      ctx.fillStyle = T.bg2;
+      ctx.strokeStyle = T.rim;
+      ctx.lineWidth = 2.2;
+      ctx.beginPath(); ctx.roundRect(hub.x - 46, hub.y - 35, 90, 68, 11); ctx.fill(); ctx.stroke();
       ctx.textAlign = 'center';
-      ctx.fillText('A2A BOT', hub.x, hub.y - 10);
-      ctx.fillStyle = '#059669';
-      ctx.font = '800 9.2px "JetBrains Mono", monospace';
-      ctx.fillText('● CACHE ON', hub.x, hub.y + 6);
-      ctx.fillStyle = '#14161f';
-      ctx.fillText('RBAC · SQL', hub.x, hub.y + 21);
+      ctx.fillStyle = T.txt;
+      ctx.font = '700 10.5px "JetBrains Mono", monospace';
+      ctx.fillText('A2A HUB', hub.x - 1, hub.y - 10);
+      ctx.fillStyle = T.ok;
+      ctx.font = '700 9px "JetBrains Mono", monospace';
+      ctx.fillText('● CACHE', hub.x - 1, hub.y + 5);
+      ctx.fillStyle = T.txt3;
+      ctx.fillText('RBAC · SQL', hub.x - 1, hub.y + 19);
 
-      // 7 Campus Micro-Agent Pills
       svcPos.forEach((s, idx) => {
         const fl = svcFlash[idx];
-        const fill = fl > 0.15 ? T.acc2 : T.bg2;
-        const fg = fl > 0.15 ? '#ffffff' : T.txt;
-        drawCartoonPill(s.x - 34, s.y - 9.5, 84, 19.5, 7, fill, ink, s.name, fg, '800 9.2px "JetBrains Mono", monospace');
+        drawPill(s.x - 34, s.y - 9.5, 84, 19, 5, fl > 0.15 ? T.acc : T.bg2, T.rim, s.name, fl > 0.15 ? '#ffffff' : T.txt);
       });
 
       ctx.restore();
@@ -1768,10 +1426,7 @@
     const loop = ts => {
       const dt = Math.min(0.05, (ts - lastTs) / 1000);
       lastTs = ts;
-      if (activeHud === 'a2a') {
-        if (!reduced) updateA2A(dt);
-        drawA2A();
-      }
+      if (activeHud === 'a2a') { if (!reduced) updateA2A(dt); drawA2A(); }
       requestAnimationFrame(loop);
     };
     for (let i = 0; i < 6; i++) spawnPacket();
@@ -1779,12 +1434,9 @@
 
     return {
       sync: () => {
-        if (dsBtn) dsBtn.textContent = 'zap! ↻';
+        if (dsBtn) dsBtn.textContent = 'burst ↻';
         const hitPct = Math.round((cacheHits / Math.max(1, totalReq)) * 100);
-        if (phaseEl) {
-          phaseEl.textContent = `CACHE ${hitPct}%`;
-          phaseEl.classList.remove('bwd');
-        }
+        if (phaseEl) { phaseEl.textContent = `CACHE ${hitPct}%`; phaseEl.classList.remove('bwd'); }
         drawA2A();
       },
       triggerBurst: () => triggerBurst(true)
@@ -1803,18 +1455,7 @@
   };
   syncHudHeader();
 
-  /* ---------------- GitHub live data + IST clocks ---------------- */
-  const setCount = (k, v) => {
-    const el = $(`[data-count="${k}"]`); if (!el) return;
-    if (reduced) return el.textContent = v;
-    const t0 = performance.now();
-    const step = now => {
-      const p = Math.min(1, (now - t0) / 1350);
-      el.textContent = Math.round(v * (1 - Math.pow(1 - p, 3)));
-      if (p < 1) requestAnimationFrame(step);
-    };
-    requestAnimationFrame(step);
-  };
+  /* ---------------- GitHub live stats & IST clock ---------------- */
   const ago = d => {
     const s = (Date.now() - new Date(d)) / 1000;
     for (const [u, n] of [['y', 31536000], ['mo', 2592000], ['d', 86400], ['h', 3600], ['m', 60]]) {
@@ -1822,159 +1463,94 @@
     }
     return 'just now';
   };
-  let statsShown = false;
-  const showStats = repos => {
-    if (statsShown) return;
-    statsShown = true;
-    setCount('repos', repos);
-  };
 
   fetch(`https://api.github.com/users/${P.handle}/repos?sort=pushed&per_page=100`)
     .then(r => r.ok ? r.json() : Promise.reject())
     .then(list => {
-      const own = list.filter(r => !r.fork);
-      showStats(list.length);
+      const reposEl = $('[data-count="repos"]');
+      if (reposEl) reposEl.textContent = list.length;
 
       list.forEach(r => { starMap[r.full_name.toLowerCase()] = r.stargazers_count || 0; });
       const byName = Object.fromEntries(list.map(r => [r.full_name.toLowerCase(), r]));
       $$('#work-list [data-repo]').forEach(el => {
         const r = byName[el.dataset.repo.toLowerCase()];
         if (!r || !r.stargazers_count) return;
-        const b = $('.badge.stars', el);
+        const b = $('.work-card-stars', el);
         if (b) { b.hidden = false; b.textContent = `★ ${r.stargazers_count}`; }
       });
       renderLab();
 
-      const recentOwn = own.filter(r => !r.private && r.name !== P.handle && r.name !== `${P.handle}.github.io`).slice(0, 3);
-      if (recentOwn.length && $('#recent-repos')) {
-        $('#recent-repos').innerHTML = recentOwn.map(r =>
-          `<a href="${r.html_url}" target="_blank" rel="noopener">${esc(r.name)}</a>`
-        ).join(' · ');
-      }
+      const recentOwn = list.filter(r => !r.fork && !r.private && r.name !== P.handle && r.name !== `${P.handle}.github.io`);
       if (recentOwn[0] && $('#lastpush')) {
-        $('#lastpush').innerHTML = `<a href="${recentOwn[0].html_url}" target="_blank" rel="noopener">${esc(recentOwn[0].name)}</a> · ${ago(recentOwn[0].pushed_at)}`;
+        $('#lastpush').innerHTML = `<a href="${recentOwn[0].html_url}" target="_blank" rel="noopener">${esc(recentOwn[0].name)}</a> (${ago(recentOwn[0].pushed_at)})`;
       }
     })
-    .catch(() => showStats(38));
+    .catch(() => {});
 
   const clock = () => {
     const t = new Date().toLocaleTimeString('en-IN', { timeZone: 'Asia/Kolkata', hour: '2-digit', minute: '2-digit', hour12: false });
-    if ($('#clock')) $('#clock').textContent = t + ' IST';
     if ($('#hero-clock')) $('#hero-clock').textContent = t + ' IST';
     if ($('#foot-clock')) $('#foot-clock').textContent = t;
   };
   clock(); setInterval(clock, 15000);
 
-  /* ---------------- scroll reveals + smart nav ---------------- */
-  const io = new IntersectionObserver(es => es.forEach((e, i) => {
-    if (e.isIntersecting) { setTimeout(() => e.target.classList.add('in'), (i % 6) * 50); io.unobserve(e.target); }
-  }), { threshold: 0.05, rootMargin: '0px 0px -32px 0px' });
-  $$('.reveal').forEach(el => io.observe(el));
-
+  /* ---------------- smart nav & progress ---------------- */
   const nav = $('#nav');
   const navLinks = $$('.links a[href^="#"]');
   const secs = navLinks.map(a => $(a.getAttribute('href'))).filter(Boolean);
-  const orb = $('.orb'), bar = $('.progress');
+  const bar = $('.progress');
   let lastY = scrollY;
   const onScroll = () => {
     const y = scrollY, h = Math.max(1, document.documentElement.scrollHeight - innerHeight);
-    bar.style.width = `${(y / h) * 100}%`;
+    if (bar) bar.style.width = `${(y / h) * 100}%`;
     if (y > 260 && y > lastY + 8) nav?.classList.add('hidden');
     else if (y < lastY - 6 || y <= 140) nav?.classList.remove('hidden');
     lastY = y;
 
     let cur = null; secs.forEach(s => { if (s.offsetTop - 180 <= y) cur = s.id; });
     navLinks.forEach(a => a.classList.toggle('active', a.getAttribute('href') === `#${cur}`));
-    const p = y / h;
-    orb.style.left = `${70 - 45 * Math.sin(p * Math.PI)}%`;
-    orb.style.top = `${30 + 40 * p}%`;
   };
   addEventListener('scroll', onScroll, { passive: true }); onScroll();
 
-  /* ---------------- cartoon sticker cursor + bouncy orb ---------------- */
-  if (matchMedia('(hover: hover) and (pointer: fine)').matches && !reduced) {
-    document.body.classList.add('has-cursor');
-    const dot = $('.cursor'), ring = $('.cursor-ring'), lbl = $('#cursor-label');
-    let mx = innerWidth / 2, my = innerHeight / 2, rx = mx, ry = my;
-    addEventListener('mousemove', e => { mx = e.clientX; my = e.clientY; dot.style.left = mx + 'px'; dot.style.top = my + 'px'; });
-    (function loop() { rx += (mx - rx) * .18; ry += (my - ry) * .18; ring.style.left = rx + 'px'; ring.style.top = ry + 'px'; requestAnimationFrame(loop); })();
-    document.addEventListener('mouseover', e => {
-      const ctxTarget = e.target.closest('[data-cursor]');
-      if (ctxTarget) {
-        lbl.textContent = ctxTarget.dataset.cursor;
-        dot.classList.add('big');
-        ring.classList.add('hide');
-      } else {
-        dot.classList.remove('big');
-        ring.classList.remove('hide');
-        ring.classList.toggle('hover', !!e.target.closest('a,button,input'));
-      }
-    });
-  } else { $('.cursor')?.remove(); $('.cursor-ring')?.remove(); }
-
-  const ctaOrb = $('#copy-orb');
-  if (ctaOrb && !reduced) {
-    ctaOrb.addEventListener('pointermove', e => {
-      const r = ctaOrb.getBoundingClientRect();
-      const dx = e.clientX - (r.left + r.width / 2);
-      const dy = e.clientY - (r.top + r.height / 2);
-      ctaOrb.style.transform = `translate(${dx * 0.2}px, ${dy * 0.2}px) rotate(4deg)`;
-    });
-    ctaOrb.addEventListener('pointerleave', () => { ctaOrb.style.transform = ''; });
-  }
-
   /* ---------------- agent markdown mode ---------------- */
   const toMarkdown = () => [
-    `# ${P.name} (${P.pronouns || ''}) · @${P.handle}`, '',
-    `> ${P.headline || P.role}`, '',
-    `${P.schoolFull} (${P.degree}) · ${P.location} (${P.workModes || 'Open to Work'})`, '',
-    strip(P.aboutStatement || ''), '',
-    ...P.bio.map(strip), '',
-    '## Experience & Leadership Roles',
+    `# ${P.name} · @${P.handle}`, '',
+    `> ${P.kicker}`, '',
+    `${P.tagline} ${P.summary}`, '',
+    '## Flagship Systems',
+    ...S.featured.flatMap((p, i) => [
+      `### ${String(i + 1).padStart(2, '0')}. ${p.title}${p.award ? ' — ' + p.award : ''}`,
+      p.summary,
+      p.specs?.benchmarks ? `Benchmarks: ${p.specs.benchmarks.map(b => `${b.k}: ${b.v}`).join(' | ')}` : '',
+      `Stack: ${p.tags.join(', ')} · Repo: ${gh(p.repo)}`, ''
+    ].filter(Boolean)),
+    '## Experience & Leadership',
     ...(S.experience || []).map(e => `- **${e.role}** — ${e.org} (${e.period}): ${e.detail}`), '',
-    '## Achievements & Impact Metrics',
-    ...(S.honors || []).map(h => `- [${h.tag}] ${h.title}: ${h.detail}`),
-    ...(S.metrics || []).map(m => `- ${m.num} ${m.sup}: ${m.desc}`),
-    ...S.highlights.map(h => `- ${strip(h)}`), '',
+    '## Lab & Experiments',
+    ...S.lab.map(p => `- ${p.title} (${p.cat}): ${p.blurb} — ${gh(p.repo)}`), '',
     '## Links',
     ...Object.entries(P.links).map(([k, v]) => `- ${k}: ${v}`),
-    `- email: ${P.email}`, '',
-    '## Flagship Builds',
-    ...S.featured.flatMap((p, i) => [
-      `### ${String(i + 1).padStart(2, '0')}. ${p.title} [${p.status}, ${p.year}]${p.award ? ' — ' + p.award : ''}`,
-      p.subtitle ? `*${p.subtitle}*` : '',
-      p.blurb,
-      p.specs?.benchmarks ? `benchmarks: ${p.specs.benchmarks.map(b => `${b.k}: ${b.v}`).join(' | ')}` : '',
-      `stack: ${p.tags.join(', ')}`,
-      `repo: ${gh(p.repo)}${p.extra ? ' , ' + gh(p.extra) : ''}`, ''
-    ].filter(Boolean)),
-    '## Lab & Benchmarks',
-    ...S.lab.map(p => `- ${p.title} (${p.cat}): ${p.blurb} — ${gh(p.repo)}`), '',
-    '## Technical Skills & Stack',
-    ...Object.entries(S.stack).flatMap(([k, v]) => [
-      `### ${k}`,
-      ...v.map(it => typeof it === 'string' ? `- ${it}` : `- ${it.name}: ${strip(it.used)}`), ''
-    ])
+    `- email: ${P.email}`
   ].join('\n');
 
   const setMode = m => {
     root.dataset.mode = m;
     $('#agent-view').hidden = m !== 'agent';
     $('#agent').classList.toggle('on', m === 'agent');
-    $('#agent').textContent = m === 'agent' ? '[human]' : '[agent]';
+    $('#agent').textContent = m === 'agent' ? '[ui]' : '[md]';
     if (m === 'agent') $('#agent-md').textContent = toMarkdown();
     scrollTo({ top: 0 });
   };
-  $('#agent').addEventListener('click', () => setMode(root.dataset.mode === 'agent' ? 'human' : 'agent'));
-  $('#copy-md').addEventListener('click', e => {
+  $('#agent')?.addEventListener('click', () => setMode(root.dataset.mode === 'agent' ? 'human' : 'agent'));
+  $('#copy-md')?.addEventListener('click', e => {
     navigator.clipboard?.writeText(toMarkdown());
     e.target.textContent = 'copied ✓';
-    showToast('📋 Copied agent Markdown to clipboard!');
-    setTimeout(() => e.target.textContent = 'copy markdown', 1500);
+    showToast('Copied Markdown');
+    setTimeout(() => { e.target.textContent = 'copy markdown'; }, 1500);
   });
   if (location.hash === '#agent') setMode('agent');
 
-  /* ---------------- command palette, ? cheat codes & ↑↑↓↓ sketch grid ---------------- */
+  /* ---------------- command palette & shortcuts ---------------- */
   const open = u => window.open(u, '_blank', 'noopener');
   const go = id => { setMode('human'); nav?.classList.remove('hidden'); setTimeout(() => $(id)?.scrollIntoView({ behavior: 'smooth' }), 30); };
   const keysModal = $('#keys-modal');
@@ -1984,53 +1560,34 @@
   $('#keys-close')?.addEventListener('click', closeKeys);
   keysModal?.addEventListener('click', e => { if (e.target === keysModal) closeKeys(); });
 
-  const toggleDev = force => {
-    const on = typeof force === 'boolean' ? force : !root.classList.contains('dev-mode');
-    root.classList.toggle('dev-mode', on);
-    $('#dev-badge').hidden = !on;
-    showToast(on ? '✏️ Comic Sketch Grid · <b>ON</b>' : '✏️ Comic Sketch Grid · <b>OFF</b>');
-  };
-  $('#dev-badge')?.addEventListener('click', () => toggleDev(false));
-
   const items = [
-    ...[['showreel', 'Comic Showreel'], ['about', 'Origin Story & Trophies'], ['experience', 'Quests & Leadership'], ['work', 'Flagship Inventions'], ['lab', 'Toon Lab & VisionBench Arena'], ['stack', 'Cartoon Toolbelt'], ['contact', 'Contact']].map(([id, label]) => ({
-      t: `go to ${label}`, k: 'panel', run: () => go('#' + id)
+    ...[['work', 'Selected Work'], ['experience', 'Experience & Impact'], ['lab', 'VisionBench & Lab'], ['stack', 'Technical Stack'], ['contact', 'Contact']].map(([id, label]) => ({
+      t: `Go to ${label}`, k: 'section', run: () => go('#' + id)
     })),
-    { t: 'sim: DHAV-Hy 50 Hz Cartoon Quadruped Dog', k: 'toon sim', run: () => { go('#top'); setHudMode('quad', true); } },
-    { t: 'sim: CortexCPP Live Cartoon MLP Backprop', k: 'toon sim', run: () => { go('#top'); setHudMode('mlp', true); } },
-    { t: 'sim: UNIHELP 7-Service Cartoon A2A Mesh', k: 'toon sim', run: () => { go('#top'); setHudMode('a2a', true); } },
-    ...THEMES.map(th => ({
-      t: `palette: ${th.name}`, k: 'cartoon theme', run: () => applyTheme(th.id, true)
-    })),
-    ...S.featured.map((p, i) => ({
-      t: `specs: ${p.title} — blueprint & benchmarks`, k: 'specs', run: () => openSpec(i)
-    })),
-    ...(S.experience || []).map(e => ({
-      t: `quest: ${e.role} @ ${e.org}`, k: 'quest', run: () => go('#experience')
-    })),
-    { t: 'open resume', k: 'link', run: () => open(P.links.resume) },
-    { t: 'open github (@couder-04)', k: 'link', run: () => open(P.links.github) },
-    { t: 'open linkedin (@parth-tomar-iitp)', k: 'link', run: () => open(P.links.linkedin) },
-    { t: 'open RepoRelic on Open VSX', k: 'link', run: () => open(P.links.openvsx) },
-    { t: 'open codeforces', k: 'link', run: () => open(P.links.codeforces) },
-    { t: 'copy email to clipboard', k: 'action', run: () => copyEmail(false) },
-    { t: 'toggle agent markdown mode (A)', k: 'action', run: () => $('#agent').click() },
-    { t: 'cheat codes & shortcuts (?)', k: 'action', run: openKeys },
-    { t: 'toggle comic sketch grid (↑↑↓↓)', k: 'secret', run: () => toggleDev() },
-    ...[...S.featured, ...S.lab].map(p => ({ t: `repo: ${p.title}`, k: 'github', run: () => open(gh(p.repo)) }))
+    { t: 'Sim: DHAV-Hy 50 Hz Quadruped', k: 'console', run: () => { go('#top'); setHudMode('quad', true); } },
+    { t: 'Sim: CortexCPP MLP Backprop', k: 'console', run: () => { go('#top'); setHudMode('mlp', true); } },
+    { t: 'Sim: UNIHELP A2A Router', k: 'console', run: () => { go('#top'); setHudMode('a2a', true); } },
+    ...THEMES.map(th => ({ t: `Theme: ${th.name}`, k: 'palette', run: () => applyTheme(th.id, true) })),
+    ...S.featured.map((p, i) => ({ t: `Specs: ${p.title}`, k: 'architecture', run: () => openSpec(i) })),
+    { t: 'Open Resume', k: 'link', run: () => open(P.links.resume) },
+    { t: 'Open GitHub (@couder-04)', k: 'link', run: () => open(P.links.github) },
+    { t: 'Open LinkedIn', k: 'link', run: () => open(P.links.linkedin) },
+    { t: 'Copy Email', k: 'action', run: () => copyEmail(false) },
+    { t: 'Toggle Markdown Mode (A)', k: 'action', run: () => $('#agent').click() },
+    ...[...S.featured, ...S.lab].map(p => ({ t: `Repo: ${p.title}`, k: 'github', run: () => open(gh(p.repo)) }))
   ];
 
   const pal = $('#palette'), inp = $('#pal-input'), ul = $('#pal-list');
   let shown = [], sel = 0;
   const drawPal = () => {
     const q = inp.value.toLowerCase().trim();
-    shown = items.filter(i => !q || (i.t + ' ' + i.k).toLowerCase().includes(q)).slice(0, 50);
+    shown = items.filter(i => !q || (i.t + ' ' + i.k).toLowerCase().includes(q)).slice(0, 45);
     sel = Math.min(sel, Math.max(0, shown.length - 1));
-    ul.innerHTML = shown.map((i, n) => `<li class="${n === sel ? 'sel' : ''}" data-n="${n}"><span>${esc(i.t)}</span><small>${esc(i.k)}</small></li>`).join('') || '<li>no matches!</li>';
+    ul.innerHTML = shown.map((i, n) => `<li class="${n === sel ? 'sel' : ''}" data-n="${n}"><span>${esc(i.t)}</span><small>${esc(i.k)}</small></li>`).join('') || '<li>No matches</li>';
     $('li.sel', ul)?.scrollIntoView({ block: 'nearest' });
   };
   const openPal = () => { closeKeys(); closeSpec(); pal.hidden = false; inp.value = ''; sel = 0; drawPal(); inp.focus(); };
-  const closePal = () => pal.hidden = true;
+  const closePal = () => { pal.hidden = true; };
   $('#kbtn')?.addEventListener('click', openPal);
   pal?.addEventListener('click', e => {
     if (e.target === pal) closePal();
@@ -2039,8 +1596,7 @@
   });
   inp?.addEventListener('input', () => { sel = 0; drawPal(); });
 
-  const jumpMap = { '0': '#top', '1': '#showreel', '2': '#about', '3': '#experience', '4': '#work', '5': '#lab', '6': '#stack' };
-  const seq = [];
+  const jumpMap = { '0': '#top', '1': '#work', '2': '#experience', '3': '#lab', '4': '#stack', '5': '#contact' };
   addEventListener('keydown', e => {
     if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); pal.hidden ? openPal() : closePal(); return; }
     if (!pal.hidden) {
@@ -2056,15 +1612,8 @@
       else if (e.key === 'ArrowRight') renderSpec(curSpecIdx + 1);
       return;
     }
-    if (!keysModal.hidden) {
-      if (e.key === 'Escape' || e.key === '?') closeKeys();
-      return;
-    }
-    if (e.key === 'Escape' && root.classList.contains('dev-mode')) { toggleDev(false); return; }
+    if (!keysModal.hidden) { if (e.key === 'Escape' || e.key === '?') closeKeys(); return; }
     if (/input|textarea/i.test(document.activeElement?.tagName || '') || e.metaKey || e.ctrlKey || e.altKey) return;
-
-    seq.push(e.key); if (seq.length > 4) seq.shift();
-    if (seq.join(',') === 'ArrowUp,ArrowUp,ArrowDown,ArrowDown') { toggleDev(); seq.length = 0; return; }
 
     if (e.key === '/') { e.preventDefault(); openPal(); }
     else if (e.key === '?') { e.preventDefault(); openKeys(); }
@@ -2073,6 +1622,4 @@
     else if (e.key.toLowerCase() === 'h') { e.preventDefault(); cycleHudMode(); }
     else if (e.key.toLowerCase() === 'a') { e.preventDefault(); $('#agent').click(); }
   });
-
-  console.log('%c 🎨 PT // TOON LAB · 6 cartoon palettes (T), 3 live sims (H), cheat codes (?), search (⌘K) ', 'background:#facc15;color:#14161f;border:2px solid #14161f;padding:4px 10px;border-radius:6px;font-family:monospace;font-weight:bold');
 })();

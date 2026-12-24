@@ -1,33 +1,28 @@
-# couder-04.github.io · Toon Lab Edition 🎨
+# couder-04.github.io
 
-Personal engineering comic-style portfolio of **Parth Tomar** (`CSE '29 @ IIT Patna`): [couder-04.github.io](https://couder-04.github.io)
+Personal engineering portfolio of **Parth Tomar** (`B.Tech CSE '29 @ IIT Patna`): [couder-04.github.io](https://couder-04.github.io)
 
-Plain HTML/CSS/JS. Zero build step, zero frameworks — cel-shaded cartoon aesthetic, tactile ink outlines, hard 3D offset shadows, halftone Ben-Day textures, and squishy button physics.
+Plain HTML/CSS/JS — zero build step, zero frameworks. Graphic cel-ink design system (`2px` solid ink linework, flat 2D cel shadows, drafting-paper micro-grid, and generous editorial whitespace).
 
-## Architecture & Data
+## Structure
 
 Everything renders declaratively from **`data.js`**:
 
-| Panel | `data.js` Key |
+| Section | `data.js` Key |
 | --- | --- |
-| Identity, speech bubbles, cycling sticker builds, links, resume | `profile` |
-| Comic-panel media bento showreel (`PANEL #01 // SYSTEMS IN MOTION`) | `showreel` |
-| 6-cell measured impact metrics (`PANEL #02 // ORIGIN STORY`) | `metrics` |
-| 6 competition & release trophies (`PANEL #02 // ORIGIN STORY`) | `honors` |
-| Quest log & IIT Patna leadership timeline (`PANEL #03 // QUESTS`) | `experience` |
-| LinkedIn engineering post reach & community telemetry | `communityPulse` |
-| 10 flagship inventions with cartoon SVG plates & blueprint modals | `featured` |
-| Interactive 25,000-image 6-architecture Boss Arena (`PANEL #05 // LAB`) | `visionBench` |
-| Lab gadgets & weekend experiments | `lab` |
-| Connected interactive cartoon toolbelt (`PANEL #06 // TOOLBELT`) | `stack` |
+| Identity, concise bio, honor strip, links | `profile` |
+| 6 flagship systems + on-demand architecture modal (`01 // SELECTED WORK`) | `featured` |
+| 4 key impact metrics & 6 experience/leadership roles (`02 // IMPACT & ROLES`) | `metrics`, `experience` |
+| Interactive 25,000-image 6-architecture comparator + lab archive (`03 // LAB`) | `visionBench`, `lab` |
+| Connected technical stack (`04 // STACK`) | `stack` |
 
-## Cartoon & Interactive Features
+## Interactive Features
 
-- **6-Palette Cartoon Paint Studio**: *Sunday Toon Paper* (`toon`, default), *Arcade Night Toon* (`arcade`, dark cel-shaded), *Cosmic Kurzgesagt* (`kurz`), *Action Manga Ink* (`manga`), *Mint & Tangerine Toon* (`matcha`), and *Cartoon Blueprint* (`blueprint`) — switch via navbar paint blobs, `T`, or `⌘K`.
-- **Tri-Engine Interactive Cartoon Hero HUD (`H` to cycle)**:
-  - `🐾 dhav_hy · 50Hz`: cel-shaded wheeled-quadruped robot dog simulator with expressive visor LED eyes, bouncing antenna, puffing cartoon dust clouds, `vx` throttle, 4-expert supervisor bars, terrain switcher, and click-to-boop **`POW! 250N!`** comic starburst recovery.
-  - `🧠 cortex · mlp`: live cel-shaded Adam backprop trainer (`2→6→6→1`) with interactive click-to-drop decision boundary dots.
-  - `⚡ unihelp · a2a`: live 7-service cartoon A2A agent router & semantic prompt-cache simulator (`45,000 req/day` ZAP burst test).
+- **5 Cel-Ink Palettes**: *Editorial Studio Paper* (`paper`, default), *Cel Noir* (`noir`), *Drafting Cobalt* (`cobalt`), *Sage Ink* (`forest`), and *Graphic Crimson* (`crimson`) — switch via navbar swatches, `T`, or `⌘K`.
+- **Tri-Engine Interactive Console (`H` to cycle)**:
+  - `dhav_hy · 50Hz`: 2D cel-shaded wheeled-quadruped locomotion simulator with `vx` throttle, 4-expert supervisor cross-fade bars, terrain switcher, pitch oscilloscope, and click-to-push (`250 N`) recovery.
+  - `cortex · mlp`: live Adam backprop trainer (`2→6→6→1`) with interactive click-to-add decision boundary samples.
+  - `unihelp · a2a`: live 7-service A2A router and prompt-cache simulator (`45K req/day` burst test).
 
 ## Local Preview
 

@@ -1,131 +1,109 @@
 <!doctype html>
-<html lang="en" data-theme="toon" data-mode="human">
+<html lang="en" data-theme="paper" data-mode="human">
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
   <meta http-equiv="Pragma" content="no-cache" />
   <meta http-equiv="Expires" content="0" />
-  <title>Parth Tomar · couder-04 (Toon Lab)</title>
-  <meta name="description" content="Parth Tomar — B.Tech CSE '29 @ IIT Patna. Prev Intern @ Elevatics AI, Overall Organiser @ GDGoC IITP, ML Sub-Coordinator @ NJACK. Sim-to-real quadruped RL (4th/23 IITs), C++17 ML engines, agentic A2A systems (2nd Prize TechQuest '26), PPO traffic control & AI dev tools." />
+  <title>Parth Tomar · couder-04</title>
+  <meta name="description" content="Parth Tomar — B.Tech CSE '29 @ IIT Patna. Prev AI Intern @ Elevatics AI. Sim-to-real 50 Hz quadruped RL (4th/23 IITs), zero-dependency C++17 ML runtimes, multi-agent A2A systems (2nd Prize TechQuest '26), and developer tools." />
   <meta property="og:title" content="Parth Tomar · couder-04" />
-  <meta property="og:description" content="CSE '29 @ IIT Patna · Sim-to-real RL, C++17 ML runtimes, multi-agent A2A platforms, computer vision & AI developer tools." />
-  <meta name="theme-color" content="#fffdf5" id="meta-theme-color" />
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect x='6' y='6' width='54' height='54' rx='15' fill='%2314161f'/><rect x='2' y='2' width='54' height='54' rx='15' fill='%23facc15' stroke='%2314161f' stroke-width='4'/><text x='29' y='34' text-anchor='middle' dominant-baseline='middle' font-family='sans-serif' font-size='25' font-weight='900' fill='%2314161f'>PT</text></svg>" />
+  <meta property="og:description" content="CSE '29 @ IIT Patna · Sim-to-real RL, C++17 ML runtimes, multi-agent A2A platforms, computer vision & developer tools." />
+  <meta name="theme-color" content="#f4f1ea" id="meta-theme-color" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect x='6' y='6' width='52' height='52' rx='12' fill='%2312141a'/><rect x='2' y='2' width='52' height='52' rx='12' fill='%23f4f1ea' stroke='%2312141a' stroke-width='3.5'/><rect x='2' y='2' width='52' height='13' rx='10' fill='%23e84a27' stroke='%2312141a' stroke-width='3.5'/><text x='28' y='39' text-anchor='middle' dominant-baseline='middle' font-family='monospace' font-size='22' font-weight='800' fill='%2312141a'>PT</text></svg>" />
   <script>
     (() => {
-      const valid = ['toon', 'arcade', 'kurz', 'manga', 'matcha', 'blueprint'];
-      const saved = localStorage.getItem('pt_theme_toon_v1');
+      const valid = ['paper', 'noir', 'cobalt', 'forest', 'crimson'];
+      const saved = localStorage.getItem('pt_cel_theme_v1');
       if (saved && valid.includes(saved)) document.documentElement.dataset.theme = saved;
     })();
   </script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:ital,wght@0,500;0,700;0,800;1,500&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="style.css?v=10" />
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:ital,wght@0,400;0,500;0,700;1,400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css?v=12" />
 </head>
 <body>
-  <div class="orb" aria-hidden="true"></div>
-  <div class="cursor" aria-hidden="true"><span id="cursor-label">PEEK! ↗</span></div>
-  <div class="cursor-ring" aria-hidden="true"></div>
   <div class="progress" aria-hidden="true"></div>
 
-  <!-- ============ NAV ============ -->
+  <!-- ============ FLOATING CEL-INK NAV ============ -->
   <header class="nav" id="nav">
-    <a href="#top" class="logo"><span id="logo-init">PT</span><sup class="mono" id="logo-yr">©26</sup></a>
+    <a href="#top" class="logo"><span id="logo-init">PT</span><sup class="mono" id="logo-yr">'29</sup></a>
     <nav class="links">
-      <a href="#showreel">Comics</a>
-      <a href="#about">Story</a>
-      <a href="#experience">Quests</a>
-      <a href="#work">Builds</a>
+      <a href="#work">Work</a>
+      <a href="#experience">Experience</a>
       <a href="#lab">Lab</a>
-      <a href="#stack">Toolbelt</a>
+      <a href="#stack">Stack</a>
+      <a href="#contact">Contact</a>
       <a href="#" data-link="resume" target="_blank" rel="noopener" class="ext">Resume ↗</a>
     </nav>
     <div class="actions mono">
-      <button class="chip" id="kbtn" aria-label="Open command palette" title="Command palette (⌘K or /)"><kbd>⌘K</kbd></button>
-      <div class="theme-studio" id="theme-studio" role="group" aria-label="Cartoon color palette">
-        <button class="swatch" data-set-theme="toon" title="Sunday Toon Paper (default)" aria-label="Sunday Toon Paper theme"><i style="--sw:linear-gradient(135deg, #facc15 48%, #2563eb 52%)"></i></button>
-        <button class="swatch" data-set-theme="arcade" title="Arcade Night Toon (dark)" aria-label="Arcade Night Toon theme"><i style="--sw:linear-gradient(135deg, #0f1324 48%, #22d3ee 52%)"></i></button>
-        <button class="swatch" data-set-theme="kurz" title="Cosmic Kurzgesagt (space toon)" aria-label="Cosmic Kurzgesagt theme"><i style="--sw:linear-gradient(135deg, #1b1438 48%, #ff6b6b 52%)"></i></button>
-        <button class="swatch" data-set-theme="manga" title="Action Manga Ink" aria-label="Action Manga Ink theme"><i style="--sw:linear-gradient(135deg, #ffffff 48%, #ef4444 52%)"></i></button>
-        <button class="swatch" data-set-theme="matcha" title="Mint &amp; Tangerine Toon" aria-label="Mint and Tangerine theme"><i style="--sw:linear-gradient(135deg, #34d399 48%, #f97316 52%)"></i></button>
-        <button class="swatch" data-set-theme="blueprint" title="Cartoon Blueprint" aria-label="Cartoon Blueprint theme"><i style="--sw:linear-gradient(135deg, #0d2847 48%, #fde047 52%)"></i></button>
-        <button class="theme-cycle" id="theme" aria-label="Cycle cartoon palette (T)" title="Cycle 6 cartoon palettes (T)">🎨</button>
+      <button class="chip" id="kbtn" aria-label="Command palette" title="Command palette (⌘K or /)"><kbd>⌘K</kbd></button>
+      <div class="theme-studio" id="theme-studio" role="group" aria-label="Color theme">
+        <button class="swatch" data-set-theme="paper" title="Editorial Studio Paper (default)" aria-label="Studio Paper theme"><i style="--sw:linear-gradient(135deg, #f4f1ea 48%, #e84a27 52%)"></i></button>
+        <button class="swatch" data-set-theme="noir" title="Cel Noir (Dark)" aria-label="Cel Noir theme"><i style="--sw:linear-gradient(135deg, #10131a 48%, #ff5a36 52%)"></i></button>
+        <button class="swatch" data-set-theme="cobalt" title="Drafting Cobalt (Dark)" aria-label="Drafting Cobalt theme"><i style="--sw:linear-gradient(135deg, #0d1829 48%, #38bdf8 52%)"></i></button>
+        <button class="swatch" data-set-theme="forest" title="Sage Ink (Light)" aria-label="Sage Ink theme"><i style="--sw:linear-gradient(135deg, #eef3ef 48%, #0f766e 52%)"></i></button>
+        <button class="swatch" data-set-theme="crimson" title="Graphic Crimson (Dark)" aria-label="Graphic Crimson theme"><i style="--sw:linear-gradient(135deg, #140c10 48%, #ef4444 52%)"></i></button>
+        <button class="theme-cycle" id="theme" aria-label="Cycle theme (T)" title="Cycle 5 themes (T)">◐</button>
       </div>
-      <button class="chip" id="agent" aria-label="Toggle agent mode" title="LLM / Markdown view (A)">[agent]</button>
-      <a href="#contact" class="nav-cta">Say hi!</a>
+      <button class="chip" id="agent" aria-label="Toggle agent mode" title="Markdown view (A)">[md]</button>
+      <a href="#contact" class="nav-cta">Get in touch</a>
     </div>
   </header>
 
-  <!-- ============ AGENT MODE ============ -->
+  <!-- ============ AGENT MARKDOWN MODE ============ -->
   <section id="agent-view" class="agent-view" hidden>
     <div class="agent-bar mono">
-      <span>// plain-markdown view for LLMs and agents · same data, zero chrome</span>
+      <span>// plain-markdown view for LLMs and agents · zero chrome</span>
       <button class="chip" id="copy-md">copy markdown</button>
     </div>
     <pre id="agent-md" class="mono"></pre>
   </section>
 
   <main id="top">
-    <!-- ============ FULL-BLEED CARTOON COMIC HERO ============ -->
+    <!-- ============ SPACIOUS CEL-SHADED HERO ============ -->
     <section class="hero-stage">
       <div class="hero">
-        <div class="hero-top">
+        <div class="hero-grid">
           <div class="intro">
-            <div class="hero-badges-row reveal">
-              <span class="hero-speech mono">👋 YO! WELCOME TO MY TOON LAB</span>
-              <a href="#work-01" class="hero-award mono" id="hero-award">
-                <span class="star">★</span>
-                <span data-bind="heroBadge">Inter IIT 15.0 (4th/23 IITs) · TechQuest '26 (2nd Prize) · Integral Cup AIR 146</span>
-                <span class="arr">→</span>
-              </a>
-            </div>
+            <span class="kicker-pill mono" data-bind="kicker">B.Tech CSE '29 @ IIT Patna · Prev AI Intern @ Elevatics AI</span>
 
-            <p class="hero-headline mono reveal" data-bind="headline"></p>
+            <h1 class="hero-title" aria-label="Parth Tomar">
+              <span class="first-word" data-name="first">PARTH</span>
+              <span class="last-word" data-name="last">TOMAR</span>
+            </h1>
 
-            <p class="prompt mono reveal">
-              <span class="hud-tag">TOON // LIVE</span>
-              <span class="g">parth@couder-04</span>:~$ <span id="typed"></span><span class="caret">▍</span>
+            <p class="build-line">
+              <span data-bind="tagline">ML, robotics &amp; C++ systems engineer.</span><br />
+              Building <span class="cycle-chip" id="build-cycle">blind 50 Hz quadruped policies</span>
             </p>
 
-            <p class="build-line reveal">
-              ML, robotics &amp; AI systems engineer.<br />I build <span class="cycle-wrap"><em id="build-cycle">blind 50 Hz quadruped locomotion</em></span>
-            </p>
+            <p class="hero-summary" data-bind="summary"></p>
 
-            <div class="prose reveal" data-bind="bio"></div>
+            <div class="honor-strip mono" id="hero-honors"></div>
 
-            <div class="stats reveal">
-              <div class="stat"><span class="k mono">REPOS</span><span class="v" data-count="repos">0</span><span class="s mono">github</span></div>
-              <div class="stat"><span class="k mono">FOLLOWERS</span><span class="v">3.1K</span><span class="s mono">3,138 linkedin</span></div>
-              <div class="stat"><span class="k mono">REACH</span><span class="v">25K+</span><span class="s mono">post reads</span></div>
-              <div class="stat"><span class="k mono">BASE</span><span class="v small">IITP</span><span class="s mono">cse '29 · delhi</span></div>
-            </div>
-
-            <div class="hero-links mono reveal" id="hero-links"></div>
+            <div class="hero-links" id="hero-links"></div>
           </div>
 
-          <!-- TRI-ENGINE CARTOON GADGET TELEMETRY HUD -->
-          <div class="net-wrap plate-box reveal">
-            <span class="plate-corner tl" aria-hidden="true"></span>
-            <span class="plate-corner tr" aria-hidden="true"></span>
-            <span class="plate-corner bl" aria-hidden="true"></span>
-            <span class="plate-corner br" aria-hidden="true"></span>
+          <!-- CEL-SHADED TRI-ENGINE INTERACTIVE TELEMETRY CONSOLE -->
+          <div class="net-wrap">
             <div class="net-head mono">
               <span class="dots"><i></i><i></i><i></i></span>
-              <div class="hud-tabs" role="tablist" aria-label="Interactive cartoon simulation mode">
-                <button class="hud-tab on" data-hud="quad" role="tab" aria-selected="true" type="button">🐾 dhav_hy · 50Hz</button>
-                <button class="hud-tab" data-hud="mlp" role="tab" aria-selected="false" type="button">🧠 cortex · mlp</button>
-                <button class="hud-tab" data-hud="a2a" role="tab" aria-selected="false" type="button">⚡ unihelp · a2a</button>
+              <div class="hud-tabs" role="tablist" aria-label="Interactive simulation mode">
+                <button class="hud-tab on" data-hud="quad" role="tab" aria-selected="true" type="button">dhav_hy · 50Hz</button>
+                <button class="hud-tab" data-hud="mlp" role="tab" aria-selected="false" type="button">cortex · mlp</button>
+                <button class="hud-tab" data-hud="a2a" role="tab" aria-selected="false" type="button">unihelp · a2a</button>
               </div>
               <span class="net-phase" id="net-phase">HIGH</span>
-              <button class="net-btn" id="net-ds" title="Switch terrain / dataset / traffic burst" type="button">sprint ↻</button>
+              <button class="net-btn" id="net-ds" title="Switch scenario / dataset / burst" type="button">sprint ↻</button>
             </div>
 
             <div class="net-stage">
-              <canvas id="quad-canvas" aria-label="Interactive cartoon DHAV-Hy 50 Hz wheeled quadruped locomotion simulator"></canvas>
-              <canvas id="net-canvas" aria-label="Live cartoon neural network training visualization" hidden></canvas>
-              <canvas id="a2a-canvas" aria-label="Interactive cartoon UNIHELP A2A multi-agent router simulator" hidden></canvas>
+              <canvas id="quad-canvas" aria-label="Interactive DHAV-Hy 50 Hz wheeled quadruped locomotion simulator"></canvas>
+              <canvas id="net-canvas" aria-label="Live neural network training visualization" hidden></canvas>
+              <canvas id="a2a-canvas" aria-label="Interactive UNIHELP A2A multi-agent router simulator" hidden></canvas>
             </div>
 
             <div class="net-foot mono" id="hud-foot-quad">
@@ -144,7 +122,7 @@
               <span>loss <b id="loss">0.6931</b></span>
               <span>acc <b id="acc">50.0%</b></span>
               <span>|∇| <b id="grad">0.00</b></span>
-              <span class="mlp-tip">click plot +pt!</span>
+              <span class="mlp-tip">click plot +pt</span>
               <span class="spark" id="spark"></span>
             </div>
 
@@ -153,22 +131,14 @@
               <span>cache <b id="a2a-hit">74%</b></span>
               <span>lat <b id="a2a-lat">38 ms</b></span>
               <span>cost <b id="a2a-cost">$4.0/d</b></span>
-              <span class="mlp-tip">click for 45K/d ZAP!</span>
+              <span class="mlp-tip">click canvas for burst</span>
             </div>
           </div>
         </div>
 
-        <!-- Giant full-width 3D extruded cartoon display name -->
-        <div class="hero-display reveal">
-          <h1 class="name" aria-label="Parth Tomar">
-            <span class="line first-line" data-name="first"></span>
-            <span class="line second-line" data-name="last"></span>
-          </h1>
-        </div>
-
-        <div class="hero-bar mono reveal">
-          <a href="#showreel" class="scroll-cue"><i></i><span>READ THE COMIC PANELS ↓</span></a>
+        <div class="hero-bar mono">
           <span class="hero-status"><i></i><span data-bind="statusText"></span></span>
+          <span class="hero-meta"><span data-count="repos">38</span> public repos · last push <b id="lastpush">recent</b></span>
           <span class="hero-loc"><span data-bind="location"></span> · <b id="hero-clock">--:-- IST</b></span>
         </div>
       </div>
@@ -177,207 +147,106 @@
     <!-- ============ MARQUEE ============ -->
     <div class="marquee" aria-hidden="true"><div class="track" id="marquee"></div></div>
 
-    <!-- ============ 01 / COMIC PANEL SHOWREEL ============ -->
-    <section id="showreel" class="section">
-      <div class="sec-head reveal">
-        <span class="sec-idx mono">PANEL #01 // SYSTEMS IN MOTION</span>
-        <div class="sec-row">
-          <h2 class="sec-display">COMIC SHOWREEL!</h2>
-          <p class="sec-lead">Real simulation footage, live control rooms, cartoon A2A agent blueprints, and zero-dependency C++ engines. Click any <b>Comic Panel</b> to pop open full architecture &amp; benchmarks!</p>
-        </div>
-      </div>
-      <div class="showreel-grid" id="showreel-grid"></div>
-    </section>
-
-    <!-- ============ 02 / ORIGIN STORY + METRICS + TROPHIES + IIT PATNA ============ -->
-    <section id="about" class="section">
-      <div class="sec-head reveal">
-        <span class="sec-idx mono">PANEL #02 // ORIGIN STORY &amp; TROPHIES</span>
-        <div class="sec-row">
-          <h2 class="sec-display">ORIGIN STORY</h2>
-          <p class="sec-lead">B.Tech CSE '29 at <b>IIT Patna</b> · Building real-time AI, sim-to-real RL, from-scratch C++ ML engines, developer tools, and competitive programming.</p>
-        </div>
-      </div>
-
-      <p class="about-statement reveal" id="about-statement"></p>
-
-      <div class="metrics-grid reveal" id="metrics-grid"></div>
-
-      <div class="honors-grid reveal" id="honors-grid"></div>
-
-      <div class="school-banner reveal">
-        <span class="mono school-kicker">HQ // STUDYING AT</span>
-        <span class="school-mark">IIT PATNA</span>
-        <div class="school-meta">
-          <b data-bind="schoolFull"></b>
-          <span class="mono" data-bind="degree"></span>
-        </div>
-      </div>
-
-      <div class="about-extra">
-        <div class="about-text reveal">
-          <p>Most of my repositories start with the same question: <em>"Could I write this myself without importing the magic?"</em> That turned into <b>CortexCPP v1</b> — six months building a zero-dependency C++17 neural network &amp; ML engine verified with numerical finite-difference gradients — alongside a 32-bit custom ISA assembler &amp; cycle emulator and pure-NumPy neural nets.</p>
-          <p>Moving up the stack, I build real-time policies, vision pipelines, and agentic developer platforms that hold up under production budgets: sprinting a blind 22.9 kg quadruped at 50 Hz within 7.1 ms on a Raspberry Pi 4, cutting intersection fuel burn by <b>11.8%</b> with SUMO + PPO &amp; a 92.7%-accurate CCT PlateOCR model, running a 7-service campus A2A mesh at <b>$4/day for 3,000 users</b>, and shipping <b>RepoRelic</b> to the VS Code Marketplace &amp; Open VSX.</p>
-          <ul class="highlights mono" id="highlights"></ul>
-        </div>
-        <aside class="about-card plate-box mono reveal">
-          <span class="plate-corner tl" aria-hidden="true"></span>
-          <span class="plate-corner tr" aria-hidden="true"></span>
-          <span class="plate-corner bl" aria-hidden="true"></span>
-          <span class="plate-corner br" aria-hidden="true"></span>
-          <div class="row"><span>character</span><b><span data-bind="name"></span> · <small class="muted" data-bind="pronouns"></small></b></div>
-          <div class="row"><span>alias</span><b>@couder-04</b></div>
-          <div class="row"><span>guild</span><b>B.Tech CSE '29 · IIT Patna</b></div>
-          <div class="row"><span>superpower</span><b>RL · C++ ML · Vision · Agents</b></div>
-          <div class="row"><span>work modes</span><b data-bind="workModes"></b></div>
-          <div class="row"><span>home base</span><b data-bind="location"></b></div>
-          <div class="row"><span>community</span><b>3,138 followers · 500+ conn</b></div>
-          <div class="row"><span>local time</span><b id="clock">--:-- IST</b></div>
-          <div class="row"><span>last push</span><b id="lastpush"><a href="https://github.com/couder-04/DHAV-Hy" target="_blank" rel="noopener">DHAV-Hy</a> · recent</b></div>
-          <div class="row"><span>recent</span><b id="recent-repos" class="recent-pills"><a href="https://github.com/couder-04/DHAV-Hy" target="_blank" rel="noopener">DHAV-Hy</a> · <a href="https://github.com/couder-04/CortexCPP" target="_blank" rel="noopener">CortexCPP</a> · <a href="https://github.com/couder-04/UNIHELP" target="_blank" rel="noopener">UNIHELP</a></b></div>
-          <div class="row"><span>status</span><b class="live"><i></i>open to work &amp; collabs!</b></div>
-        </aside>
-      </div>
-    </section>
-
-    <!-- ============ 03 / QUEST LOG, LEADERSHIP & COMMUNITY PULSE ============ -->
-    <section id="experience" class="section">
-      <div class="sec-head reveal">
-        <span class="sec-idx mono">PANEL #03 // QUEST LOG &amp; LEADERSHIP</span>
-        <div class="sec-row">
-          <h2 class="sec-display">QUESTS &amp; ROLES</h2>
-          <p class="sec-lead">Industry AI internship, Robocon '26 robotics perception, and campus developer community leadership across <b>IIT Patna</b>.</p>
-        </div>
-      </div>
-
-      <div class="exp-layout">
-        <div class="exp-col">
-          <div class="filters mono reveal" id="exp-filters"></div>
-          <div class="exp-timeline" id="exp-timeline"></div>
-        </div>
-
-        <aside class="pulse-card plate-box reveal">
-          <span class="plate-corner tl" aria-hidden="true"></span>
-          <span class="plate-corner tr" aria-hidden="true"></span>
-          <span class="plate-corner bl" aria-hidden="true"></span>
-          <span class="plate-corner br" aria-hidden="true"></span>
-          <div class="pulse-head">
-            <span class="mono pulse-eyebrow">📣 LINKEDIN BUILD DISPATCHES</span>
-            <h3>Technical Writing &amp; Build Reach</h3>
-            <p class="muted">Deep-dive writeups on C++ neural nets, architecture showdowns, agentic systems &amp; developer tooling.</p>
-          </div>
-          <div class="pulse-kpis mono" id="pulse-kpis"></div>
-          <div class="pulse-bars" id="pulse-bars"></div>
-          <a class="pulse-cta mono" href="https://www.linkedin.com/in/parth-tomar-iitp" target="_blank" rel="noopener">
-            <span>Follow @parth-tomar-iitp on LinkedIn</span>
-            <span>↗</span>
-          </a>
-        </aside>
-      </div>
-    </section>
-
-    <!-- ============ 04 / FLAGSHIP INVENTIONS ============ -->
+    <!-- ============ 01 / SELECTED WORK (CLEAN 2-COL ILLUSTRATED GRID) ============ -->
     <section id="work" class="section">
-      <div class="sec-head reveal">
-        <span class="sec-idx mono">PANEL #04 // FLAGSHIP INVENTIONS</span>
-        <div class="sec-row">
-          <h2 class="sec-display">BIG BUILDS!</h2>
-          <p class="sec-lead">Ten full engineering episodes — sim-to-real quadruped RL, pure C++17 ML frameworks, PPO traffic control, A2A campus agents, and published VS Code extensions. Pop open <b>Specs &amp; Arch</b> on any card!</p>
+      <div class="sec-head">
+        <div class="sec-title-col">
+          <span class="sec-idx mono">01 // SELECTED WORK</span>
+          <h2 class="sec-display">Flagship Systems</h2>
         </div>
-      </div>
-      <div class="work-controls reveal">
         <div class="filters mono" id="work-filters"></div>
-        <div class="work-rail mono" id="work-rail"></div>
       </div>
-      <ol class="work" id="work-list"></ol>
+
+      <div class="work-grid-cards" id="work-list"></div>
     </section>
 
-    <!-- ============ 05 / SECRET LAB & INTERACTIVE VISIONBENCH ARENA ============ -->
-    <section id="lab" class="section">
-      <div class="sec-head reveal">
-        <span class="sec-idx mono">PANEL #05 // SECRET LAB &amp; ARENA</span>
-        <div class="sec-row">
-          <h2 class="sec-display">THE TOON LAB</h2>
-          <p class="sec-lead">Interactive 25,000-image 6-architecture showdown, model compression gadgets, agent memory layers, and weekend experiments.</p>
+    <!-- ============ 02 / IMPACT & EXPERIENCE ============ -->
+    <section id="experience" class="section">
+      <div class="sec-head">
+        <div class="sec-title-col">
+          <span class="sec-idx mono">02 // IMPACT &amp; ROLES</span>
+          <h2 class="sec-display">Track Record &amp; Experience</h2>
         </div>
+        <p class="sec-lead">Competition benchmarks, industry ML internship, Robocon '26 perception, and technical leadership at <b>IIT Patna</b>.</p>
       </div>
 
-      <!-- Interactive 6-Architecture VisionBench Comparator -->
-      <div class="bench-arena plate-box reveal" id="bench-arena">
-        <span class="plate-corner tl" aria-hidden="true"></span>
-        <span class="plate-corner tr" aria-hidden="true"></span>
-        <span class="plate-corner bl" aria-hidden="true"></span>
-        <span class="plate-corner br" aria-hidden="true"></span>
+      <div class="metrics-grid" id="metrics-grid"></div>
+
+      <div class="exp-grid" id="exp-timeline"></div>
+    </section>
+
+    <!-- ============ 03 / LAB & VISIONBENCH ============ -->
+    <section id="lab" class="section">
+      <div class="sec-head">
+        <div class="sec-title-col">
+          <span class="sec-idx mono">03 // BENCHMARKS &amp; LAB</span>
+          <h2 class="sec-display">VisionBench &amp; Experiments</h2>
+        </div>
+        <p class="sec-lead">25,000-image 6-architecture comparator alongside bare-metal assemblers, VLM audit harnesses, and pure-NumPy nets.</p>
+      </div>
+
+      <div class="bench-arena" id="bench-arena">
         <div class="bench-top">
           <div>
-            <span class="mono bench-kicker">⚔️ BOSS ARENA // VISIONBENCH · 25,000 CAT &amp; DOG IMAGES (6,115+ IMPRESSIONS)</span>
-            <h3>Classical ML vs. Custom 1M CNN vs. ConvNets vs. Vision Transformer</h3>
-            <p class="muted" id="bench-dataset-lbl"></p>
+            <span class="mono bench-kicker">VISIONBENCH // 6 PARADIGMS ON 25,000 IMAGES</span>
+            <p class="muted mono" id="bench-dataset-lbl"></p>
           </div>
-          <div class="bench-tabs mono" id="bench-tabs" role="tablist" aria-label="Benchmark evaluation axis"></div>
+          <div class="bench-tabs mono" id="bench-tabs" role="tablist" aria-label="Benchmark metric"></div>
         </div>
         <div class="bench-rows" id="bench-rows"></div>
       </div>
 
-      <div class="lab-bar reveal">
+      <div class="lab-bar">
         <div class="filters mono" id="filters"></div>
-        <div class="lab-tools mono">
-          <input id="lab-search" type="search" placeholder="Search lab gadgets (e.g. NumPy, 3D, pruning, Mario)…" aria-label="Search lab projects" autocomplete="off" />
-          <button id="lab-sort" class="sort-btn" type="button" title="Toggle sort order">Sort: Featured</button>
-        </div>
+        <input id="lab-search" class="mono" type="search" placeholder="Filter experiments (e.g. C++, VLM, NumPy)…" aria-label="Filter lab projects" autocomplete="off" />
       </div>
       <div class="lab-grid" id="lab-grid"></div>
-      <p class="lab-empty mono" id="lab-empty" hidden>No matching lab inventions! <button type="button" id="lab-reset">Reset filters</button></p>
+      <p class="lab-empty mono" id="lab-empty" hidden>No matching projects. <button type="button" id="lab-reset">Reset</button></p>
     </section>
 
-    <!-- ============ 06 / INTERACTIVE TOOLBELT ============ -->
+    <!-- ============ 04 / STACK ============ -->
     <section id="stack" class="section">
-      <div class="sec-head reveal">
-        <span class="sec-idx mono">PANEL #06 // GADGETS &amp; SKILLS</span>
-        <div class="sec-row">
-          <h2 class="sec-display">THE TOOLBELT</h2>
-          <div class="stack-inspector" id="stack-inspector">
-            <p class="stack-hint" id="stack-hint">Hover or tap any gadget below to see where I used it in real builds — and teleport straight to the repo!</p>
-            <div class="stack-projects mono" id="stack-projects" hidden></div>
-          </div>
+      <div class="sec-head">
+        <div class="sec-title-col">
+          <span class="sec-idx mono">04 // TECHNICAL STACK</span>
+          <h2 class="sec-display">Tools &amp; Runtimes</h2>
+        </div>
+        <div class="stack-inspector" id="stack-inspector">
+          <p class="stack-hint" id="stack-hint">Hover or click any item below to see how it is used in production builds.</p>
+          <div class="stack-projects mono" id="stack-projects" hidden></div>
         </div>
       </div>
       <div class="stack stack-rows" id="stack-list"></div>
     </section>
 
-    <!-- ============ 07 / CONTACT ============ -->
+    <!-- ============ 05 / CONTACT ============ -->
     <section id="contact" class="section contact">
-      <div class="contact-grid">
+      <div class="contact-card">
         <div class="contact-left">
-          <p class="mono kicker reveal">PANEL #07 // NEXT EPISODE · OPEN TO WORK (ON-SITE · HYBRID · REMOTE · DELHI, IN)</p>
-          <h2 class="big reveal">Let's train a policy<br /><em>or ship something wild!</em></h2>
-          <p class="reveal muted contact-sub">Open to AI/ML, robotics &amp; software engineering internships, research collaborations, and open-source adventures. Based in Delhi &amp; IIT Patna.</p>
-          <a class="email mono reveal" id="email-link" href="#"></a>
-          <div class="contact-links mono reveal" id="contact-links"></div>
-        </div>
-        <div class="contact-right reveal">
-          <button class="cta-orb" id="copy-orb" type="button" data-cursor="ZAP! COPY">
-            <span>Copy email!<small class="mono">click to zap</small></span>
-          </button>
+          <span class="sec-idx mono">05 // CONTACT</span>
+          <h2 class="contact-heading">Building a policy, runtime, or AI product?</h2>
+          <p class="muted contact-sub">Open to AI/ML, robotics, and systems engineering internships or research collaborations · On-site, Hybrid, or Remote (Delhi &amp; IIT Patna).</p>
+          <div class="contact-actions">
+            <a class="email mono" id="email-link" href="#"></a>
+            <button class="copy-btn mono" id="copy-orb" type="button">Copy email</button>
+          </div>
+          <div class="contact-links mono" id="contact-links"></div>
         </div>
       </div>
     </section>
   </main>
 
   <footer class="foot mono">
-    <span>© <span id="year"></span> <b>Parth Tomar</b> · CSE '29 @ IIT Patna · hand-drawn HTML/CSS/JS · <a href="https://github.com/couder-04/couder-04.github.io" target="_blank" rel="noopener">source ↗</a></span>
+    <span>© <span id="year"></span> <b>Parth Tomar</b> · CSE '29 @ IIT Patna · <a href="https://github.com/couder-04/couder-04.github.io" target="_blank" rel="noopener">source ↗</a></span>
     <span class="foot-right">
-      <span>It's <b id="foot-clock">--:--</b> in Delhi</span>
-      <button class="foot-keys" id="keys-btn" type="button">Press <kbd>?</kbd> for cheat codes</button>
-      <a href="#top">Zoom to top ↑</a>
+      <span>Delhi <b id="foot-clock">--:--</b> IST</span>
+      <button class="foot-keys" id="keys-btn" type="button"><kbd>?</kbd> shortcuts</button>
+      <a href="#top">Top ↑</a>
     </span>
   </footer>
 
   <!-- ============ TOAST ============ -->
   <div class="toast mono" id="toast" role="status" aria-live="polite"></div>
-
-  <!-- ============ DEV INSPECTOR BADGE ============ -->
-  <button class="dev-badge mono" id="dev-badge" hidden title="Click to exit inspector">COMIC SKETCH GRID · ON (esc)</button>
 
   <!-- ============ PROJECT ARCHITECTURE & SPECS MODAL ============ -->
   <div class="palette" id="spec-modal" hidden>
@@ -393,16 +262,20 @@
       <div class="spec-body">
         <p class="spec-summary" id="spec-summary"></p>
         <div class="spec-bench" id="spec-bench"></div>
+        <div class="spec-code-wrap" id="spec-code-wrap" hidden>
+          <span class="mono spec-sec-lbl">QUICKSTART / ENTRYPOINT</span>
+          <pre class="spec-diag mono" id="spec-code"></pre>
+        </div>
         <div class="spec-diag-wrap">
-          <span class="mono spec-sec-lbl">BLUEPRINT &amp; SYSTEM ARCHITECTURE</span>
+          <span class="mono spec-sec-lbl">SYSTEM ARCHITECTURE</span>
           <pre class="spec-diag mono" id="spec-diag"></pre>
         </div>
         <ul class="spec-bullets" id="spec-bullets"></ul>
       </div>
       <div class="spec-foot mono">
         <div class="spec-nav">
-          <button type="button" id="spec-prev">← Prev Panel</button>
-          <button type="button" id="spec-next">Next Panel →</button>
+          <button type="button" id="spec-prev">← Prev</button>
+          <button type="button" id="spec-next">Next →</button>
         </div>
         <div class="spec-links" id="spec-links"></div>
       </div>
@@ -413,38 +286,36 @@
   <div class="palette" id="keys-modal" hidden>
     <div class="keys-card">
       <div class="keys-top">
-        <h2>CHEAT CODES!</h2>
-        <p>Jump across comic panels, swap among 6 cartoon palettes, or cycle the 3 live Toon Sims.</p>
+        <h2>Keyboard Shortcuts</h2>
+        <p>Navigate sections, switch cel palettes, or toggle the 3 live engines.</p>
       </div>
       <ul class="keys-list">
-        <li><span>Top / Comic Cover</span><kbd>0</kbd></li>
-        <li><span>Comic Showreel</span><kbd>1</kbd></li>
-        <li><span>Origin Story &amp; Trophies</span><kbd>2</kbd></li>
-        <li><span>Quests &amp; Leadership</span><kbd>3</kbd></li>
-        <li><span>Flagship Inventions</span><kbd>4</kbd></li>
-        <li><span>Toon Lab &amp; VisionBench Arena</span><kbd>5</kbd></li>
-        <li><span>Toolbelt &amp; Contact</span><kbd>6</kbd></li>
+        <li><span>Hero &amp; Console</span><kbd>0</kbd></li>
+        <li><span>Selected Work</span><kbd>1</kbd></li>
+        <li><span>Experience &amp; Impact</span><kbd>2</kbd></li>
+        <li><span>VisionBench &amp; Lab</span><kbd>3</kbd></li>
+        <li><span>Technical Stack</span><kbd>4</kbd></li>
+        <li><span>Contact</span><kbd>5</kbd></li>
         <li><span>Command Palette</span><span><kbd>⌘K</kbd> / <kbd>/</kbd></span></li>
-        <li><span>Cycle 6 Cartoon Palettes</span><kbd>T</kbd></li>
-        <li><span>Cycle Live Toon Sim (Dog ⇄ MLP ⇄ A2A)</span><kbd>H</kbd></li>
-        <li><span>Toggle Agent Markdown View</span><kbd>A</kbd></li>
-        <li><span>Close Popup</span><kbd>Esc</kbd></li>
+        <li><span>Cycle 5 Cel Palettes</span><kbd>T</kbd></li>
+        <li><span>Cycle Simulation Engine</span><kbd>H</kbd></li>
+        <li><span>Toggle Markdown View</span><kbd>A</kbd></li>
+        <li><span>Close Modal</span><kbd>Esc</kbd></li>
       </ul>
-      <p class="keys-secret mono">psst — tap <kbd>↑</kbd> <kbd>↑</kbd> <kbd>↓</kbd> <kbd>↓</kbd> for pencil-sketch wireframe mode!</p>
-      <button class="keys-close" id="keys-close" type="button">Awesome, got it!</button>
+      <button class="keys-close" id="keys-close" type="button">Close</button>
     </div>
   </div>
 
   <!-- ============ COMMAND PALETTE ============ -->
   <div class="palette" id="palette" hidden>
     <div class="palette-box">
-      <input id="pal-input" class="mono" placeholder="type an invention, quest, blueprint, cartoon palette, or command…" autocomplete="off" spellcheck="false" />
+      <input id="pal-input" class="mono" placeholder="Search projects, specs, themes, or links…" autocomplete="off" spellcheck="false" />
       <ul id="pal-list" class="mono"></ul>
-      <div class="pal-hint mono"><span>↑↓ pick</span><span>↵ zap</span><span>T palette</span><span>H sim</span><span>esc close</span></div>
+      <div class="pal-hint mono"><span>↑↓ select</span><span>↵ open</span><span>T theme</span><span>H sim</span><span>esc close</span></div>
     </div>
   </div>
 
-  <script src="data.js?v=10"></script>
-  <script src="script.js?v=10"></script>
+  <script src="data.js?v=12"></script>
+  <script src="script.js?v=12"></script>
 </body>
 </html>

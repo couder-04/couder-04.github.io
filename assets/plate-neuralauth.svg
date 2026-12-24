@@ -1,88 +1,47 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" fill="none">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 460" fill="none">
   <defs>
-    <pattern id="dots" width="16" height="16" patternUnits="userSpaceOnUse">
-      <circle cx="3" cy="3" r="1.5" fill="#CBD5E1"/>
-    </pattern>
+    <pattern id="g" width="20" height="20" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1" fill="#d6d0c4"/></pattern>
   </defs>
   <style>
-    .toon { font-family: 'Arial Rounded MT Bold', 'Trebuchet MS', 'Segoe UI', system-ui, sans-serif; font-weight: 800; }
-    .mono { font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace; font-weight: 800; }
-    @keyframes pulseLine { to { stroke-dashoffset: -22; } }
-    .flow { stroke-dasharray: 6 5; animation: pulseLine 1.5s linear infinite; }
+    .h { font-family: 'Bricolage Grotesque','Space Grotesk',system-ui,sans-serif; font-weight: 800; }
+    .m { font-family: 'JetBrains Mono',ui-monospace,Menlo,monospace; font-weight: 600; }
   </style>
+  <rect width="800" height="460" fill="#f4f1ea"/>
+  <rect width="800" height="460" fill="url(#g)"/>
 
-  <rect width="800" height="450" fill="#FFFDF5"/>
-  <rect width="800" height="450" fill="url(#dots)" opacity="0.65"/>
-  <rect x="20" y="20" width="764" height="414" rx="20" fill="#14161F"/>
-  <rect x="14" y="14" width="764" height="414" rx="20" fill="#F0FDF4" stroke="#14161F" stroke-width="3.5"/>
+  <text x="40" y="52" class="m" font-size="12" fill="#e04826">NEURALAUTH · PYTORCH MULTI-TASK XAI</text>
+  <text x="40" y="84" class="h" font-size="28" fill="#12141a">4-head behavioral authentication</text>
 
-  <path d="M 14 34 A 20 20 0 0 1 34 14 L 758 14 A 20 20 0 0 1 778 34 L 778 60 L 14 60 Z" fill="#60A5FA" stroke="#14161F" stroke-width="3.2"/>
-  <text x="36" y="42" class="toon" font-size="13.8" fill="#14161F">🛡️ NEURALAUTH // 4-HEAD RISK &amp; BEHAVIORAL BIOMETRICS + XAI</text>
-  <rect x="606" y="24" width="156" height="26" rx="13" fill="#FACC15" stroke="#14161F" stroke-width="2.4"/>
-  <text x="684" y="41" text-anchor="middle" class="mono" font-size="10.5" fill="#14161F">PYTORCH · XAI</text>
+  <rect x="44" y="168" width="184" height="116" rx="12" fill="#12141a"/>
+  <rect x="40" y="164" width="184" height="116" rx="12" fill="#fff" stroke="#12141a" stroke-width="2"/>
+  <text x="132" y="206" text-anchor="middle" class="h" font-size="17" fill="#12141a">Shared Trunk</text>
+  <text x="132" y="232" text-anchor="middle" class="m" font-size="11" fill="#3f4654">session + cadence</text>
+  <text x="132" y="252" text-anchor="middle" class="m" font-size="11" fill="#3f4654">+ device signals</text>
 
-  <!-- Left Shared Trunk Card -->
-  <rect x="46" y="148" width="196" height="132" rx="18" fill="#14161F"/>
-  <rect x="41" y="143" width="196" height="132" rx="18" fill="#2563EB" stroke="#14161F" stroke-width="2.8"/>
-  <text x="139" y="177" text-anchor="middle" class="toon" font-size="14.5" fill="#FFFFFF">Shared Trunk</text>
-  <text x="139" y="201" text-anchor="middle" class="mono" font-size="10" fill="#DBEAFE">Session + Keystrokes</text>
-  <text x="139" y="220" text-anchor="middle" class="mono" font-size="10" fill="#DBEAFE">+ Device &amp; Velocity</text>
-  <rect x="65" y="236" width="148" height="24" rx="8" fill="#FACC15" stroke="#14161F" stroke-width="2"/>
-  <text x="139" y="252" text-anchor="middle" class="mono" font-size="9.5" fill="#14161F">Joint Gradient Trunk</text>
-
-  <!-- Animated Inked Pipes -->
-  <path d="M 237 185 C 285 185, 285 113, 330 113" stroke="#14161F" stroke-width="2.8" class="flow"/>
-  <path d="M 237 200 L 330 179" stroke="#2563EB" stroke-width="2.8" class="flow"/>
-  <path d="M 237 218 L 330 245" stroke="#059669" stroke-width="2.8" class="flow"/>
-  <path d="M 237 235 C 285 235, 285 311, 330 311" stroke="#EA580C" stroke-width="2.8" class="flow"/>
-
-  <!-- 4 Multi-Task Cartoon Heads -->
-  <g transform="translate(330, 84)">
-    <rect x="4" y="4" width="206" height="54" rx="13" fill="#14161F"/>
-    <rect width="206" height="54" rx="13" fill="#DCFCE7" stroke="#14161F" stroke-width="2.5"/>
-    <text x="16" y="23" class="toon" font-size="12.5" fill="#14161F">Head 1 · Trust Score</text>
-    <text x="16" y="42" class="mono" font-size="10.2" fill="#047857">p(legit) = 0.942 ✓</text>
+  <g class="m" font-size="12" fill="#12141a">
+    <rect x="316" y="122" width="196" height="46" rx="9" fill="#fff" stroke="#12141a" stroke-width="2"/><text x="334" y="150">Trust score     0.94</text>
+    <rect x="316" y="182" width="196" height="46" rx="9" fill="#fff" stroke="#12141a" stroke-width="2"/><text x="334" y="210">Anomaly delta   0.08</text>
+    <rect x="316" y="242" width="196" height="46" rx="9" fill="#fff" stroke="#12141a" stroke-width="2"/><text x="334" y="270">Biometric sim   0.91</text>
+    <rect x="316" y="302" width="196" height="46" rx="9" fill="#e04826" stroke="#12141a" stroke-width="2"/><text x="334" y="330" fill="#fff">Step-up: ALLOW</text>
   </g>
 
-  <g transform="translate(330, 150)">
-    <rect x="4" y="4" width="206" height="54" rx="13" fill="#14161F"/>
-    <rect width="206" height="54" rx="13" fill="#E0F2FE" stroke="#14161F" stroke-width="2.5"/>
-    <text x="16" y="23" class="toon" font-size="12.5" fill="#14161F">Head 2 · Fraud Anomaly</text>
-    <text x="16" y="42" class="mono" font-size="10.2" fill="#1D4ED8">velocity delta = 0.08</text>
+  <g stroke="#12141a" stroke-width="1.8">
+    <path d="M224 202 C270 202 270 145 316 145"/>
+    <path d="M224 214 L316 205"/>
+    <path d="M224 228 L316 265"/>
+    <path d="M224 242 C270 242 270 325 316 325"/>
   </g>
 
-  <g transform="translate(330, 216)">
-    <rect x="4" y="4" width="206" height="54" rx="13" fill="#14161F"/>
-    <rect width="206" height="54" rx="13" fill="#FFFFFF" stroke="#14161F" stroke-width="2.5"/>
-    <text x="16" y="23" class="toon" font-size="12.5" fill="#14161F">Head 3 · Biometrics</text>
-    <text x="16" y="42" class="mono" font-size="10.2" fill="#059669">cadence sim = 0.91</text>
-  </g>
+  <rect x="556" y="126" width="204" height="224" rx="12" fill="#12141a"/>
+  <rect x="552" y="122" width="204" height="224" rx="12" fill="#fff" stroke="#12141a" stroke-width="2"/>
+  <text x="570" y="150" class="m" font-size="11.5" fill="#12141a">XAI ATTRIBUTION</text>
+  <text x="570" y="186" class="m" font-size="11" fill="#3f4654">+ typing cadence</text>
+  <rect x="570" y="194" width="144" height="9" rx="4" fill="#0f766e"/>
+  <text x="570" y="236" class="m" font-size="11" fill="#3f4654">+ known subnet</text>
+  <rect x="570" y="244" width="116" height="9" rx="4" fill="#1d4ed8"/>
+  <text x="570" y="286" class="m" font-size="11" fill="#3f4654">− geo velocity</text>
+  <rect x="570" y="294" width="42" height="9" rx="4" fill="#e04826"/>
 
-  <g transform="translate(330, 282)">
-    <rect x="4" y="4" width="206" height="54" rx="13" fill="#14161F"/>
-    <rect width="206" height="54" rx="13" fill="#FEF08A" stroke="#14161F" stroke-width="2.5"/>
-    <text x="16" y="23" class="toon" font-size="12.5" fill="#14161F">Head 4 · Step-Up Policy</text>
-    <text x="16" y="42" class="mono" font-size="10.2" fill="#B45309">ALLOW (0 friction!)</text>
-  </g>
-
-  <!-- Right XAI Attribution Sticker Card -->
-  <rect x="570" y="88" width="190" height="252" rx="16" fill="#14161F"/>
-  <rect x="565" y="83" width="190" height="252" rx="16" fill="#FFFFFF" stroke="#14161F" stroke-width="2.8"/>
-  <text x="582" y="111" class="toon" font-size="12.5" fill="#2563EB">XAI REASONS</text>
-
-  <text x="582" y="143" class="mono" font-size="10" fill="#14161F">+ Typing cadence</text>
-  <rect x="582" y="151" width="142" height="11" rx="5" fill="#34D399" stroke="#14161F" stroke-width="2"/>
-
-  <text x="582" y="185" class="mono" font-size="10" fill="#14161F">+ Known ASN subnet</text>
-  <rect x="582" y="193" width="116" height="11" rx="5" fill="#38BDF8" stroke="#14161F" stroke-width="2"/>
-
-  <text x="582" y="227" class="mono" font-size="10" fill="#14161F">− Geo hop delta</text>
-  <rect x="582" y="235" width="44" height="11" rx="5" fill="#FF6B4A" stroke="#14161F" stroke-width="2"/>
-
-  <text x="582" y="282" class="mono" font-size="9.8" fill="#475569">Human-readable</text>
-  <text x="582" y="298" class="mono" font-size="9.8" fill="#475569">audit factors emitted</text>
-  <text x="582" y="314" class="mono" font-size="9.8" fill="#475569">on every auth event!</text>
-
-  <rect x="41" y="368" width="716" height="40" rx="12" fill="#14161F"/>
-  <text x="399" y="392" text-anchor="middle" class="mono" font-size="11" fill="#FACC15">Calibrated multi-task risk engine · Cuts false friction while catching session anomalies</text>
+  <line x1="40" y1="404" x2="760" y2="404" stroke="#12141a" stroke-width="2"/>
+  <text x="40" y="432" class="m" font-size="12" fill="#3f4654">Joint multi-task trunk  ·  per-decision XAI audit factors</text>
 </svg>
