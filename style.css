@@ -2,8 +2,8 @@
    GRAPHIC CEL-INK DESIGN SYSTEM — MATURE ILLUSTRATED ENGINEERING
    Crisp 2px ink linework, flat 2D hard cel shadows, generous
    editorial whitespace, and technical typography.
-   1. paper (Default): Warm Studio Paper + Pitch Ink + Vermilion
-   2. noir: Matte Charcoal + Bone Rim + Signal Vermilion
+   1. noir (Default): Matte Charcoal + Bone Rim + Signal Vermilion
+   2. paper: Warm Studio Paper + Pitch Ink + Vermilion
    3. cobalt: Drafting Navy + Sky Cel + Technical Amber
    4. forest: Architectural Sage Paper + Pine Ink + Terracotta
    5. crimson: Deep Obsidian + Graphic Crimson + Gold
@@ -16,40 +16,8 @@
   --max: 1200px;
 }
 
-/* 1. EDITORIAL STUDIO PAPER (DEFAULT) */
+/* 1. CEL NOIR (DEFAULT — DARK ORANGE & BLACK) */
 :root,
-[data-theme="paper"] {
-  --bg: #f4f1ea;
-  --bg2: #ffffff;
-  --surface: #ffffff;
-  --surface-tint: #ece7dc;
-  --nav-bg: rgba(255, 255, 255, 0.94);
-  --stage-bg: #faf8f4;
-  --code-bg: #14161c;
-  --code-fg: #e2e8f0;
-
-  --ink: #12141a;
-  --shadow: #12141a;
-  --line-soft: rgba(18, 20, 26, 0.16);
-  --dots: rgba(18, 20, 26, 0.11);
-
-  --text: #12141a;
-  --text2: #3f4654;
-  --text3: #6b7280;
-  --on-accent: #ffffff;
-
-  --accent: #e04826;
-  --accent-rgb: 224, 72, 38;
-  --accent2: #1d4ed8;
-  --accent2-rgb: 29, 78, 216;
-  --ok: #0f766e;
-  --tag-bg: #f4f1ea;
-
-  --marquee-bg: #12141a;
-  --marquee-fg: #f4f1ea;
-}
-
-/* 2. CEL NOIR (DARK) */
 [data-theme="noir"] {
   --bg: #0f1117;
   --bg2: #171b24;
@@ -79,6 +47,38 @@
 
   --marquee-bg: #171b24;
   --marquee-fg: #f3f4f6;
+}
+
+/* 2. EDITORIAL STUDIO PAPER (LIGHT) */
+[data-theme="paper"] {
+  --bg: #f4f1ea;
+  --bg2: #ffffff;
+  --surface: #ffffff;
+  --surface-tint: #ece7dc;
+  --nav-bg: rgba(255, 255, 255, 0.94);
+  --stage-bg: #faf8f4;
+  --code-bg: #14161c;
+  --code-fg: #e2e8f0;
+
+  --ink: #12141a;
+  --shadow: #12141a;
+  --line-soft: rgba(18, 20, 26, 0.16);
+  --dots: rgba(18, 20, 26, 0.11);
+
+  --text: #12141a;
+  --text2: #3f4654;
+  --text3: #6b7280;
+  --on-accent: #ffffff;
+
+  --accent: #e04826;
+  --accent-rgb: 224, 72, 38;
+  --accent2: #1d4ed8;
+  --accent2-rgb: 29, 78, 216;
+  --ok: #0f766e;
+  --tag-bg: #f4f1ea;
+
+  --marquee-bg: #12141a;
+  --marquee-fg: #f4f1ea;
 }
 
 /* 3. DRAFTING COBALT (DARK) */

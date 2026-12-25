@@ -18,7 +18,7 @@ Everything renders declaratively from **`data.js`**:
 
 ## Interactive Features
 
-- **5 Cel-Ink Palettes**: *Editorial Studio Paper* (`paper`, default), *Cel Noir* (`noir`), *Drafting Cobalt* (`cobalt`), *Sage Ink* (`forest`), and *Graphic Crimson* (`crimson`) — switch via navbar swatches, `T`, or `⌘K`.
+- **5 Cel-Ink Palettes**: *Cel Noir* (`noir`, default), *Editorial Studio Paper* (`paper`), *Drafting Cobalt* (`cobalt`), *Sage Ink* (`forest`), and *Graphic Crimson* (`crimson`) — switch via navbar swatches, `T`, or `⌘K`.
 - **Tri-Engine Interactive Console (`H` to cycle)**:
   - `dhav_hy · 50Hz`: 2D cel-shaded wheeled-quadruped locomotion simulator with `vx` throttle, 4-expert supervisor cross-fade bars, terrain switcher, pitch oscilloscope, and click-to-push (`250 N`) recovery.
   - `cortex · mlp`: live Adam backprop trainer (`2→6→6→1`) with interactive click-to-add decision boundary samples.

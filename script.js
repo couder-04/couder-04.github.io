@@ -26,8 +26,8 @@
 
   /* ---------------- 5-palette cel-ink studio ---------------- */
   const THEMES = [
-    { id: 'paper', name: 'Editorial Studio Paper', meta: '#f4f1ea' },
     { id: 'noir', name: 'Cel Noir', meta: '#0f1117' },
+    { id: 'paper', name: 'Editorial Studio Paper', meta: '#f4f1ea' },
     { id: 'cobalt', name: 'Drafting Cobalt', meta: '#0b1320' },
     { id: 'forest', name: 'Sage Ink', meta: '#edf1ee' },
     { id: 'crimson', name: 'Graphic Crimson', meta: '#110b0e' }
@@ -36,21 +36,21 @@
   const readThemeTokens = () => {
     const cs = getComputedStyle(root);
     const get = k => cs.getPropertyValue(k).trim();
-    const id = root.dataset.theme || 'paper';
+    const id = root.dataset.theme || 'noir';
     const isLight = ['paper', 'forest'].includes(id);
     themeCache = {
-      acc: get('--accent') || '#e04826',
-      accRgb: get('--accent-rgb') || '224, 72, 38',
-      acc2: get('--accent2') || '#1d4ed8',
-      acc2Rgb: get('--accent2-rgb') || '29, 78, 216',
-      ok: get('--ok') || '#0f766e',
+      acc: get('--accent') || '#ff5a36',
+      accRgb: get('--accent-rgb') || '255, 90, 54',
+      acc2: get('--accent2') || '#60a5fa',
+      acc2Rgb: get('--accent2-rgb') || '96, 165, 250',
+      ok: get('--ok') || '#34d399',
       ink: isLight ? (get('--ink') || '#12141a') : '#090b10',
-      rim: get('--ink') || '#12141a',
-      txt: get('--text') || '#12141a',
-      txt2: get('--text2') || '#3f4654',
-      txt3: get('--text3') || '#6b7280',
-      bg2: get('--bg2') || '#ffffff',
-      tint: get('--surface-tint') || '#ece7dc',
+      rim: get('--ink') || '#384152',
+      txt: get('--text') || '#f3f4f6',
+      txt2: get('--text2') || '#b6c0d0',
+      txt3: get('--text3') || '#7d899c',
+      bg2: get('--bg2') || '#171b24',
+      tint: get('--surface-tint') || '#1f2532',
       isLight
     };
     return themeCache;
@@ -67,7 +67,7 @@
   const applyTheme = (id, announce = true) => {
     const info = THEMES.find(t => t.id === id) || THEMES[0];
     root.dataset.theme = info.id;
-    localStorage.setItem('pt_cel_theme_v1', info.id);
+    localStorage.setItem('pt_cel_theme_v2', info.id);
     syncThemeUI(info.id);
     if (announce) showToast(`Theme · <b>${esc(info.name)}</b>`);
   };
@@ -78,7 +78,7 @@
     applyTheme(next.id, true);
   };
 
-  syncThemeUI(root.dataset.theme || 'paper');
+  syncThemeUI(root.dataset.theme || 'noir');
   $('#theme')?.addEventListener('click', cycleTheme);
   $$('[data-set-theme]').forEach(btn => {
     btn.addEventListener('click', () => applyTheme(btn.dataset.setTheme, true));
