@@ -497,21 +497,35 @@ main { position: relative; z-index: 1; }
    GRAPHIC MARQUEE STRIP
    ============================================================ */
 .marquee {
-  border-bottom: 2px solid var(--ink); overflow: hidden; padding: 13px 0;
+  position: relative; width: 100%;
+  border-bottom: 2px solid var(--ink);
+  overflow: hidden; overflow: clip;
+  padding: 13px 0;
   background: var(--marquee-bg); color: var(--marquee-fg);
+  user-select: none; -webkit-user-select: none;
 }
 .track {
-  display: flex; align-items: center; gap: 30px; white-space: nowrap; width: max-content;
-  animation: marquee 38s linear infinite;
+  display: flex; align-items: center; width: max-content;
+  will-change: transform;
+  backface-visibility: hidden; -webkit-backface-visibility: hidden;
+  transform: translate3d(0, 0, 0);
+  animation: marquee var(--marquee-dur, 96s) linear infinite;
+}
+.marquee-group {
+  display: flex; align-items: center; flex-shrink: 0;
+  gap: 30px; padding-right: 30px; white-space: nowrap;
   font-family: var(--display); font-size: 18px; font-weight: 700;
-  letter-spacing: 0.04em; line-height: 1;
+  letter-spacing: 0.04em; line-height: 1.15;
 }
 .track .m-out { opacity: 0.68; }
 .track .m-dot {
   width: 7px; height: 7px; border-radius: 2px; transform: rotate(45deg);
   background: var(--accent); display: inline-block; flex-shrink: 0;
 }
-@keyframes marquee { to { transform: translateX(-50%); } }
+@keyframes marquee {
+  0% { transform: translate3d(0, 0, 0); }
+  100% { transform: translate3d(-50%, 0, 0); }
+}
 
 /* ============================================================
    SECTIONS (GENEROUS WHITESPACE & CLEAN HEADERS)

@@ -152,10 +152,25 @@
 
   /* ---------------- marquee ---------------- */
   const mWords = S.marquee || ['SIM-TO-REAL RL', 'C++17 ML RUNTIMES'];
-  const mSeq = [...mWords, ...mWords];
-  $('#marquee').innerHTML = mSeq.map((w, i) =>
-    `<span class="${i % 2 ? 'm-out' : 'm-fill'}">${esc(w)}</span><i class="m-dot"></i>`
-  ).join('');
+  const marqueeEl = $('#marquee');
+  if (marqueeEl) {
+    const unitHtml = mWords.map((w, i) =>
+      `<span class="${i % 2 ? 'm-out' : 'm-fill'}">${esc(w)}</span><i class="m-dot"></i>`
+    ).join('');
+    let currentRepeats = 0;
+    const buildMarquee = () => {
+      const needed = Math.max(3, Math.ceil(((window.innerWidth || 1920) * 1.6) / 1400));
+      if (needed === currentRepeats) return;
+      currentRepeats = needed;
+      const groupInner = unitHtml.repeat(needed);
+      marqueeEl.style.setProperty('--marquee-dur', `${needed * 32}s`);
+      marqueeEl.innerHTML =
+        `<div class="marquee-group">${groupInner}</div>` +
+        `<div class="marquee-group" aria-hidden="true">${groupInner}</div>`;
+    };
+    buildMarquee();
+    addEventListener('resize', buildMarquee, { passive: true });
+  }
 
   /* ---------------- 01 / Selected Work (clean 2-column grid) ---------------- */
   const workCats = ['all', ...new Set(S.featured.map(p => p.cat))];
