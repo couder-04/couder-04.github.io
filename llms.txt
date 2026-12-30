@@ -16,6 +16,10 @@ Contact: parth04pt@gmail.com
 - [RepoRelic](https://github.com/couder-04/RepoRelic): VS Code extension that maps a Python project, writes tests for risky functions and explains failures. Built with Ayaan Mustafa
 - [Circuit Vault](https://github.com/couder-04/circuit-vault): Version control for single circuits inside a Logisim file
 
+## Writing
+
+- [Not Just Another cKlassifier](https://thelearningcurvenjack.substack.com/p/not-just-another-cklassifier-njack): Why a large language model is often overkill for picking a label, and where a decision model like Jev fits in. Published in The Learning Curve by NJACK, 19 October 2026
+
 ## Open source
 
 - [Pull requests as JSON](https://couder-04.github.io/oss.json): Merged and open pull requests to other people's public projects, with links and dates

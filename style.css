@@ -135,6 +135,10 @@ dialog::backdrop { background: rgba(12, 21, 38, .72); }
 .feature dl { display: flex; gap: 32px; margin: 22px 0 14px; }
 .feature dt { font: 400 38px/1.1 var(--pixel); color: var(--accent); }
 .feature dd { font-size: 15px; line-height: 1.4; color: var(--muted); }
+.post { margin-bottom: 0; }
+.post .shot img { aspect-ratio: auto; }
+.post h3 { font-size: clamp(40px, 5vw, 52px); }
+.post .note { margin-top: 12px; font-size: 15px; }
 .grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 56px 48px; }
 .card { position: relative; }
 .card .shot { margin-bottom: 20px; }
@@ -195,6 +199,10 @@ dialog::backdrop { background: rgba(12, 21, 38, .72); }
   .cols { gap: 56px; }
   .pr { grid-template-columns: 48px 1fr; }
   .prs { grid-column: 1 / -1; margin-top: 8px; }
+}
+@media (min-width: 721px) and (max-width: 860px) {
+  .nav nav { gap: 0; margin-right: 0; }
+  .nav nav a { padding-inline: 7px; font-size: 21px; white-space: nowrap; }
 }
 @media (max-width: 720px) {
   .menu-btn { display: inline-flex; }
