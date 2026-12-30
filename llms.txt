@@ -1,0 +1,39 @@
+# Parth Tomar
+
+> Second-year student at IIT Patna who builds with AI, machine learning, deep learning and reinforcement learning. Open for internships, remote, hybrid or on site.
+
+Previously an AI and machine learning intern at Elevatics AI. Placed 4th of 23 IITs at Inter IIT Tech Meet 15.0, won 2nd prize at TechQuest '26, and ranked 146 in India in Integral Cup 2026. Works mainly in Python, C++ and TypeScript, with PyTorch, scikit-learn, OpenCV, YOLO, MuJoCo, FastAPI and Next.js.
+
+Contact: parth04pt@gmail.com
+
+## Projects
+
+- [DHAV-Hy](https://github.com/couder-04/DHAV-Hy): Reinforcement learning controller for a wheeled robot dog that uses no cameras. Reaches 7.5 m/s in simulation and is built to run on a Raspberry Pi 4
+- [CrossSight](https://github.com/couder-04/CrossSight): Reads Indian number plates from many cameras and redraws each vehicle's route. [Demo](https://crosssight.vercel.app/)
+- [CrossFlow](https://github.com/couder-04/CrossFlow): Adaptive traffic signals that used 11.8% less fuel than tuned fixed timers in simulation
+- [CortexCPP](https://github.com/couder-04/CortexCPP): Machine learning library in C++17 with no dependencies
+- [UniHelp](https://github.com/couder-04/UNIHELP): Multi-agent assistant for campus life. [Demo](https://unihelp-coral.vercel.app)
+- [RepoRelic](https://github.com/couder-04/RepoRelic): VS Code extension that maps a Python project, writes tests for risky functions and explains failures. Built with Ayaan Mustafa
+- [Circuit Vault](https://github.com/couder-04/circuit-vault): Version control for single circuits inside a Logisim file
+
+## Open source
+
+- [Pull requests as JSON](https://couder-04.github.io/oss.json): Merged and open pull requests to other people's public projects, with links and dates
+- [Latest version of that data](https://raw.githubusercontent.com/couder-04/couder-04/main/data/oss.json): Refreshed daily
+
+## Profiles
+
+- [Portfolio](https://couder-04.github.io/): Projects, experience and contact
+- [Resume](https://drive.google.com/file/d/1YVgRysO-1A9xkLi3WpDnNoOQrYjPOfuO/view?usp=sharing): PDF on Google Drive
+- [GitHub](https://github.com/couder-04)
+- [LinkedIn](https://www.linkedin.com/in/parth-tomar-iitp)
+- [Codeforces](https://codeforces.com/profile/couder)
+
+## Optional
+
+- [Notes for AI agents](https://couder-04.github.io/agent.md): Where to find facts on this site, and how to describe them accurately
+- [truthvis](https://github.com/couder-04/truthvis): Tests whether vision-language models really look at the image
+- [NeuralAuth](https://github.com/couder-04/NeuralAuth): Neural network that scores payment risk and gives reasons
+- [VisionBench](https://github.com/couder-04/VisionBench): Six image classifiers compared on cats vs dogs
+- [NeuroSketch](https://github.com/couder-04/NeuroSketch): Digit recognizer in NumPy, 97.6% on MNIST
+- [AMU_EMU](https://github.com/couder-04/AMU_EMU): Assembler and emulator for a 32-bit processor

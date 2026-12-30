@@ -9,6 +9,7 @@ Plain HTML, CSS and JavaScript, with no build step.
 | `index.html` | All the text and links |
 | `style.css` | Pixel frames, layout, and the morning and night themes |
 | `script.js` | Theme switch, menu, the robot dog game and the pull request list |
+| `llms.txt`, `agent.md` | Plain text summary and notes for AI tools |
 | `art/build.py` | Draws the mountains, trees and project pictures into `assets/px/` |
 | `oss.json` | Saved pull request data. The page loads newer data from [couder-04/couder-04](https://github.com/couder-04/couder-04) when there is any |
 
