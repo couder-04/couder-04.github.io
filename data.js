@@ -17,7 +17,7 @@ window.SITE = {
       "blind 50 Hz quadruped policies",
       "zero-dependency C++17 ML runtimes",
       "multi-agent A2A platforms",
-      "adaptive PPO traffic systems",
+      "fuel-aware traffic signals",
       "static-analysis developer tools"
     ],
     summary:
@@ -49,7 +49,7 @@ window.SITE = {
     "COMPUTER VISION",
     "ROBOCON '26 CV",
     "STATIC ANALYSIS",
-    "PPO TRAFFIC CTRL",
+    "ADAPTIVE SIGNALS",
     "CUSTOM 32-BIT ISA"
   ],
 
@@ -59,7 +59,7 @@ window.SITE = {
       title: "DHAV-Hy",
       eyebrow: "Robotics & Sim-to-Real RL",
       award: "4th / 23 IITs · Inter IIT 15.0",
-      kpi: "8.2 m/s peak · 7.1 ms Pi 4",
+      kpi: "7.5 m/s peak · 7.1 ms Pi 4",
       repo: "couder-04/DHAV-Hy",
       cat: "robotics",
       tags: ["PPO", "MuJoCo", "Isaac Sim", "TorchScript", "50 Hz"],
@@ -85,7 +85,7 @@ window.SITE = {
         benchmarks: [
           { k: "Inter IIT 15.0", v: "4th / 23 IITs" },
           { k: "100m Dash (18 runs)", v: "16.2–21.2 s · 0 falls" },
-          { k: "Peak Gallop", v: "8.2 m/s (30 km/h)" },
+          { k: "Peak Gallop", v: "7.5 m/s (27 km/h)" },
           { k: "7–12 kg Payload", v: "0 falls / 40 runs" },
           { k: "Pi 4 HIL Compute", v: "7.1 ms median" },
           { k: "Isaac Sim Transfer", v: "18.6–20.2 s · 0 falls" }
@@ -174,13 +174,13 @@ window.SITE = {
     {
       title: "CrossFlow & CrossSight",
       eyebrow: "Vision + Traffic RL",
-      award: "-11.8% Fuel Burn",
-      kpi: "92.7% PlateOCR · PostGIS",
+      award: "−11.8% fuel vs fixed-time",
+      kpi: "92.9% PlateOCR · PostGIS",
       repo: "couder-04/CrossFlow",
       extra: "couder-04/CrossSight",
       cat: "vision",
-      tags: ["YOLO", "CCT OCR", "PPO + SUMO", "PostGIS"],
-      summary: "Compact Convolutional Transformer Indian ANPR + PostGIS trajectory wall coupled with fuel-weighted PPO traffic signal control.",
+      tags: ["YOLO", "CCT OCR", "SUMO", "PostGIS"],
+      summary: "Compact Convolutional Transformer Indian ANPR + PostGIS trajectory wall coupled with fuel-weighted adaptive signal control.",
       media: "assets/xtraflow.gif",
       links: [
         { label: "Live App ↗", url: "https://crosssight.vercel.app/" },
@@ -188,19 +188,19 @@ window.SITE = {
         { label: "CrossSight ↗", url: "https://github.com/couder-04/CrossSight" }
       ],
       specs: {
-        subtitle: "City-scale Indian plate OCR + SUMO PPO adaptive intersection control",
-        summary: "Pairs multi-camera vehicle/plate recognition (CrossSight) with idle-fuel-weighted reinforcement learning signal control (XtraFlow) in SUMO.",
-        code: "# PlateOCR (Compact Conv Transformer): 72.7% exact | 92.7% char (1,684 Indian crops)\n# SUMO + PPO Signal Policy: -11.8% fuel burned vs. tuned fixed-time baseline",
-        diagram: `CCTV Feeds --> YOLO Vehicle Det --> PlateOCR (Compact Conv Transformer: 92.7% char)
+        subtitle: "City-scale Indian plate OCR + adaptive intersection control in SUMO",
+        summary: "Pairs multi-camera vehicle/plate recognition (CrossSight) with fuel-weighted pressure signal control (XtraFlow) in SUMO.",
+        code: "# PlateOCR (Compact Conv Transformer): 73.0% exact | 92.9% char (1,684 Indian crops)\n# Fuel-weighted pressure control: 11.8% less fuel than tuned fixed-time (5 paired SUMO seeds)",
+        diagram: `CCTV Feeds --> YOLO Vehicle Det --> PlateOCR (Compact Conv Transformer: 92.9% char)
                      |                                           |
                      v                                           v
-     SUMO + PPO / Fuel-Weighted Signal RL          PostGIS Graph + ClickHouse GIS Wall`,
+     SUMO + Fuel-Weighted Pressure Ctrl           PostGIS Graph + ClickHouse GIS Wall`,
         benchmarks: [
-          { k: "Fuel Reduction", v: "-11.8% vs fixed-time" },
-          { k: "Char Accuracy", v: "92.7% (1,684 crops)" },
-          { k: "Exact Plate Match", v: "72.7% Indian RTO" },
+          { k: "Fuel Reduction", v: "−11.8% vs tuned fixed-time" },
+          { k: "Char Accuracy", v: "92.9% (1,684 crops)" },
+          { k: "Exact Plate Match", v: "73.0% Indian RTO" },
           { k: "OCR Backbone", v: "Compact Conv Transf." },
-          { k: "Simulator", v: "SUMO TraCI + PPO" },
+          { k: "Simulator", v: "SUMO + TraCI" },
           { k: "Spatial Engine", v: "PostGIS + ClickHouse" }
         ],
         bullets: [
@@ -221,20 +221,20 @@ window.SITE = {
       media: "assets/plate-reporelic.svg?v=12",
       links: [
         { label: "Open VSX ↗", url: "https://open-vsx.org/extension/YAP/reporelic" },
-        { label: "Marketplace ↗", url: "https://marketplace.visualstudio.com/items?itemName=YAP.reporelic" },
+        { label: "Marketplace ↗", url: "https://marketplace.visualstudio.com/items?itemName=YAPrepo.reporelic" },
         { label: "GitHub ↗", url: "https://github.com/couder-04/RepoRelic" }
       ],
       specs: {
         subtitle: "Static AST knowledge graphs & autonomous test synthesis inside VS Code",
-        summary: "Co-built with Ayaan Mustafa (YAP.reporelic): bridges deterministic Python AST call-graph extraction with LLM test generation and traceback root-cause analysis.",
-        code: "code --install-extension YAP.reporelic",
+        summary: "Co-built with Ayaan Mustafa (YAPrepo.reporelic): bridges deterministic Python AST call-graph extraction with LLM test generation and traceback root-cause analysis.",
+        code: "code --install-extension YAPrepo.reporelic",
         diagram: `VS Code Webview (TypeScript) <--> Python Static AST & Call-Graph Engine
                                               |
            +----------------------------------+----------------------------------+
            v                                  v                                  v
   Dependency & Knowledge Graph     Autonomous Pytest Runner           Failure RCA & Risk Report`,
         benchmarks: [
-          { k: "Extension ID", v: "YAP.reporelic" },
+          { k: "Extension ID", v: "YAPrepo.reporelic" },
           { k: "Registries", v: "VS Code + Open VSX" },
           { k: "Engine", v: "TS + Python AST" },
           { k: "Capabilities", v: "Graphs · Tests · RCA" }
@@ -284,7 +284,7 @@ Single-Circuit Restore         Subcircuit Merge + Git         Claude -> .circ Sy
   metrics: [
     { num: "4th", sup: "/ 23 IITs", desc: "Inter IIT Tech Meet 15.0 — blind 50 Hz quadruped locomotion" },
     { num: "2nd", sup: "Prize", desc: "TechQuest '26 — 7-service A2A mesh ($4/day @ 3,000 users)" },
-    { num: "-11.8%", sup: "fuel", desc: "SUMO + PPO adaptive signal control + 92.7% Indian PlateOCR" },
+    { num: "-11.8%", sup: "fuel", desc: "Fuel-weighted adaptive signals vs tuned fixed timing in SUMO" },
     { num: "AIR 146", sup: "/ 7.5K+", desc: "Integral Cup 2026 nationwide quantitative & algorithmic rank" }
   ],
 
@@ -339,18 +339,18 @@ Single-Circuit Restore         Subcircuit Merge + Git         Claude -> .circ Sy
     dataset: "25,000 Cat & Dog Images · Unified PyTorch Harness · Repo: couder-04/VisionBench",
     metrics: [
       { id: "acc", label: "Accuracy", unit: "%", max: 100, higherBetter: true },
-      { id: "f1", label: "Macro F1", unit: "", max: 1.0, higherBetter: true },
-      { id: "lat", label: "Latency", unit: "ms", max: 14, higherBetter: false },
+      { id: "f1", label: "F1", unit: "", max: 1.0, higherBetter: true },
       { id: "params", label: "Params", unit: "M", max: 90, higherBetter: false },
-      { id: "flops", label: "Compute", unit: "GFLOPs", max: 18, higherBetter: false }
+      { id: "time", label: "Training time", unit: "min", max: 120, higherBetter: false }
     ],
+    // Same numbers as the results table in the VisionBench README.
     models: [
-      { name: "ViT-Base/Patch16", family: "Vision Transformer", acc: 98.7, f1: 0.987, lat: 12.4, params: 85.8, flops: 17.56 },
-      { name: "EfficientNet-B0", family: "Compound CNN (Pareto)", acc: 97.9, f1: 0.979, lat: 3.1, params: 5.29, flops: 0.39 },
-      { name: "ResNet-34", family: "Residual ConvNet", acc: 96.8, f1: 0.968, lat: 4.4, params: 21.8, flops: 3.67 },
-      { name: "Custom 1M CNN", family: "From-Scratch ConvNet", acc: 91.4, f1: 0.913, lat: 1.2, params: 1.02, flops: 0.18 },
-      { name: "SVM (PyTorch)", family: "Max-Margin Hinge", acc: 68.2, f1: 0.679, lat: 0.4, params: 0.15, flops: 0.02 },
-      { name: "Logistic Reg", family: "Linear Floor", acc: 64.5, f1: 0.641, lat: 0.3, params: 0.15, flops: 0.01 }
+      { name: "ViT-Base/16", family: "Vision Transformer, fine-tuned", acc: 99, f1: 0.99, params: 86, time: 120 },
+      { name: "ResNet-34", family: "Residual ConvNet, fine-tuned", acc: 98, f1: 0.98, params: 21.8, time: 30 },
+      { name: "EfficientNet-B0", family: "Compound CNN, fine-tuned", acc: 96, f1: 0.96, params: 5.3, time: 31 },
+      { name: "Custom CNN", family: "From-scratch ConvNet", acc: 72, f1: 0.71, params: 0.093, time: 20 },
+      { name: "SVM", family: "Max-margin hinge", acc: 61, f1: 0.61, params: 0.012, time: 10 },
+      { name: "Logistic regression", family: "Linear floor", acc: 61, f1: 0.61, params: 0.012, time: 5 }
     ]
   },
 
@@ -361,23 +361,21 @@ Single-Circuit Restore         Subcircuit Merge + Git         Claude -> .circ Sy
     { title: "NeuralAuth", repo: "couder-04/NeuralAuth", cat: "ml", tags: ["PyTorch", "Multi-Task XAI"], blurb: "4-head transaction risk & behavioral biometrics network with per-event XAI attribution." },
     { title: "VisionBench", repo: "couder-04/VisionBench", cat: "vision", tags: ["PyTorch", "25K Imgs"], blurb: "6-paradigm head-to-head benchmark from linear pixel baselines to ViT-Base/16." },
     { title: "NeuroSketch", repo: "couder-04/NeuroSketch", cat: "ml", tags: ["Pure NumPy", "97.6% MNIST"], blurb: "Hand-derived NumPy backpropagation pipeline with an interactive digit canvas." },
-    { title: "ModelShrinker", repo: "couder-04/Hello-FOSS-26_ModelShrinker", cat: "ml", tags: ["Pruning", "Quantization"], blurb: "Structured pruning and quantization toolkit targeting strict edge FLOPs budgets." },
-    { title: "nemo", repo: "couder-04/nemo", cat: "agents", tags: ["Episodic Memory", "LLMs"], blurb: "Long-horizon episodic memory retrieval layer for autonomous LLM agents." },
-    { title: "Mono3DBench", repo: "couder-04/Mono3DBench", cat: "vision", tags: ["3D Cuboids", "Eval"], blurb: "Monocular 3D vehicle detection vs. geometric cuboid estimation harness." },
-    { title: "mario-game", repo: "couder-04/mario-game", cat: "ml", tags: ["Neuroevolution", "JS"], blurb: "Agents learn Super Mario levels across generations via natural selection." }
+    { title: "DriveAuth Edge", repo: "couder-04/Drive_auth_edge", cat: "systems", tags: ["Biometrics", "Offline"], blurb: "Offline biometric approval for in-car payments, with trust and risk scored separately." },
+    { title: "AI/ML Playground", repo: "couder-04/ai-ml-playground", cat: "ml", tags: ["Streamlit", "Teaching"], blurb: "Interactive demos for teaching, from logistic regression to depth maps and embeddings." }
   ],
 
   stack: {
     "Robotics & Systems": [
       { name: "C++17", used: "Zero-dependency tensor runtime & grad-checked backprop in <b>CortexCPP v1</b> and 32-bit assembler/emulator in <b>AMU_EMU</b>.", projects: ["CortexCPP", "AMU_EMU"] },
-      { name: "PPO & Sim-to-Real RL", used: "4-expert blind 50 Hz quadruped gallop in <b>DHAV-Hy</b> and fuel-weighted signal policies in <b>CrossFlow &amp; CrossSight</b>.", projects: ["DHAV-Hy", "CrossFlow & CrossSight"] },
+      { name: "PPO & Sim-to-Real RL", used: "4-expert blind 50 Hz quadruped gallop in <b>DHAV-Hy</b> in one TorchScript policy.", projects: ["DHAV-Hy"] },
       { name: "MuJoCo & Isaac Sim", used: "Multi-stage domain-randomized training and cross-simulator transfer (0 falls) in <b>DHAV-Hy</b>.", projects: ["DHAV-Hy"] },
       { name: "SUMO & Pi 4 HIL", used: "7.1 ms Raspberry Pi 4 hardware-in-the-loop benchmarking and microscopic urban traffic control.", projects: ["DHAV-Hy", "CrossFlow & CrossSight"] }
     ],
     "ML, Vision & Agents": [
       { name: "PyTorch & TorchScript", used: "50 Hz policy compilation in <b>DHAV-Hy</b>, 25K-image trials in <b>VisionBench</b>, and multi-task XAI in <b>NeuralAuth</b>.", projects: ["DHAV-Hy", "VisionBench", "NeuralAuth"] },
-      { name: "YOLO, CCT & ViT", used: "92.7%-char Indian PlateOCR in <b>CrossFlow &amp; CrossSight</b>, Robocon '26 onboard CV, and <b>VisionBench</b>.", projects: ["CrossFlow & CrossSight", "VisionBench"] },
-      { name: "A2A & LLM Agents", used: "7-service role-scoped campus mesh with 60–80% cache savings in <b>UNIHELP</b> and episodic memory in <b>nemo</b>.", projects: ["UNIHELP", "nemo"] },
+      { name: "YOLO, CCT & ViT", used: "92.9%-char Indian PlateOCR in <b>CrossFlow &amp; CrossSight</b>, Robocon '26 onboard CV, and <b>VisionBench</b>.", projects: ["CrossFlow & CrossSight", "VisionBench"] },
+      { name: "A2A & LLM Agents", used: "7-service role-scoped campus mesh with 60% fewer tokens and 80% lower latency in <b>UNIHELP</b>.", projects: ["UNIHELP"] },
       { name: "VLM Evaluation", used: "Dual-verified programmatic scene graphs and blind prior controls in <b>truthvis</b>.", projects: ["truthvis"] }
     ],
     "Languages & Tooling": [

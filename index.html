@@ -1,321 +1,205 @@
 <!doctype html>
-<html lang="en" data-theme="noir" data-mode="human">
+<html lang="en" data-theme="day">
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
-  <meta http-equiv="Pragma" content="no-cache" />
-  <meta http-equiv="Expires" content="0" />
-  <title>Parth Tomar · couder-04</title>
-  <meta name="description" content="Parth Tomar — B.Tech CSE '29 @ IIT Patna. Prev AI Intern @ Elevatics AI. Sim-to-real 50 Hz quadruped RL (4th/23 IITs), zero-dependency C++17 ML runtimes, multi-agent A2A systems (2nd Prize TechQuest '26), and developer tools." />
-  <meta property="og:title" content="Parth Tomar · couder-04" />
-  <meta property="og:description" content="CSE '29 @ IIT Patna · Sim-to-real RL, C++17 ML runtimes, multi-agent A2A platforms, computer vision & developer tools." />
-  <meta name="theme-color" content="#0f1117" id="meta-theme-color" />
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect x='6' y='6' width='52' height='52' rx='12' fill='%23040507'/><rect x='2' y='2' width='52' height='52' rx='12' fill='%23171b24' stroke='%23384152' stroke-width='3.5'/><rect x='2' y='2' width='52' height='13' rx='10' fill='%23ff5a36' stroke='%23384152' stroke-width='3.5'/><text x='28' y='39' text-anchor='middle' dominant-baseline='middle' font-family='monospace' font-size='22' font-weight='800' fill='%23f3f4f6'>PT</text></svg>" />
+  <title>Parth Tomar | AI and machine learning student, IIT Patna</title>
+  <meta name="description" content="Second-year student at IIT Patna building with AI, machine learning, deep learning and reinforcement learning. Open for internships." />
+  <meta property="og:title" content="Parth Tomar" />
+  <meta property="og:description" content="Second-year student at IIT Patna. AI, ML, deep learning and RL. Open for internships." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://couder-04.github.io/" />
+  <meta property="og:image" content="https://couder-04.github.io/assets/og.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="theme-color" content="#79B8E0" id="meta-theme" />
+  <link rel="canonical" href="https://couder-04.github.io/" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' shape-rendering='crispEdges'><path fill='%2379B8E0' d='M0 0h16v16H0z'/><path fill='%235F86AC' d='M7 4h2v1h1v1h1v1h1v1h1v1h1v1h1v1h1v5H0v-5h1v-1h1V9h1V8h1V7h1V6h1V5h1z'/><path fill='%23fff' d='M7 4h2v1h1v1h1v1H9v1H8V7H7v1H6V7H5V6h1V5h1z'/><path fill='%2323514F' d='M0 13h16v3H0z'/></svg>" />
   <script>
-    (() => {
-      const valid = ['noir', 'paper', 'cobalt', 'forest', 'crimson'];
-      const saved = localStorage.getItem('pt_cel_theme_v2');
-      if (saved && valid.includes(saved)) document.documentElement.dataset.theme = saved;
-    })();
+    try { if (localStorage.getItem('pt_theme') === 'night') document.documentElement.dataset.theme = 'night'; } catch (e) {}
   </script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:ital,wght@0,400;0,500;0,700;1,400&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="style.css?v=14" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jersey+10&family=Space+Grotesk:wght@400;500;700&display=swap" />
+  <link rel="stylesheet" href="style.css?v=20" />
 </head>
 <body>
-  <div class="progress" aria-hidden="true"></div>
+  <a class="skip" href="#projects">Skip to projects</a>
 
-  <!-- ============ FLOATING CEL-INK NAV ============ -->
   <header class="nav" id="nav">
-    <a href="#top" class="logo"><span id="logo-init">PT</span><sup class="mono" id="logo-yr">'29</sup></a>
-    <nav class="links">
-      <a href="#work">Work</a>
+    <a class="logo" href="#top" aria-label="Parth Tomar, back to top">PT</a>
+    <nav id="menu" aria-label="Main">
+      <a href="#projects">Projects</a>
+      <a href="#opensource">Open source</a>
       <a href="#experience">Experience</a>
-      <a href="#lab">Lab</a>
-      <a href="#stack">Stack</a>
       <a href="#contact">Contact</a>
-      <a href="#" data-link="resume" target="_blank" rel="noopener" class="ext">Resume ↗</a>
     </nav>
-    <div class="actions mono">
-      <button class="chip" id="kbtn" aria-label="Command palette" title="Command palette (⌘K or /)"><kbd>⌘K</kbd></button>
-      <div class="theme-studio" id="theme-studio" role="group" aria-label="Color theme">
-        <button class="swatch on" data-set-theme="noir" title="Cel Noir (default)" aria-label="Cel Noir theme"><i style="--sw:linear-gradient(135deg, #10131a 48%, #ff5a36 52%)"></i></button>
-        <button class="swatch" data-set-theme="paper" title="Editorial Studio Paper (Light)" aria-label="Studio Paper theme"><i style="--sw:linear-gradient(135deg, #f4f1ea 48%, #e84a27 52%)"></i></button>
-        <button class="swatch" data-set-theme="cobalt" title="Drafting Cobalt (Dark)" aria-label="Drafting Cobalt theme"><i style="--sw:linear-gradient(135deg, #0d1829 48%, #38bdf8 52%)"></i></button>
-        <button class="swatch" data-set-theme="forest" title="Sage Ink (Light)" aria-label="Sage Ink theme"><i style="--sw:linear-gradient(135deg, #eef3ef 48%, #0f766e 52%)"></i></button>
-        <button class="swatch" data-set-theme="crimson" title="Graphic Crimson (Dark)" aria-label="Graphic Crimson theme"><i style="--sw:linear-gradient(135deg, #140c10 48%, #ef4444 52%)"></i></button>
-        <button class="theme-cycle" id="theme" aria-label="Cycle theme (T)" title="Cycle 5 themes (T)">◐</button>
-      </div>
-      <button class="chip" id="agent" aria-label="Toggle agent mode" title="Markdown view (A)">[md]</button>
-      <a href="#contact" class="nav-cta">Get in touch</a>
-    </div>
+    <button class="btn small" id="theme" type="button" aria-pressed="false">Night</button>
+    <button class="btn small menu-btn" id="menu-btn" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
   </header>
 
-  <!-- ============ AGENT MARKDOWN MODE ============ -->
-  <section id="agent-view" class="agent-view" hidden>
-    <div class="agent-bar mono">
-      <span>// plain-markdown view for LLMs and agents · zero chrome</span>
-      <button class="chip" id="copy-md">copy markdown</button>
-    </div>
-    <pre id="agent-md" class="mono"></pre>
-  </section>
-
   <main id="top">
-    <!-- ============ SPACIOUS CEL-SHADED HERO ============ -->
-    <section class="hero-stage">
-      <div class="hero">
-        <div class="hero-grid">
-          <div class="intro">
-            <span class="kicker-pill mono" data-bind="kicker">B.Tech CSE '29 @ IIT Patna · Prev AI Intern @ Elevatics AI</span>
+    <section class="hero" id="hero">
+      <div class="sun" aria-hidden="true"></div>
+      <div class="cloud c1" aria-hidden="true"></div>
+      <div class="cloud c2" aria-hidden="true"></div>
+      <div class="layer mountains" data-depth="0.22" aria-hidden="true"></div>
+      <div class="layer trees" data-depth="0.08" aria-hidden="true"></div>
 
-            <h1 class="hero-title" aria-label="Parth Tomar">
-              <span class="first-word" data-name="first">PARTH</span>
-              <span class="last-word" data-name="last">TOMAR</span>
-            </h1>
-
-            <p class="build-line">
-              <span data-bind="tagline">ML, robotics &amp; C++ systems engineer.</span><br />
-              Building <span class="cycle-chip" id="build-cycle">blind 50 Hz quadruped policies</span>
-            </p>
-
-            <p class="hero-summary" data-bind="summary"></p>
-
-            <div class="honor-strip mono" id="hero-honors"></div>
-
-            <div class="hero-links" id="hero-links"></div>
-          </div>
-
-          <!-- CEL-SHADED TRI-ENGINE INTERACTIVE TELEMETRY CONSOLE -->
-          <div class="net-wrap">
-            <div class="net-head mono">
-              <span class="dots"><i></i><i></i><i></i></span>
-              <div class="hud-tabs" role="tablist" aria-label="Interactive simulation mode">
-                <button class="hud-tab on" data-hud="quad" role="tab" aria-selected="true" type="button">dhav_hy · 50Hz</button>
-                <button class="hud-tab" data-hud="mlp" role="tab" aria-selected="false" type="button">cortex · mlp</button>
-                <button class="hud-tab" data-hud="a2a" role="tab" aria-selected="false" type="button">unihelp · a2a</button>
-              </div>
-              <span class="net-phase" id="net-phase">HIGH</span>
-              <button class="net-btn" id="net-ds" title="Switch scenario / dataset / burst" type="button">sprint ↻</button>
-            </div>
-
-            <div class="net-stage">
-              <canvas id="quad-canvas" aria-label="Interactive DHAV-Hy 50 Hz wheeled quadruped locomotion simulator"></canvas>
-              <canvas id="net-canvas" aria-label="Live neural network training visualization" hidden></canvas>
-              <canvas id="a2a-canvas" aria-label="Interactive UNIHELP A2A multi-agent router simulator" hidden></canvas>
-            </div>
-
-            <div class="net-foot mono" id="hud-foot-quad">
-              <label class="speed-ctl" title="Commanded forward velocity (m/s)">
-                <span>vx</span>
-                <input id="q-speed" type="range" min="1.0" max="8.2" step="0.1" value="7.6" />
-                <b id="q-cmd">7.6 m/s</b>
-              </label>
-              <span>expert <b id="q-exp">HIGH</b></span>
-              <span>Pi4 <b id="q-ms">7.1 ms</b></span>
-              <span class="cbf-ok">CBF <b id="q-cbf">SAFE</b></span>
-            </div>
-
-            <div class="net-foot mono" id="hud-foot-mlp" hidden>
-              <span>epoch <b id="epoch">000</b></span>
-              <span>loss <b id="loss">0.6931</b></span>
-              <span>acc <b id="acc">50.0%</b></span>
-              <span>|∇| <b id="grad">0.00</b></span>
-              <span class="mlp-tip">click plot +pt</span>
-              <span class="spark" id="spark"></span>
-            </div>
-
-            <div class="net-foot mono" id="hud-foot-a2a" hidden>
-              <span>agents <b>7 SVC</b></span>
-              <span>cache <b id="a2a-hit">74%</b></span>
-              <span>lat <b id="a2a-lat">38 ms</b></span>
-              <span>cost <b id="a2a-cost">$4.0/d</b></span>
-              <span class="mlp-tip">click canvas for burst</span>
-            </div>
-          </div>
+      <div class="hero-text">
+        <h1>Parth Tomar</h1>
+        <p>I'm a second-year student at IIT Patna. I build with AI, machine learning, deep learning and reinforcement learning.</p>
+        <p class="open"><i aria-hidden="true"></i>Open for internships</p>
+        <div class="actions">
+          <a class="btn primary" href="mailto:parth04pt@gmail.com">Email me</a>
+          <a class="btn" href="https://drive.google.com/file/d/1YVgRysO-1A9xkLi3WpDnNoOQrYjPOfuO/view?usp=sharing" target="_blank" rel="noopener">Resume</a>
+          <a class="btn" href="https://github.com/couder-04" target="_blank" rel="noopener">GitHub</a>
         </div>
+      </div>
 
-        <div class="hero-bar mono">
-          <span class="hero-status"><i></i><span data-bind="statusText"></span></span>
-          <span class="hero-meta"><span data-count="repos">38</span> public repos · last push <b id="lastpush">recent</b></span>
-          <span class="hero-loc"><span data-bind="location"></span> · <b id="hero-clock">--:-- IST</b></span>
+      <div class="game">
+        <canvas id="run" tabindex="0" role="img" aria-label="Mini game. A wheeled robot dog runs through the forest and jumps over crates."></canvas>
+        <div class="game-bar">
+          <button class="btn small" id="run-btn" type="button">Run the robot dog</button>
+          <span id="run-score" role="status">Tap or press space to jump</span>
         </div>
       </div>
     </section>
 
-    <!-- ============ MARQUEE ============ -->
-    <div class="marquee" aria-hidden="true"><div class="track" id="marquee"></div></div>
+    <section class="wrap" id="projects">
+      <h2>Projects</h2>
 
-    <!-- ============ 01 / SELECTED WORK (CLEAN 2-COL ILLUSTRATED GRID) ============ -->
-    <section id="work" class="section">
-      <div class="sec-head">
-        <div class="sec-title-col">
-          <span class="sec-idx mono">01 // SELECTED WORK</span>
-          <h2 class="sec-display">Flagship Systems</h2>
+      <article class="feature">
+        <a class="shot" href="https://github.com/couder-04/DHAV-Hy" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="assets/dhav-hy.gif" width="540" height="304" alt="" /></a>
+        <div>
+          <span class="tag rl">Reinforcement learning</span>
+          <h3>DHAV-Hy</h3>
+          <p>A robot dog on wheels that gallops in simulation without cameras. Its policies, trained with reinforcement learning, cover rolling, climbing, galloping and sprinting. It picks the right one itself and is built to run on a Raspberry Pi.</p>
+          <dl>
+            <div><dt>4th of 23</dt><dd>IITs at Inter IIT Tech Meet 15.0</dd></div>
+            <div><dt>7.5 m/s</dt><dd>top speed in simulation</dd></div>
+          </dl>
+          <p class="links"><a href="https://github.com/couder-04/DHAV-Hy" target="_blank" rel="noopener">DHAV-Hy code</a><a href="https://github.com/couder-04/DHAV-Hy/blob/main/docs/reports/5709-technical-report.pdf" target="_blank" rel="noopener">Technical report</a></p>
         </div>
-        <div class="filters mono" id="work-filters"></div>
+      </article>
+
+      <div class="grid">
+        <article class="card">
+          <div class="shot"><img src="assets/crosssight.jpg" width="1024" height="589" loading="lazy" alt="CrossSight dashboard with cameras and alerts on a city map" /></div>
+          <span class="tag vision">Computer vision</span>
+          <h3>CrossSight</h3>
+          <p>Reads Indian number plates from many cameras and redraws each vehicle's route on a city map.</p>
+          <p class="links"><a href="https://crosssight.vercel.app/" target="_blank" rel="noopener">CrossSight demo</a><a href="https://github.com/couder-04/CrossSight" target="_blank" rel="noopener">Code</a></p>
+        </article>
+        <article class="card">
+          <div class="shot"><img src="assets/xtraflow.gif" width="720" height="405" loading="lazy" alt="Two simulated junctions side by side, one with fixed signals and one with adaptive signals" /></div>
+          <span class="tag vision">AI for traffic</span>
+          <h3>CrossFlow</h3>
+          <p>Traffic lights that react to who is waiting. In simulation they burn 11.8% less fuel than well-tuned fixed timers.</p>
+          <p class="links"><a href="https://github.com/couder-04/CrossFlow" target="_blank" rel="noopener">CrossFlow code</a></p>
+        </article>
+        <article class="card">
+          <div class="shot"><img src="assets/px/cortex.svg" width="640" height="360" loading="lazy" alt="Pixel art of a small neural network" /></div>
+          <span class="tag dl">Deep learning</span>
+          <h3>CortexCPP</h3>
+          <p>A machine learning library in plain C++. I wrote the tensors, optimizers and backpropagation myself to learn how they work.</p>
+          <p class="links"><a href="https://github.com/couder-04/CortexCPP" target="_blank" rel="noopener">CortexCPP code</a></p>
+        </article>
+        <article class="card">
+          <div class="shot"><img src="assets/px/unihelp.svg" width="640" height="360" loading="lazy" alt="Pixel art of a campus building with a chat about bus times" /></div>
+          <span class="tag ai">AI agents</span>
+          <h3>UniHelp</h3>
+          <p>One assistant for campus life: mess menus, buses, rooms, attendance and complaints. Won 2nd prize at TechQuest '26.</p>
+          <p class="links"><a href="https://unihelp-coral.vercel.app" target="_blank" rel="noopener">UniHelp demo</a><a href="https://github.com/couder-04/UNIHELP" target="_blank" rel="noopener">Code</a></p>
+        </article>
+        <article class="card">
+          <div class="shot"><img src="assets/px/reporelic.svg" width="640" height="360" loading="lazy" alt="Pixel art of a code window next to a graph" /></div>
+          <span class="tag ai">AI tools</span>
+          <h3>RepoRelic</h3>
+          <p>A VS Code extension that maps a Python project, writes tests for the risky parts and explains what failed.</p>
+          <p class="links"><a href="https://marketplace.visualstudio.com/items?itemName=YAPrepo.reporelic" target="_blank" rel="noopener">Install RepoRelic</a><a href="https://github.com/couder-04/RepoRelic" target="_blank" rel="noopener">Code</a></p>
+        </article>
+        <article class="card">
+          <div class="shot"><img src="assets/px/vault.svg" width="640" height="360" loading="lazy" alt="Pixel art of logic gates and a padlock" /></div>
+          <span class="tag sys">Tools</span>
+          <h3>Circuit Vault</h3>
+          <p>Saves and restores single circuits inside a Logisim file, so one bad edit doesn't ruin your lab work.</p>
+          <p class="links"><a href="https://github.com/couder-04/circuit-vault" target="_blank" rel="noopener">Circuit Vault code</a></p>
+        </article>
       </div>
 
-      <div class="work-grid-cards" id="work-list"></div>
+      <h3 class="sub">Smaller builds</h3>
+      <ul class="small-list">
+        <li><a href="https://github.com/couder-04/truthvis" target="_blank" rel="noopener">truthvis</a><span>Tests whether vision-language models really look at the image</span></li>
+        <li><a href="https://github.com/couder-04/NeuralAuth" target="_blank" rel="noopener">NeuralAuth</a><span>Neural network that scores how risky a payment is, and says why</span></li>
+        <li><a href="https://github.com/couder-04/VisionBench" target="_blank" rel="noopener">VisionBench</a><span>Cats vs dogs with six models, from logistic regression (61%) to ViT (99%)</span></li>
+        <li><a href="https://github.com/couder-04/NeuroSketch" target="_blank" rel="noopener">NeuroSketch</a><span>Digit recognizer in NumPy only, 97.6% on MNIST</span></li>
+        <li><a href="https://github.com/couder-04/AMU_EMU" target="_blank" rel="noopener">AMU_EMU</a><span>Assembler and emulator for a 32-bit processor</span></li>
+      </ul>
     </section>
 
-    <!-- ============ 02 / IMPACT & EXPERIENCE ============ -->
-    <section id="experience" class="section">
-      <div class="sec-head">
-        <div class="sec-title-col">
-          <span class="sec-idx mono">02 // IMPACT &amp; ROLES</span>
-          <h2 class="sec-display">Track Record &amp; Experience</h2>
-        </div>
-        <p class="sec-lead">Competition benchmarks, industry ML internship, Robocon '26 perception, and technical leadership at <b>IIT Patna</b>.</p>
+    <section class="band" id="opensource">
+      <div class="wrap">
+        <h2>Open source</h2>
+        <p class="lead">Every flag on the line is a pull request that got merged.</p>
+        <img class="scene" id="desk" src="assets/desk.svg" width="1200" height="736" loading="lazy" alt="Pixel art of a MacBook on a desk in the mountains. Its screen lists the projects that merged my pull requests." />
+        <div class="tabs" id="oss-tabs" role="group" aria-label="Pull request status"></div>
+        <div id="oss-list"><p><a href="https://github.com/search?q=author%3Acouder-04+type%3Apr&type=pullrequests">See my pull requests on GitHub</a></p></div>
+        <p class="note">Another 40 are merged in private team repositories.</p>
       </div>
-
-      <div class="metrics-grid" id="metrics-grid"></div>
-
-      <div class="exp-grid" id="exp-timeline"></div>
     </section>
 
-    <!-- ============ 03 / LAB & VISIONBENCH ============ -->
-    <section id="lab" class="section">
-      <div class="sec-head">
-        <div class="sec-title-col">
-          <span class="sec-idx mono">03 // BENCHMARKS &amp; LAB</span>
-          <h2 class="sec-display">VisionBench &amp; Experiments</h2>
+    <section class="wrap" id="experience">
+      <h2>Experience</h2>
+      <div class="cols">
+        <ol class="trail">
+          <li><span>2026</span><h3>AI and machine learning intern</h3><p>Elevatics AI</p></li>
+          <li><span>Since Sep 2026</span><h3>Overall organiser</h3><p>Google Developer Groups on Campus, IIT Patna</p></li>
+          <li><span>Since Jun 2026</span><h3>Machine learning sub-coordinator</h3><p>NJACK, the computer science club of IIT Patna</p></li>
+          <li><span>Since Jun 2026</span><h3>Research sub-coordinator</h3><p>Quantum Tech Club, IIT Patna</p></li>
+          <li><span>Since May 2026</span><h3>Computer vision member</h3><p>Team Phoenix, for Robocon '26</p></li>
+        </ol>
+        <div class="side">
+          <h3 class="sub">Awards</h3>
+          <ul class="awards">
+            <li><b>4th of 23 IITs</b>Inter IIT Tech Meet 15.0</li>
+            <li><b>2nd prize</b>TechQuest '26</li>
+            <li><b>All India Rank 146</b>Integral Cup 2026, over 7,500 entrants</li>
+          </ul>
+          <h3 class="sub">What I work with</h3>
+          <ul class="kit">
+            <li><b>Languages</b>Python, C++, TypeScript</li>
+            <li><b>Learning</b>PyTorch, scikit-learn, OpenCV, YOLO</li>
+            <li><b>Robots</b>MuJoCo, Isaac Sim, Raspberry Pi</li>
+            <li><b>Apps</b>FastAPI, Next.js, PostgreSQL, Docker</li>
+          </ul>
         </div>
-        <p class="sec-lead">25,000-image 6-architecture comparator alongside bare-metal assemblers, VLM audit harnesses, and pure-NumPy nets.</p>
       </div>
-
-      <div class="bench-arena" id="bench-arena">
-        <div class="bench-top">
-          <div>
-            <span class="mono bench-kicker">VISIONBENCH // 6 PARADIGMS ON 25,000 IMAGES</span>
-            <p class="muted mono" id="bench-dataset-lbl"></p>
-          </div>
-          <div class="bench-tabs mono" id="bench-tabs" role="tablist" aria-label="Benchmark metric"></div>
-        </div>
-        <div class="bench-rows" id="bench-rows"></div>
-      </div>
-
-      <div class="lab-bar">
-        <div class="filters mono" id="filters"></div>
-        <input id="lab-search" class="mono" type="search" placeholder="Filter experiments (e.g. C++, VLM, NumPy)…" aria-label="Filter lab projects" autocomplete="off" />
-      </div>
-      <div class="lab-grid" id="lab-grid"></div>
-      <p class="lab-empty mono" id="lab-empty" hidden>No matching projects. <button type="button" id="lab-reset">Reset</button></p>
     </section>
 
-    <!-- ============ 04 / STACK ============ -->
-    <section id="stack" class="section">
-      <div class="sec-head">
-        <div class="sec-title-col">
-          <span class="sec-idx mono">04 // TECHNICAL STACK</span>
-          <h2 class="sec-display">Tools &amp; Runtimes</h2>
+    <section class="contact" id="contact">
+      <div class="wrap">
+        <h2>Looking for an intern?</h2>
+        <p class="lead">I'd like to work on AI, machine learning, deep learning or RL. Remote, hybrid or on site all work.</p>
+        <div class="actions">
+          <a class="btn primary" href="mailto:parth04pt@gmail.com">parth04pt@gmail.com</a>
+          <button class="btn" id="copy" type="button">Copy email</button>
         </div>
-        <div class="stack-inspector" id="stack-inspector">
-          <p class="stack-hint" id="stack-hint">Hover or click any item below to see how it is used in production builds.</p>
-          <div class="stack-projects mono" id="stack-projects" hidden></div>
-        </div>
-      </div>
-      <div class="stack stack-rows" id="stack-list"></div>
-    </section>
-
-    <!-- ============ 05 / CONTACT ============ -->
-    <section id="contact" class="section contact">
-      <div class="contact-card">
-        <div class="contact-left">
-          <span class="sec-idx mono">05 // CONTACT</span>
-          <h2 class="contact-heading">Building a policy, runtime, or AI product?</h2>
-          <p class="muted contact-sub">Open to AI/ML, robotics, and systems engineering internships or research collaborations · On-site, Hybrid, or Remote (Delhi &amp; IIT Patna).</p>
-          <div class="contact-actions">
-            <a class="email mono" id="email-link" href="#"></a>
-            <button class="copy-btn mono" id="copy-orb" type="button">Copy email</button>
-          </div>
-          <div class="contact-links mono" id="contact-links"></div>
-        </div>
+        <p class="links">
+          <a href="https://drive.google.com/file/d/1YVgRysO-1A9xkLi3WpDnNoOQrYjPOfuO/view?usp=sharing" target="_blank" rel="noopener">Resume</a>
+          <a href="https://github.com/couder-04" target="_blank" rel="noopener">GitHub</a>
+          <a href="https://www.linkedin.com/in/parth-tomar-iitp" target="_blank" rel="noopener">LinkedIn</a>
+          <a href="https://codeforces.com/profile/couder" target="_blank" rel="noopener">Codeforces</a>
+        </p>
+        <img class="scene" id="ridge" src="assets/ridgeline.svg" width="1200" height="352" loading="lazy" alt="My GitHub contributions over the last year, drawn as a mountain range" />
       </div>
     </section>
   </main>
 
-  <footer class="foot mono">
-    <span>© <span id="year"></span> <b>Parth Tomar</b> · CSE '29 @ IIT Patna · <a href="https://github.com/couder-04/couder-04.github.io" target="_blank" rel="noopener">source ↗</a></span>
-    <span class="foot-right">
-      <span>Delhi <b id="foot-clock">--:--</b> IST</span>
-      <button class="foot-keys" id="keys-btn" type="button"><kbd>?</kbd> shortcuts</button>
-      <a href="#top">Top ↑</a>
-    </span>
+  <footer class="wrap foot">
+    <span>Parth Tomar, New Delhi and IIT Patna</span>
+    <a href="https://github.com/couder-04/couder-04.github.io" target="_blank" rel="noopener">Source</a>
   </footer>
 
-  <!-- ============ TOAST ============ -->
-  <div class="toast mono" id="toast" role="status" aria-live="polite"></div>
-
-  <!-- ============ PROJECT ARCHITECTURE & SPECS MODAL ============ -->
-  <div class="palette" id="spec-modal" hidden>
-    <div class="spec-card" role="dialog" aria-modal="true" aria-labelledby="spec-title">
-      <div class="spec-head">
-        <div>
-          <span class="mono spec-eyebrow" id="spec-eyebrow"></span>
-          <h2 id="spec-title"></h2>
-          <p class="spec-sub" id="spec-sub"></p>
-        </div>
-        <button class="spec-close mono" id="spec-close" type="button" aria-label="Close specs">✕</button>
-      </div>
-      <div class="spec-body">
-        <p class="spec-summary" id="spec-summary"></p>
-        <div class="spec-bench" id="spec-bench"></div>
-        <div class="spec-code-wrap" id="spec-code-wrap" hidden>
-          <span class="mono spec-sec-lbl">QUICKSTART / ENTRYPOINT</span>
-          <pre class="spec-diag mono" id="spec-code"></pre>
-        </div>
-        <div class="spec-diag-wrap">
-          <span class="mono spec-sec-lbl">SYSTEM ARCHITECTURE</span>
-          <pre class="spec-diag mono" id="spec-diag"></pre>
-        </div>
-        <ul class="spec-bullets" id="spec-bullets"></ul>
-      </div>
-      <div class="spec-foot mono">
-        <div class="spec-nav">
-          <button type="button" id="spec-prev">← Prev</button>
-          <button type="button" id="spec-next">Next →</button>
-        </div>
-        <div class="spec-links" id="spec-links"></div>
-      </div>
-    </div>
-  </div>
-
-  <!-- ============ SHORTCUTS SHEET (?) ============ -->
-  <div class="palette" id="keys-modal" hidden>
-    <div class="keys-card">
-      <div class="keys-top">
-        <h2>Keyboard Shortcuts</h2>
-        <p>Navigate sections, switch cel palettes, or toggle the 3 live engines.</p>
-      </div>
-      <ul class="keys-list">
-        <li><span>Hero &amp; Console</span><kbd>0</kbd></li>
-        <li><span>Selected Work</span><kbd>1</kbd></li>
-        <li><span>Experience &amp; Impact</span><kbd>2</kbd></li>
-        <li><span>VisionBench &amp; Lab</span><kbd>3</kbd></li>
-        <li><span>Technical Stack</span><kbd>4</kbd></li>
-        <li><span>Contact</span><kbd>5</kbd></li>
-        <li><span>Command Palette</span><span><kbd>⌘K</kbd> / <kbd>/</kbd></span></li>
-        <li><span>Cycle 5 Cel Palettes</span><kbd>T</kbd></li>
-        <li><span>Cycle Simulation Engine</span><kbd>H</kbd></li>
-        <li><span>Toggle Markdown View</span><kbd>A</kbd></li>
-        <li><span>Close Modal</span><kbd>Esc</kbd></li>
-      </ul>
-      <button class="keys-close" id="keys-close" type="button">Close</button>
-    </div>
-  </div>
-
-  <!-- ============ COMMAND PALETTE ============ -->
-  <div class="palette" id="palette" hidden>
-    <div class="palette-box">
-      <input id="pal-input" class="mono" placeholder="Search projects, specs, themes, or links…" autocomplete="off" spellcheck="false" />
-      <ul id="pal-list" class="mono"></ul>
-      <div class="pal-hint mono"><span>↑↓ select</span><span>↵ open</span><span>T theme</span><span>H sim</span><span>esc close</span></div>
-    </div>
-  </div>
-
-  <script src="data.js?v=14"></script>
-  <script src="script.js?v=14"></script>
+  <script src="script.js?v=20"></script>
 </body>
 </html>

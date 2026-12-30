@@ -1,31 +1,27 @@
 # couder-04.github.io
 
-Personal engineering portfolio of **Parth Tomar** (`B.Tech CSE '29 @ IIT Patna`): [couder-04.github.io](https://couder-04.github.io)
+My portfolio site, drawn as pixel art: [couder-04.github.io](https://couder-04.github.io)
 
-Plain HTML/CSS/JS — zero build step, zero frameworks. Graphic cel-ink design system (`2px` solid ink linework, flat 2D cel shadows, drafting-paper micro-grid, and generous editorial whitespace).
+Plain HTML, CSS and JavaScript, with no build step.
 
-## Structure
-
-Everything renders declaratively from **`data.js`**:
-
-| Section | `data.js` Key |
+| File | What it does |
 | --- | --- |
-| Identity, concise bio, honor strip, links | `profile` |
-| 6 flagship systems + on-demand architecture modal (`01 // SELECTED WORK`) | `featured` |
-| 4 key impact metrics & 6 experience/leadership roles (`02 // IMPACT & ROLES`) | `metrics`, `experience` |
-| Interactive 25,000-image 6-architecture comparator + lab archive (`03 // LAB`) | `visionBench`, `lab` |
-| Connected technical stack (`04 // STACK`) | `stack` |
+| `index.html` | All the text and links |
+| `style.css` | Pixel frames, layout, and the morning and night themes |
+| `script.js` | Theme switch, menu, the robot dog game and the pull request list |
+| `art/build.py` | Draws the mountains, trees and project pictures into `assets/px/` |
+| `oss.json` | Saved pull request data. The page loads newer data from [couder-04/couder-04](https://github.com/couder-04/couder-04) when there is any |
 
-## Interactive Features
-
-- **5 Cel-Ink Palettes**: *Cel Noir* (`noir`, default), *Editorial Studio Paper* (`paper`), *Drafting Cobalt* (`cobalt`), *Sage Ink* (`forest`), and *Graphic Crimson* (`crimson`) — switch via navbar swatches, `T`, or `⌘K`.
-- **Tri-Engine Interactive Console (`H` to cycle)**:
-  - `dhav_hy · 50Hz`: 2D cel-shaded wheeled-quadruped locomotion simulator with `vx` throttle, 4-expert supervisor cross-fade bars, terrain switcher, pitch oscilloscope, and click-to-push (`250 N`) recovery.
-  - `cortex · mlp`: live Adam backprop trainer (`2→6→6→1`) with interactive click-to-add decision boundary samples.
-  - `unihelp · a2a`: live 7-service A2A router and prompt-cache simulator (`45K req/day` burst test).
-
-## Local Preview
+## Preview
 
 ```bash
 python3 -m http.server 8000
+```
+
+Then open `http://localhost:8000`.
+
+## Redraw the art
+
+```bash
+python3 art/build.py
 ```

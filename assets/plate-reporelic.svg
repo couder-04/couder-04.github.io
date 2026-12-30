@@ -11,7 +11,7 @@
   <rect width="800" height="460" fill="#f4f1ea"/>
   <rect width="800" height="460" fill="url(#g)"/>
 
-  <text x="40" y="52" class="m" font-size="12" fill="#e04826">VS CODE EXTENSION · YAP.reporelic</text>
+  <text x="40" y="52" class="m" font-size="12" fill="#e04826">VS CODE EXTENSION · YAPrepo.reporelic</text>
   <text x="40" y="84" class="h" font-size="28" fill="#12141a">Static AST → dependency graph</text>
 
   <!-- pipeline -->
