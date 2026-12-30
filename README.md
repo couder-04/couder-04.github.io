@@ -11,7 +11,8 @@ Plain HTML, CSS and JavaScript, with no build step.
 | `script.js` | Theme switch, menu, game drawing and controls, the `agent.md` panel and the pull request list |
 | `game.js` | Rules of the robot dog game: speed, obstacles, batteries and collisions |
 | `llms.txt`, `agent.md` | Plain text summary and notes for AI tools |
-| `art/build.py` | Draws the mountains, trees and project pictures into `assets/px/` |
+| `art/build.py` | Draws the mountains, trees, sun and moon into `assets/px/` |
+| `assets/banners/` | Project banners, drawn by [`scripts/banners.py`](https://github.com/couder-04/couder-04/blob/main/scripts/banners.py) in the profile repository |
 | `oss.json` | Saved pull request data. The page loads newer data from [couder-04/couder-04](https://github.com/couder-04/couder-04) when there is any |
 
 ## Preview

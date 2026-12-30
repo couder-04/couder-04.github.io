@@ -62,97 +62,6 @@ def landscape(theme, p):
     save(f"trees-{theme}", t)
 
 
-INK, PAPER, RED, BLUE, GREEN, GOLD = "#1B2A41", "#F7F5EE", "#E8502B", "#2F6FC4", "#3C9A5F", "#F2BF3A"
-
-
-def frame(bg, dots):
-    c = Canvas(160, 90)
-    c.rect(0, 0, 160, 90, bg)
-    for y in range(5, 90, 10):
-        for x in range(5, 160, 10):
-            c.set(x, y, dots)
-    return c
-
-
-def box(c, x, y, w, h, fill, line=INK):
-    c.rect(x + 1, y, w - 2, h, line)
-    c.rect(x, y + 1, w, h - 2, line)
-    c.rect(x + 1, y + 1, w - 2, h - 2, fill)
-
-
-def cortex():
-    c = frame("#1F3051", "#2B4069")
-    layers = [(28, [25, 45, 65]), (64, [15, 35, 55, 75]), (100, [15, 35, 55, 75]), (134, [35, 55])]
-    for (xa, a), (xb, b) in zip(layers, layers[1:]):
-        for i, ya in enumerate(a):
-            for j, yb in enumerate(b):
-                c.line(xa, ya, xb, yb, "#7FB5E0" if (i + j) % 3 == 0 else "#3D5681")
-    for k, (x, ys) in enumerate(layers):
-        for i, y in enumerate(ys):
-            c.disc(x, y, 6, "#0F1A2E")
-            c.disc(x, y, 5, [GOLD, "#6FE0A0", "#7FB5E0", RED][k] if (i + k) % 2 == 0 else PAPER)
-    save("cortex", c)
-
-
-def unihelp():
-    c = frame("#CFE6F2", "#B5D5E8")
-    c.rect(0, 74, 160, 16, "#5E9288")
-    c.rect(0, 74, 160, 1, "#3D7470")
-    box(c, 14, 36, 66, 39, "#F1DFC0")
-    for i in range(20):
-        c.rect(12 + i * 1.75, 36 - i * .7, 70 - i * 3.5, 1, RED if i % 4 else "#B63A1C")
-    for x in (20, 32, 56, 68):
-        for y in (43, 57):
-            box(c, x, y, 7, 9, "#7FB5E0")
-    box(c, 43, 56, 9, 19, "#6B4A32")
-    box(c, 88, 12, 64, 22, PAPER)
-    c.rect(98, 33, 5, 4, PAPER); c.rect(97, 34, 1, 4, INK); c.rect(98, 37, 3, 1, INK); c.rect(101, 35, 2, 1, INK)
-    c.text(94, 19, "bus at 5?", INK)
-    box(c, 100, 44, 52, 20, RED)
-    c.text(106, 50, "5:15 pm", PAPER)
-    save("unihelp", c)
-
-
-def reporelic():
-    c = frame("#EFE7D6", "#DDD2BC")
-    box(c, 10, 12, 74, 66, "#17233A")
-    c.rect(11, 13, 72, 7, "#2C3D59")
-    for i, hue in enumerate((RED, GOLD, GREEN)):
-        c.rect(14 + i * 5, 15, 3, 3, hue)
-    rows = [(4, 20, "#7FB5E0"), (8, 34, PAPER), (8, 26, "#6FE0A0"), (12, 30, PAPER), (8, 16, GOLD), (4, 24, "#7FB5E0"), (8, 40, RED), (8, 22, PAPER)]
-    for i, (ind, w, hue) in enumerate(rows):
-        c.rect(12 + ind, 25 + i * 6, w, 2, hue)
-    pts = [(116, 45), (98, 22), (136, 20), (146, 46), (132, 70), (100, 68)]
-    for x, y in pts[1:]:
-        c.line(116, 45, x, y, INK)
-    c.line(136, 20, 146, 46, INK)
-    for i, (x, y) in enumerate(pts):
-        c.disc(x, y, 9 if not i else 6, INK)
-        c.disc(x, y, 8 if not i else 5, [RED, "#7FB5E0", GOLD, PAPER, "#6FBF8B", PAPER][i])
-    save("reporelic", c)
-
-
-def vault():
-    c = frame("#23514F", "#2F625F")
-    wire, hot = "#9CC9B8", GOLD
-    def h(x0, x1, y, hue): c.rect(x0, y, x1 - x0, 2, hue)
-    def v(x, y0, y1, hue): c.rect(x, y0, 2, y1 - y0, hue)
-    h(18, 54, 24, hot); h(18, 54, 36, wire); h(78, 108, 30, hot)
-    v(34, 24, 62, hot); h(34, 54, 60, hot); v(26, 36, 72, wire); h(26, 54, 70, wire); h(82, 134, 65, wire)
-    v(106, 30, 42, hot); h(106, 134, 42, hot)
-    for y0 in (18, 54):
-        for j in range(24):
-            half = math.sqrt(max(0, 1 - ((j - 11.5) / 12) ** 2))
-            c.rect(54, y0 + j, 14 + 14 * half, 1, INK)
-            if 0 < j < 23:
-                c.rect(55, y0 + j, 12 + 14 * half, 1, PAPER if y0 == 18 else "#7FB5E0")
-    for x, y, hue in ((12, 20, hot), (12, 32, wire), (134, 38, hot), (134, 61, wire)):
-        box(c, x, y, 10, 10, hue)
-    c.rect(124, 14, 14, 2, INK); c.rect(124, 14, 2, 8, INK); c.rect(136, 14, 2, 8, INK)
-    box(c, 121, 20, 20, 14, RED); c.rect(130, 25, 2, 5, INK)
-    save("vault", c)
-
-
 def sun(name, core, glow, craters=()):
     c = Canvas(30, 30)
     c.disc(14.5, 14.5, 13.6, glow)
@@ -168,4 +77,3 @@ if __name__ == "__main__":
         landscape(theme, palette)
     sun("sun", "#FFFBEA", "#FBE9C0")
     sun("moon", "#F4F1DC", "#2B4069", [(11, 11, 2), (18, 17, 3), (12, 19, 1)])
-    cortex(); unihelp(); reporelic(); vault()
