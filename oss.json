@@ -2,7 +2,7 @@
  "updated": "2026-12-30",
  "merged_count": 13,
  "open_count": 6,
- "contributions": 465,
+ "contributions": 505,
  "weeks": [
   {
    "start": "2025-12-28",
@@ -86,15 +86,15 @@
   },
   {
    "start": "2026-05-17",
-   "count": 11
+   "count": 3
   },
   {
    "start": "2026-05-24",
-   "count": 17
+   "count": 15
   },
   {
    "start": "2026-05-31",
-   "count": 26
+   "count": 18
   },
   {
    "start": "2026-06-07",
@@ -102,11 +102,11 @@
   },
   {
    "start": "2026-06-14",
-   "count": 3
+   "count": 2
   },
   {
    "start": "2026-06-21",
-   "count": 20
+   "count": 13
   },
   {
    "start": "2026-06-28",
@@ -118,7 +118,7 @@
   },
   {
    "start": "2026-07-12",
-   "count": 19
+   "count": 18
   },
   {
    "start": "2026-07-19",
@@ -142,7 +142,7 @@
   },
   {
    "start": "2026-08-23",
-   "count": 3
+   "count": 2
   },
   {
    "start": "2026-08-30",
@@ -154,7 +154,7 @@
   },
   {
    "start": "2026-09-13",
-   "count": 45
+   "count": 44
   },
   {
    "start": "2026-09-20",
@@ -162,7 +162,7 @@
   },
   {
    "start": "2026-09-27",
-   "count": 49
+   "count": 48
   },
   {
    "start": "2026-10-04",
@@ -214,7 +214,7 @@
   },
   {
    "start": "2026-12-27",
-   "count": 10
+   "count": 80
   }
  ],
  "merged": [
@@ -223,7 +223,7 @@
    "org": "mnemosyne-oss",
    "name": "mnemosyne",
    "avatar": "https://avatars.githubusercontent.com/u/297304183?v=4",
-   "stars": 3878,
+   "stars": 3877,
    "prs": [
     {
      "number": 1592,
