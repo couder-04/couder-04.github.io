@@ -22,7 +22,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jersey+10&family=Space+Grotesk:wght@400;500;700&display=swap" />
-  <link rel="stylesheet" href="style.css?v=20" />
+  <link rel="stylesheet" href="style.css?v=21" />
 </head>
 <body>
   <a class="skip" href="#projects">Skip to projects</a>
@@ -35,6 +35,7 @@
       <a href="#experience">Experience</a>
       <a href="#contact">Contact</a>
     </nav>
+    <a class="btn small" id="agent-open" href="agent.md" aria-haspopup="dialog">agent.md</a>
     <button class="btn small" id="theme" type="button" aria-pressed="false">Night</button>
     <button class="btn small menu-btn" id="menu-btn" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
   </header>
@@ -58,11 +59,25 @@
         </div>
       </div>
 
-      <div class="game">
-        <canvas id="run" tabindex="0" role="img" aria-label="Mini game. A wheeled robot dog runs through the forest and jumps over crates."></canvas>
+      <div class="game" data-mode="idle">
+        <canvas id="run" tabindex="0" role="application" aria-label="Robot dog game. Space to jump, down arrow to duck, B to boost, P to pause."></canvas>
+        <div class="hud" id="run-hud" hidden>
+          <b id="hud-dist">0 m</b>
+          <span id="hud-speed">3.0 m/s</span>
+          <span class="charge" id="hud-charge" role="img" aria-label="Boost charge"><i></i><i></i><i></i><i></i><i></i></span>
+        </div>
         <div class="game-bar">
           <button class="btn small" id="run-btn" type="button">Run the robot dog</button>
-          <span id="run-score" role="status">Tap or press space to jump</span>
+          <div class="pads" id="run-pads" hidden>
+            <button class="btn small" id="run-jump" type="button">Jump <kbd>Space</kbd></button>
+            <button class="btn small" id="run-duck" type="button">Duck <kbd>↓</kbd></button>
+            <button class="btn small primary" id="run-boost" type="button" disabled>Boost <kbd>B</kbd></button>
+          </div>
+          <span id="run-status" role="status">Jump crates, duck drones. Five batteries charge a boost.</span>
+          <div class="opts">
+            <button class="btn small" id="run-pause" type="button" hidden>Pause <kbd>P</kbd></button>
+            <button class="btn small" id="run-sound" type="button" aria-pressed="false">Sound off</button>
+          </div>
         </div>
       </div>
     </section>
@@ -202,6 +217,24 @@
     <span class="links"><a href="llms.txt">llms.txt</a><a href="agent.md">agent.md</a><a href="https://github.com/couder-04/couder-04.github.io" target="_blank" rel="noopener">Source</a></span>
   </footer>
 
-  <script src="script.js?v=20"></script>
+  <dialog id="agent" aria-labelledby="agent-title">
+    <div class="agent-box">
+      <div class="agent-head">
+        <h2 id="agent-title">For AI agents</h2>
+        <button class="btn small" id="agent-close" type="button">Close</button>
+      </div>
+      <p>Paste this into your AI assistant to ask it about me.</p>
+      <div class="agent-tools">
+        <button class="btn small" type="button" data-file="agent.md" aria-pressed="true">agent.md</button>
+        <button class="btn small" type="button" data-file="llms.txt" aria-pressed="false">llms.txt</button>
+        <button class="btn small primary" id="agent-copy" type="button">Copy</button>
+        <a id="agent-raw" href="agent.md" target="_blank" rel="noopener">Open file</a>
+      </div>
+      <pre id="agent-text" tabindex="0" aria-label="File contents"></pre>
+    </div>
+  </dialog>
+
+  <script src="game.js?v=21"></script>
+  <script src="script.js?v=21"></script>
 </body>
 </html>
