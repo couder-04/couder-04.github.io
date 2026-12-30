@@ -135,7 +135,8 @@ dialog::backdrop { background: rgba(12, 21, 38, .72); }
 .feature dl { display: flex; gap: 32px; margin: 22px 0 14px; }
 .feature dt { font: 400 38px/1.1 var(--pixel); color: var(--accent); }
 .feature dd { font-size: 15px; line-height: 1.4; color: var(--muted); }
-.post { margin-bottom: 0; }
+.post { margin-bottom: 0; gap: 26px; }
+.post > * { grid-column: 1 / -1; }
 .post .shot img { aspect-ratio: auto; }
 .post h3 { font-size: clamp(40px, 5vw, 52px); }
 .post .note { margin-top: 12px; font-size: 15px; }
