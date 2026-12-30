@@ -245,14 +245,15 @@
 
   /* ---------- agent.md panel ---------- */
   const panel = $('#agent'), agentText = $('#agent-text'), files = {};
+  let shownFile = ''; // not kept on the panel as data-file: every click inside would then match [data-file]
   const showFile = async name => {
     document.querySelectorAll('[data-file]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.file === name)));
     $('#agent-raw').href = name;
-    panel.dataset.file = name;
+    shownFile = name;
     agentText.textContent = files[name] || 'Loading';
     try { files[name] = files[name] || await fetch(name).then(r => (r.ok ? r.text() : Promise.reject(new Error(r.status)))); }
-    catch (e) { if (panel.dataset.file === name) agentText.textContent = `Couldn't load ${name}. Use "Open file" instead.`; return; }
-    if (panel.dataset.file === name) { agentText.textContent = files[name]; agentText.scrollTop = 0; }
+    catch (e) { if (shownFile === name) agentText.textContent = `Couldn't load ${name}. Use "Open file" instead.`; return; }
+    if (shownFile === name) { agentText.textContent = files[name]; agentText.scrollTop = 0; }
   };
   $('#agent-open').addEventListener('click', e => {
     if (e.metaKey || e.ctrlKey || e.shiftKey || !panel.showModal) return; // let the link open the file
@@ -267,7 +268,7 @@
     else if (e.target === panel || e.target.closest('#agent-close')) panel.close();
   });
   $('#agent-copy').addEventListener('click', async e => {
-    const b = e.currentTarget, text = files[panel.dataset.file];
+    const b = e.currentTarget, text = files[shownFile];
     try { if (!text) throw new Error('not loaded'); await navigator.clipboard.writeText(text); b.textContent = 'Copied'; }
     catch (err) { b.textContent = 'Copy failed'; }
     setTimeout(() => { b.textContent = 'Copy'; }, 1800);
