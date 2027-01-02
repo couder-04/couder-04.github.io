@@ -9,7 +9,7 @@ This is the portfolio of Parth Tomar, a second-year student at IIT Patna who is 
 | A short summary with links | [llms.txt](https://couder-04.github.io/llms.txt) |
 | Open source pull requests | [oss.json](https://raw.githubusercontent.com/couder-04/couder-04/main/data/oss.json), refreshed daily |
 | How a project works | The README in its GitHub repository |
-| Work history | The [Experience](https://couder-04.github.io/#experience) section or the [resume](https://drive.google.com/file/d/1YVgRysO-1A9xkLi3WpDnNoOQrYjPOfuO/view?usp=sharing) |
+| Work history | The [Experience](https://couder-04.github.io/#experience) section or the [resume](https://drive.google.com/file/d/1bXe4ZxXjUenHa0Rnj9afMo0Vzhn-cTGn/view?usp=sharing) |
 
 The page text is in the HTML, so you don't need to run JavaScript to read it. Only the pull request list is loaded by script.
 

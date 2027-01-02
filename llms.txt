@@ -28,7 +28,7 @@ Contact: parth04pt@gmail.com
 ## Profiles
 
 - [Portfolio](https://couder-04.github.io/): Projects, experience and contact
-- [Resume](https://drive.google.com/file/d/1YVgRysO-1A9xkLi3WpDnNoOQrYjPOfuO/view?usp=sharing): PDF on Google Drive
+- [Resume](https://drive.google.com/file/d/1bXe4ZxXjUenHa0Rnj9afMo0Vzhn-cTGn/view?usp=sharing): PDF on Google Drive
 - [GitHub](https://github.com/couder-04)
 - [LinkedIn](https://www.linkedin.com/in/parth-tomar-iitp)
 - [Codeforces](https://codeforces.com/profile/couder)
